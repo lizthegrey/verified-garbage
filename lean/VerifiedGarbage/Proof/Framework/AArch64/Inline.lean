@@ -542,6 +542,49 @@ theorem Exec.gpr {c : Prog isa} {r : Reg} (hc : ∀ i ∈ instrs c, clobbers i r
     rw [(pop_eq hq).2.2.2.1 r hj, hb, hg r hi]
   · rw [ret_eq hr, hb, (call_eq hc).2.2.2.2 r hl]
 
+theorem Reg.isFp_iff {r : Reg} : r.isFp = true ↔ r = .x29 := by cases r <;> decide
+
+theorem clobbers_fp {i : Instr} (h : i.usesFp = false) : clobbers i .x29 = false := by
+  have hn {r : Reg} (hr : r.isFp = false) : (Reg.x29 == r) = false := by revert hr; cases r <;> decide
+  cases i <;> first
+    | rfl
+    | (simp only [Instr.usesFp, Bool.or_eq_false_iff] at h
+       simp only [clobbers, hn h.1, hn h.2, Bool.or_self])
+    | (simp only [Instr.usesFp, dstOf] at h
+       simp only [clobbers, dstOf, beq_eq_false_iff_ne, ne_eq, Option.some.injEq]
+       rintro rfl; cases h)
+
+/-- An instruction that does not use the frame pointer leaves it as it was. -/
+theorem keepsFp {i : Instr} (h : i.usesFp = false) : isa.KeepsFp i where
+  exec _ _ := exec_gpr (clobbers_fp h)
+  push _ _ hp := let ⟨_, _, _, hg, _⟩ := push_eq hp; hg _ (clobbers_fp h)
+  pop _ _ _ hp := (pop_eq hp).2.2.2.1 _ (clobbers_fp h)
+
+theorem savesFp_eq {i : Instr} (h : i.usesFp = false) : isa.savesFp i = false := by
+  cases i <;> first
+    | rfl
+    | (rename_i t1 t2 _
+       simp only [Instr.usesFp, Bool.or_eq_false_iff] at h
+       revert h; cases t1 <;> first | exact fun _ => rfl | exact fun h => nomatch h.1)
+
+/-- Code that never uses the frame pointer returns with it as it was. -/
+theorem Exec.fp {c : Prog isa} (hc : ∀ i ∈ instrs c, i.usesFp = false) {s s' : State} {t : List Leak}
+    (h : Exec isa c s t s') : s'.gpr .x29 = s.gpr .x29 :=
+  Exec.gpr (fun i hi => clobbers_fp (hc i hi)) h
+
+/-- Code that never uses the frame pointer meets `FpSafe`. -/
+theorem fpSafe_of_instrs {c : Prog isa} {k : Contract isa} (h : ∀ i ∈ instrs c, i.usesFp = false) :
+    FpSafe isa c k where
+  sets := Code.fpSafe_of_instrs fun i hi => ⟨keepsFp (h i hi), savesFp_eq (h i hi)⟩
+  kept _ _ _ _ e := Exec.fp h e
+
+/-- Code that never uses the frame pointer meets `FpSafe`, as the kernel
+checks by evaluation. -/
+theorem fpSafe_of_allInstrs {c : Prog isa} {k : Contract isa}
+    (h : c.allInstrs (fun i => !i.usesFp) = true) : FpSafe isa c k := by
+  rw [Code.allInstrs_eq] at h
+  exact fpSafe_of_instrs fun i hi => by simpa using List.all_eq_true.mp h i hi
+
 /-- A register that no instruction writes keeps its value, as a
 postcondition. -/
 theorem WP.gpr {c : Prog isa} {s : State} {Q : State → Prop} (h : WP isa c s Q) {r : Reg}

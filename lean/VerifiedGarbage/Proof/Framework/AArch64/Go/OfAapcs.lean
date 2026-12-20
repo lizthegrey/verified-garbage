@@ -42,7 +42,7 @@ theorem abiPreserved_of_aapcs {s s' : State} (h : AArch64.abiPreserved s s')
   obtain ⟨hr, hsp, _⟩ := h
   refine ⟨fun r hr' => hr r ?_, hsp, hd⟩
   simp only [AArch64Go.preserved, List.mem_cons, List.not_mem_nil, or_false] at hr'
-  rcases hr' with rfl | rfl <;> decide
+  rcases hr' with rfl | rfl | rfl <;> decide
 
 theorem verified_of_aapcs {c : Prog AArch64.isa} {k : Contract AArch64.isa}
     (hc : c.all (fun i => !i.touchesDit) = true) (h : Verified AArch64.target c k) : Verified AArch64Go.target c k := by
@@ -54,7 +54,7 @@ theorem verified_of_aapcs {c : Prog AArch64.isa} {k : Contract AArch64.isa}
 /-- An AAPCS64 artifact's proof, on the Go target. -/
 theorem ofAapcs {c : Prog AArch64.isa} {k : Contract AArch64.isa} {b : Nat}
     (hc : c.all (fun i => !i.touchesDit) = true) (h : VerifiedScrubbed AArch64.target c k b) : VerifiedScrubbed AArch64Go.target c k b :=
-  ⟨verified_of_aapcs hc h.verified, h.noResidue, h.retAbi⟩
+  ⟨verified_of_aapcs hc h.verified, h.noResidue, h.retAbi, h.fpSafe⟩
 
 /-- An AArch64 artifact whose code neither reads nor writes PSTATE.DIT, as
 one of the Go target: the same code, contract and facts, all of which read

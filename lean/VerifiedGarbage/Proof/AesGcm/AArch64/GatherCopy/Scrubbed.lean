@@ -781,7 +781,7 @@ in none of the narrowed state's regions, and its frames do not reach them. -/
 theorem long_noResidue (v : GcmImpl) : NoResidue (longSeal v.calls) specContract 0 := by
   have W := DirectGather.wrapGeneral v.callsOk (DirectGather.generalGather_verified v)
   have hr : NoResidue (longSeal v.calls) (gatherAArch64 .plain) 0 := W.noResidue
-  obtain ⟨-, hd⟩ := PreparedPw.of_scrubSide (DirectGather.generalSide v.callsOk) (by omega)
+  obtain ⟨-, hd, -⟩ := PreparedPw.of_scrubSide (DirectGather.generalSide v.callsOk) (by omega)
   have hd' : 16 * (longSeal v.calls).aarch64Depth ≤ 2592 := by
     have := DirectGather.generalSize v.callsOk
     have h2 : 16 * (longSeal v.calls).aarch64Depth ≤ v.calls.pwWn + 32 := hd
@@ -1004,12 +1004,15 @@ theorem guard_hb {k₁ k₂ : Contract isa} (h₁ : ∀ s, specContract.pre s �
     fun _ => ⟨h₁ _ (guard_pre hs), fun _ a q => ⟨guard_abi a, guard_post (q₁ _ _ q)⟩⟩,
     fun _ => ⟨h₂ _ (guard_pre hs), fun _ a q => ⟨guard_abi a, guard_post (q₂ _ _ q)⟩⟩⟩
 
-/-- The depth and indirect calls of the callee, `vg_aes_gcm_seal_contiguous_prepared`. -/
+/-- The depth, indirect calls and instructions of the callee,
+`vg_aes_gcm_seal_contiguous_prepared`. -/
 theorem contiguous_facts (g : GcmVariant) :
     16 * (contiguous g.calls GhashWithImpl.aes.fn).code.aarch64Depth ≤ 2672 ∧
-      Scrub.inames (contiguous g.calls GhashWithImpl.aes.fn).code = [] := by
-  obtain ⟨hic, hd⟩ := PreparedPw.select_facts (Contiguous.backendFacts g.impl GhashWithImpl.aes)
+      Scrub.inames (contiguous g.calls GhashWithImpl.aes.fn).code = [] ∧
+      (contiguous g.calls GhashWithImpl.aes.fn).code.all (fun i => !i.writesDit) = true := by
+  obtain ⟨hic, hd, hf⟩ := PreparedPw.select_facts (Contiguous.backendFacts g.impl GhashWithImpl.aes)
   rw [show g.calls = g.impl.calls from rfl]
+  refine and_assoc.mp ⟨?_, PreparedPw.noDit_withPtrArg hf⟩
   simp only [contiguous, Prepare.sealContiguousPrepared, Impl.StackScratch.AArch64.withPtrArg, Code.aarch64Depth,
     AArch64.Instr.frameUnits, Scrub.inames, Impl.StackScratch.AArch64.setPtrArgs, ← Nat.mul_max_mul_left,
     Nat.max_le] at hd hic ⊢
@@ -1021,7 +1024,7 @@ theorem sealGatherPrepared_scrubbed (g : GcmVariant) :
     VerifiedScrubbed AArch64.target (sealGatherPrepared g.calls GhashWithImpl.aes.fn)
       (Spec.Gcm.sealGatherPreparedContract AArch64.abi 2704 .narrow) 0 := by
   have hS := PreparedPw.sealContiguousPrepared_scrubbed g
-  obtain ⟨hd, hi⟩ := contiguous_facts g
+  obtain ⟨hd, hi, hf⟩ := contiguous_facts g
   have hv : Verified target (contiguous g.calls GhashWithImpl.aes.fn).code calleeContract := hS.verified
   have hr : NoResidue (contiguous g.calls GhashWithImpl.aes.fn).code calleeContract 0 := hS.noResidue
   have cV := copySeal_verified _ hv hd
@@ -1032,7 +1035,8 @@ theorem sealGatherPrepared_scrubbed (g : GcmVariant) :
       (guard_hb (fun _ h => h) (fun _ h => h) (fun _ _ q => q) (fun _ _ q => q))
       (fun s s' u u' hs hs' hq e e' => ?_) copySat_pre,
     Scrub.noResidue_entryBranch (p := isLong) lR cR (fun s u t hs e => ?_)
-      (fun s s' u u' t t' hs hs' hq ho e e' => ?_), fun ty _ h => by cases ty <;> cases h⟩
+      (fun s s' u u' t t' hs hs' hq ho e e' => ?_), (fun ty _ h => by cases ty <;> cases h),
+    fpSafe_of_noDit ?_⟩
   · rw [guard_run s (arg1_in hs)] at e
     rw [guard_run s' (arg1_in hs')] at e'
     obtain ⟨rfl, -⟩ := Prod.mk.inj (Option.some.inj e)
@@ -1048,6 +1052,13 @@ theorem sealGatherPrepared_scrubbed (g : GcmVariant) :
     obtain ⟨rfl, -⟩ := Prod.mk.inj (Option.some.inj e')
     obtain ⟨-, -, -, -, -, -, -, -, -, -, -, a1, -, -⟩ := gatherPub_of hq
     exact ⟨by simp only [isLong, a1], guarded_outside ho a1, fun _ => guard_pub hq, fun _ => guard_pub hq⟩
+  · have hl : (DirectGather.longSeal g.calls).all (fun i => !i.writesDit) = true :=
+      (PreparedPw.of_scrubSide (DirectGather.generalSide g.impl.callsOk) (by omega)).2.2
+    have hc : (copySeal (contiguous g.calls GhashWithImpl.aes.fn)).all (fun i => !i.writesDit) = true := by
+      simp only [copySeal, Code.all, Bool.and_eq_true]
+      exact ⟨⟨rfl, by lit_decide, by lit_decide, by lit_decide, hf, rfl⟩, rfl⟩
+    simp only [sealGatherPrepared, Code.iteCold, Code.all, Bool.and_eq_true]
+    exact ⟨by lit_decide, ⟨⟨rfl, rfl⟩, hl⟩, hc⟩
 
 end
 

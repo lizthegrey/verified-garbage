@@ -1,5 +1,6 @@
 module
 
+public import VerifiedGarbage.Impl.Scrub.AArch64.Writes
 public import VerifiedGarbage.TCB.AArch64.Target
 public import VerifiedGarbage.Proof.Framework.Semantics
 import VerifiedGarbage.Proof.Framework.AArch64.Reduce
@@ -18,10 +19,11 @@ data that agree but in DIT (`ConstantTime.withDit`).
 
 namespace VG.AArch64
 
-/-- `mrsDit` and `msrDitImm`, the instructions that read or write PSTATE.DIT. -/
+/-- `mrsDit` and `msrDitImm`, the instructions that read or write PSTATE.DIT,
+and those that use the frame pointer, as `Instr.writesDit` counts them. -/
 def Instr.touchesDit : Instr → Bool
   | .mrsDit _ | .msrDitImm _ => true
-  | _ => false
+  | i => i.usesFp
 
 /-- `s` with PSTATE.DIT `d`. -/
 abbrev State.withDit (s : State) (d : Bool) : State := { s with dit := d }

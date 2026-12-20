@@ -15,7 +15,7 @@ Descriptions"); when adding an instruction, cite the section whose
 pseudocode it transcribes.
 
 Modelling choices:
-* Registers are `x0`–`x17`, `x19`–`x28` and `x30`. `x18` is not modelled, so no
+* Registers are `x0`–`x17` and `x19`–`x30`. `x18` is not modelled, so no
   code can use it: it is the platform register (AAPCS64 §6.1.1, "r18 …
   The Platform Register, if needed; otherwise a temporary register", and
   "software developers creating platform-independent code are advised to
@@ -24,8 +24,12 @@ Modelling choices:
   code for Apple platforms*) and Windows points it at the thread's TEB
   (*Overview of ARM64 ABI conventions*), so it may change under a function
   that writes it, and restoring it before returning is not enough.
-* `x29` is not modelled either: the portable target keeps the inherited
-  frame pointer intact throughout execution. AAPCS64 section 6.4.6 delegates
+* `x29`, the frame pointer, is a register like the others to the model, and
+  what code may do with it is a property that each function's proof states
+  (`FpSafe`, `isa.fp`): only a frame that saved it and `x30`
+  as a frame record (`pushPair .x29 .x30`) sets it, to that record, with its
+  first instruction (`addSp .x29 0`, `mov x29, sp`), and the frame's pop
+  loads it back. AAPCS64 section 6.4.6 delegates
   frame-chain requirements to the platform; Apple requires `x29` to always
   address a valid frame record, even when a leaf function omits its own
   record (*Writing ARM64 code for Apple platforms*, "Respect the purpose of
@@ -191,7 +195,7 @@ namespace VG.AArch64
 
 inductive Reg
   | x0 | x1 | x2 | x3 | x4 | x5 | x6 | x7 | x8 | x9 | x10 | x11 | x12 | x13 | x14 | x15
-  | x16 | x17 | x19 | x20 | x21 | x22 | x23 | x24 | x25 | x26 | x27 | x28 | x30
+  | x16 | x17 | x19 | x20 | x21 | x22 | x23 | x24 | x25 | x26 | x27 | x28 | x29 | x30
   deriving DecidableEq, Repr, Inhabited
 
 /-- The 32 SIMD and floating-point registers (DDI 0487 B1.2.1). -/
@@ -1848,6 +1852,15 @@ abbrev isa : ISA where
   -- No modelled instruction writes the stack pointer, other than the push
   -- and pop of a frame (`ldrSp` and `strSp` only read it).
   writesSp _ := false
+  fp s := s.gpr .x29
+  -- "MOV (to/from SP)", `mov x29, sp`, an alias of "ADD (immediate)" with an
+  -- immediate of 0.
+  setsFp i := i matches .addSp .x29 0
+  -- AAPCS64 6.4.6, "The Frame Pointer", on a frame record: "The lowest
+  -- addressed double-word shall point to the previous frame record and the
+  -- highest addressed double-word shall contain the value passed in LR on
+  -- entry to the current function."
+  savesFp i := i matches .pushPair .x29 .x30 _ | .popPair .x29 .x30 _
   push := push
   pop := pop
   requires := Instr.requires

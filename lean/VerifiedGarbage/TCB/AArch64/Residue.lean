@@ -29,9 +29,9 @@ argument and result registers, `x8` the indirect result register, `x9`–`x15`
 temporaries, `x16` and `x17` the intra-procedure-call scratch registers IP0
 and IP1), and the condition flags undefined on return; §6.1.2 makes
 `v0`–`v7` and `v16`–`v31`, and the upper 64 bits of `v8`–`v15`, caller-saved:
-these are where a secret can be left. The callee-saved registers (`x19`–`x28`,
-`x30`, `sp` and the low 64 bits of `v8`–`v15`) are what they were on entry
-(`abiPreserved`), so the two runs agree on them anyway. The result is in
+these are where a secret can be left. The callee-saved registers (`x19`–`x30`,
+`sp` and the low 64 bits of `v8`–`v15`) are what they were on entry
+(`abiPreserved`, and `FpSafe` for `x29`), so the two runs agree on them anyway. The result is in
 `x0` (AAPCS64, "Result Return"), whose low `retBits` bits only may differ.
 See https://github.com/ARM-software/abi-aa/blob/2025Q4/aapcs64/aapcs64.rst.
 
@@ -46,7 +46,7 @@ and by what, the same in both runs, so a byte that is not replaced is
 compared as the function left it, and a frame that held a secret must
 still be wiped.
 
-Not covered, because the model does not have them: `x18` and `x29` (which
+Not covered, because the model does not have them: `x18` (which
 no modelled instruction changes, see `TCB/AArch64/Target.lean`), FPCR and
 FPSR (which no modelled instruction reads or writes), the SVE and SME
 registers, and microarchitectural state.

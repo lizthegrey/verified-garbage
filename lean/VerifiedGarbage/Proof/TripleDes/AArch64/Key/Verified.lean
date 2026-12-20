@@ -7,6 +7,7 @@ public import VerifiedGarbage.Proof.TripleDes.AArch64.Key.Correct
 public import VerifiedGarbage.Spec.TripleDes.Contract
 public import VerifiedGarbage.TCB.AArch64.Target
 import VerifiedGarbage.Proof.Framework.AArch64.Exec
+import VerifiedGarbage.Proof.Framework.AArch64.Inline
 import VerifiedGarbage.Proof.Framework.Contract
 import VerifiedGarbage.Proof.Framework.Offset
 import VerifiedGarbage.Proof.Framework.RegionsSub
@@ -56,6 +57,7 @@ theorem _root_.VG.Proof.TripleDes.AArch64.expandKeyCleared_scrubbed :
     VerifiedScrubbed _root_.VG.AArch64.target Impl.TripleDes.AArch64.Fn.expandKey
       (Spec.TripleDes.expandKeyContract AArch64.abi) 0 :=
   ⟨Proof.TripleDes.AArch64.Key.verifiedCleared,
-    Proof.TripleDes.AArch64.expandKeyCleared_noResidue _, fun ty _ h => by cases ty <;> cases h⟩
+    Proof.TripleDes.AArch64.expandKeyCleared_noResidue _, (fun ty _ h => by cases ty <;> cases h),
+    VG.AArch64.fpSafe_of_allInstrs (by lit_decide)⟩
 
 end VG.Proof.TripleDes.AArch64.Key

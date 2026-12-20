@@ -251,6 +251,40 @@ theorem Code.all_of_allInstrs {I C : Type} {p : I → Bool} {c : Code I C} (h : 
   | block is => induction is <;> simp_all [Code.all, Code.allInstrs]
   | _ => simp_all [Code.all, Code.allInstrs]
 
+/-- `Code.fpSafe` of code whose every instruction leaves the frame pointer as
+it was, and which has no frame that saves it. -/
+theorem Code.fpSafe_of_instrs {I C : Type} {keeps : I → Prop} {sets saves : I → Bool} {c : Code I C}
+    (h : ∀ i ∈ instrs c, keeps i ∧ saves i = false) : c.fpSafe keeps sets saves false := by
+  induction c with
+  | block is => cases is with
+    | nil => rfl
+    | cons i is => exact ⟨(h i List.mem_cons_self).1, fun j hj => (h j (List.mem_cons_of_mem _ hj)).1⟩
+  | seq a b iha ihb | ite _ a b iha ihb =>
+    have ha := iha fun i hi => h i (List.mem_append_left _ hi)
+    have hb := ihb fun i hi => h i (List.mem_append_right _ hi)
+    first | exact ⟨ha, hb⟩ | exact ⟨rfl, ha, hb⟩
+  | loop b _ ih | call _ b ih => exact ⟨rfl, ih h⟩
+  | frame i b j ih =>
+    simp only [instrs, List.mem_cons, List.mem_append, List.not_mem_nil, or_false] at h
+    have hi := h i (by simp)
+    have hj := h j (by simp)
+    exact ⟨rfl, hi.2.trans hj.2.symm, fun _ => ⟨hi.1, hj.1⟩, hi.2 ▸ ih fun x hx => h x (by simp [hx])⟩
+  | icall i _ b n ihb ihn =>
+    simp only [instrs, List.mem_cons, List.mem_append] at h
+    exact ⟨rfl, ihb fun x hx => h x (by simp [hx]), ihn fun x hx => h x (by simp [hx])⟩
+
+/-- Every code meets `FpSafe` on an ISA whose `fp` is a constant. -/
+theorem Code.fpSafe_of_forall {M : ISA} {k : Contract M} (h : ∀ s, M.fp s = 0)
+    (c : Prog M) (hs : ∀ i, M.savesFp i = false := by exact fun _ => rfl) : FpSafe M c k where
+  sets := Code.fpSafe_of_instrs fun i _ => ⟨⟨fun _ _ _ => (h _).trans (h _).symm,
+    fun _ _ _ => (h _).trans (h _).symm, fun _ _ _ _ => (h _).trans (h _).symm⟩, hs i⟩
+  kept _ _ _ _ _ := (h _).trans (h _).symm
+
+/-- `FpSafe` of a contract whose precondition implies another's. -/
+theorem FpSafe.of_pre {M : ISA} {c : Prog M} {k k' : Contract M} (h : FpSafe M c k)
+    (hp : ∀ s, k'.pre s → k.pre s) : FpSafe M c k' :=
+  ⟨h.sets, fun s t s' hs => h.kept s t s' (hp s hs)⟩
+
 /-- Moving a proof to a contract `k'` whose states permit more than those of
 `k`: each state `s` of `k'` narrows to a state `n s` of `k`, and an execution
 from `n s` gives one from `s` with the same trace, ending in `w s s₁`. -/

@@ -1,6 +1,7 @@
 module
 
 public import VerifiedGarbage.Proof.Framework.Semantics
+public import VerifiedGarbage.Impl.Scrub.AArch64.Writes
 public import VerifiedGarbage.TCB.AArch64.Isa
 import VerifiedGarbage.Proof.Framework.AArch64.Reduce
 
@@ -92,10 +93,44 @@ theorem WP.of_syms {c : Prog isa} {s : State} {Q : State → Prop}
 
 /-! ## PSTATE.DIT -/
 
-/-- Whether `i` writes PSTATE.DIT. -/
+/-- Whether `i` writes PSTATE.DIT, or uses the frame pointer
+(`Instr.usesFp`), which no function's frames save yet: code without either
+also meets `VerifiedScrubbed.fpSafe` (`fpSafe_of_noDit`). -/
 def Instr.writesDit : Instr → Bool
   | .msrDitImm _ => true
-  | _ => false
+  | i => i.usesFp
+
+theorem Instr.usesFp_of_writesDit {i : Instr} (h : i.writesDit = false) : i.usesFp = false := by
+  cases i <;> first | exact h | rfl
+
+/-- No instruction of code that never writes PSTATE.DIT, nor uses the frame
+pointer, does the latter. -/
+theorem usesFp_of_noDit {c : Prog isa} (h : c.all (fun i => !i.writesDit) = true) :
+    ∀ i ∈ instrs c, i.usesFp = false := fun i hi => by
+  refine Instr.usesFp_of_writesDit ?_
+  rw [← Bool.not_eq_true']
+  induction c with
+  | block is => exact List.all_eq_true.mp h i hi
+  | seq a b iha ihb | ite _ a b iha ihb =>
+    simp only [Code.all, Bool.and_eq_true] at h
+    rcases List.mem_append.mp hi with hi | hi
+    · exact iha h.1 hi
+    · exact ihb h.2 hi
+  | loop b _ ih | call _ b ih => exact ih h hi
+  | frame _ b _ ih =>
+    simp only [Code.all, Bool.and_eq_true] at h
+    simp only [instrs, List.mem_cons, List.mem_append, List.not_mem_nil, or_false] at hi
+    rcases hi with (rfl | hi) | rfl
+    · exact h.1.1
+    · exact ih h.1.2 hi
+    · exact h.2
+  | icall _ _ b n ihb ihn =>
+    simp only [Code.all, Bool.and_eq_true] at h
+    simp only [instrs, List.mem_cons, List.mem_append] at hi
+    rcases hi with (rfl | hi) | hi
+    · exact h.1.1
+    · exact ihb h.1.2 hi
+    · exact ihn h.2 hi
 
 theorem exec_dit {i : Instr} {s s' : State} (hi : i.writesDit = false) (h : exec i s = some s') :
     s'.dit = s.dit := by

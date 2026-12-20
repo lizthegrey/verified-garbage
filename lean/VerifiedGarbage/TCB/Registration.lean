@@ -200,8 +200,9 @@ def RetAbi (T : Target) (c : Prog T.isa) (k : Contract T.isa) : Prop :=
 
 /-- The proof obligation for emitting `c` on target `T` with contract `k` and
 a result of `retBits` bits: `Verified`, `c` returns without secret
-residue (`Target.noResidue`), and its result as the calling convention
-requires (`RetAbi`). It is one statement about the code that is
+residue (`Target.noResidue`), its result is as the calling convention
+requires (`RetAbi`), and it uses the frame pointer so that a profiler can
+follow it (`FpSafe`). It is one statement about the code that is
 emitted, whose cleanup is part of it. Every artifact proves it
 (`Artifact.verified`): on a target that does not define what it means to
 return without secret residue, it is false, and there is no artifact. -/
@@ -210,6 +211,7 @@ structure VerifiedScrubbed (T : Target) (c : Prog T.isa) (k : Contract T.isa) (r
   verified : Verified T c k
   noResidue : T.noResidue.elim False fun R => R c k retBits
   retAbi : RetAbi T c k
+  fpSafe : FpSafe T.isa c k
 
 /-- The calling convention with the addresses of the functions `fns` public
 (`ISA.fnAddr`), which an indirect call observes (`Exec.icall`): where each

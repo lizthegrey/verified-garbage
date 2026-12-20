@@ -48,6 +48,19 @@ def clobbers (i : Instr) (r : Reg) : Bool :=
   | .ldp t1 t2 _ _ | .popPair t1 t2 _ => r == t1 || r == t2
   | _ => dstOf i == some r
 
+/-- Whether `r` is the frame pointer. -/
+def Reg.isFp : Reg → Bool
+  | .x29 => true
+  | _ => false
+
+/-- Whether instruction `i` writes the frame pointer, or is the push of a
+frame that saves it. -/
+def Instr.usesFp : Instr → Bool
+  | .ldp t1 t2 _ _ | .popPair t1 t2 _ | .pushPair t1 t2 _ => t1.isFp || t2.isFp
+  | i => match dstOf i with
+    | some d => d.isFp
+    | none => false
+
 /-- The registers a call changes: the link register, and the
 intra-procedure-call scratch registers, which a linker veneer may change. -/
 def linkRegs : List Reg := [.x16, .x17, .x30]

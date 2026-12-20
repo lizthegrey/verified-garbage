@@ -1335,4 +1335,12 @@ are LLVM 18's, `llvm-mc -show-encoding`, with `-triple=` `x86_64`, `i686`,
   (RISCV64.printer.unencodable (.allocDyn .a0 .t0 65536)).isNone &&
   (PPC64LE.printer.unencodable (.allocDyn .r3 .r4 65536)).isNone
 
+/-! ## A frame record -/
+
+#guard ([.pushPair .x29 .x30 16, .addSp .x29 0, .popPair .x29 .x30 16, .pushPair .x29 .x30 496, .popPair .x29 .x30 496]
+    : List AArch64.Instr).flatMap AArch64.printer.instr ==
+  ["// stp x29, x30, [sp, #-16]!", ".inst 0xa9bf7bfd", "// add x29, sp, #0", ".inst 0x910003fd",
+    "// ldp x29, x30, [sp], #16", ".inst 0xa8c17bfd", "// stp x29, x30, [sp, #-496]!", ".inst 0xa9a17bfd",
+    "// ldp x29, x30, [sp], #496", ".inst 0xa8df7bfd"].map .text
+
 end VG.Test

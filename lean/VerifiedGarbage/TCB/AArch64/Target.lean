@@ -11,9 +11,11 @@ public import VerifiedGarbage.TCB.AArch64.Residue
 
 AAPCS64 (Arm's "Procedure Call Standard for the Arm 64-bit Architecture"):
 integer/pointer arguments arrive in `x0`–`x7`; `x19`–`x28` and the frame
-pointer `x29` are callee-saved, as is `sp`. The model excludes `x29`,
-so every instruction preserves the inherited frame pointer, including during
-execution (Apple's ABI requires a valid frame pointer at all times).
+pointer `x29` are callee-saved, as is `sp`. `abiPreserved` leaves out `x29`:
+every function proves separately that it returns with the caller's, and that
+between entry and return it sets it only to a frame record of its own
+(`FpSafe`, `VerifiedScrubbed.fpSafe`), as Apple's ABI requires, for which the
+frame pointer must be valid at all times.
 The printer ends every function with `ret`, which returns to the address
 in the link register `x30`, so `x30`
 must be unchanged on exit. `x18` is the platform register (reserved on Apple

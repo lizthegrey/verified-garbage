@@ -522,7 +522,7 @@ theorem clears_run {cl : Clear} (hwf : cl.WF) (u : State) :
   · simp [h, hwf.disj h]
   · simp [h]
 
-theorem preserved_of {q : Reg} (h0 : q ≠ .x0) (h : q ∉ allGprs) : q ∈ preserved := by
+theorem preserved_of {q : Reg} (h0 : q ≠ .x0) (hf : q ≠ .x29) (h : q ∉ allGprs) : q ∈ preserved := by
   cases q <;> simp_all [allGprs, preserved]
 
 theorem vreg_cover (w : VReg) (h : w ∉ hiVecs) : w ∈ allVecs := by
@@ -739,13 +739,16 @@ every register but `x0`, and the flags. -/
 theorem clearedOf_agree {b : Bool} {cl : Clear} {c : Prog isa} (hwf : cl.WF) (hkp : cl.Keeps c) {s₁ s₂ u₁ u₂ : State}
     {t₁ t₂ : List Leak} (f₁ : Exec isa c s₁ t₁ u₁) (f₂ : Exec isa c s₂ t₂ u₂)
     (ha₁ : abiPreserved s₁ u₁) (ha₂ : abiPreserved s₂ u₂) (hg : ∀ q, q ≠ .x0 → s₁.gpr q = s₂.gpr q)
-    (hvv : s₁.v = s₂.v) :
+    (hvv : s₁.v = s₂.v) (hdit : c.all (fun i => !i.writesDit) = true) :
     (∀ q, q ≠ .x0 → (clearedOf b cl u₁).gpr q = (clearedOf b cl u₂).gpr q) ∧
       (clearedOf b cl u₁).v = (clearedOf b cl u₂).v ∧
       (clearedOf b cl u₁).c = (clearedOf b cl u₂).c ∧ (clearedOf b cl u₁).nf = (clearedOf b cl u₂).nf ∧
       (clearedOf b cl u₁).zf = (clearedOf b cl u₂).zf ∧ (clearedOf b cl u₁).vf = (clearedOf b cl u₂).vf := by
   have hpres : ∀ q, q ≠ .x0 → q ∉ allGprs → u₁.gpr q = u₂.gpr q := fun q h0 hq => by
-    have := preserved_of h0 hq
+    by_cases hf : q = .x29
+    · subst hf
+      rw [Exec.fp (usesFp_of_noDit hdit) f₁, Exec.fp (usesFp_of_noDit hdit) f₂]; exact hg _ h0
+    have := preserved_of h0 hf hq
     rw [ha₁.1 q this, ha₂.1 q this]; exact hg q h0
   have hlo : ∀ w ∈ hiVecs, (u₁.v w).extractLsb' 0 64 = (u₂.v w).extractLsb' 0 64 := fun w hw => by
     have := preservedV_of hw
@@ -928,7 +931,7 @@ theorem noResidue_scrubAllT {b : Bool} {c T : Prog isa} {k : Contract isa} {W rb
   have hspu : u₁.sp = u₂.sp := by rw [hsp₁, hsp₂, hsp0]
   obtain ⟨fr₁, fw₁, fs₁, fm₁, fd₁⟩ := clearedOf_frame b cl u₁
   obtain ⟨fr₂, fw₂, fs₂, fm₂, fd₂⟩ := clearedOf_frame b cl u₂
-  obtain ⟨Ag, Av, Ac, An, Az, Af⟩ := clearedOf_agree hwf hkp f₁ f₂ ha₁ ha₂ hg hvv
+  obtain ⟨Ag, Av, Ac, An, Az, Af⟩ := clearedOf_agree hwf hkp f₁ f₂ ha₁ ha₂ hg hvv hdit
   have Au := clearedOf_unknowns b cl hU
   refine ⟨by rw [tr₁.rd, tr₂.rd]; exact fr₁.trans (hrd₁.trans (hrd.trans (hrd₂.symm.trans fr₂.symm))),
     by rw [tr₁.wr, tr₂.wr]; exact fw₁.trans (hwr₁.trans (hwr.trans (hwr₂.symm.trans fw₂.symm))), fun q hq0 => ?_, ?_,
@@ -1077,7 +1080,7 @@ theorem noResidue_scrubAllG0 {b : Bool} {c : Prog isa} {k : Contract isa} {rb : 
   have hspu : u₁.sp = u₂.sp := by rw [hsp₁, hsp₂, hsp0]
   obtain ⟨fr₁, fw₁, fs₁, fm₁, fd₁⟩ := clearedOf_frame b cl u₁
   obtain ⟨fr₂, fw₂, fs₂, fm₂, fd₂⟩ := clearedOf_frame b cl u₂
-  obtain ⟨Ag, Av, Ac, An, Az, Af⟩ := clearedOf_agree hwf hkp f₁ f₂ ha₁ ha₂ hg hvv
+  obtain ⟨Ag, Av, Ac, An, Az, Af⟩ := clearedOf_agree hwf hkp f₁ f₂ ha₁ ha₂ hg hvv hdit
   refine ⟨fr₁.trans (hrd₁.trans (hrd.trans (hrd₂.symm.trans fr₂.symm))),
     fw₁.trans (hwr₁.trans (hwr.trans (hwr₂.symm.trans fw₂.symm))), fun q hq0 => ?_,
     by simp only [hg0₁, hg0₂], fs₁.trans (hspu.trans fs₂.symm), Ac, An, Az, Af,
