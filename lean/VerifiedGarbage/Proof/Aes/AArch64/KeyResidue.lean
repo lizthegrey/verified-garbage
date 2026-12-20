@@ -15,6 +15,8 @@ public import VerifiedGarbage.Proof.Framework.AArch64.ResidueWin
 public meta import VerifiedGarbage.Proof.Framework.AArch64.ResidueWin
 public import VerifiedGarbage.TCB.AArch64.Residue
 public meta import VerifiedGarbage.TCB.AArch64.Residue
+import VerifiedGarbage.Proof.Aes.Scratch
+import VerifiedGarbage.Proof.Framework.AArch64.Framed
 import VerifiedGarbage.Proof.Framework.AArch64.Clears
 meta import VerifiedGarbage.Proof.Framework.AArch64.Clears
 import VerifiedGarbage.Proof.Framework.AArch64.Lit
@@ -37,7 +39,7 @@ namespace VG.Proof.Aes.AArch64.KeyResidue
 open VG VG.AArch64 VG.Impl.Scrub.AArch64 VG.AArch64.RTaintG
 
 /-- `vg_aes_expand_key`. -/
-abbrev expandKeyCode : Prog isa := Impl.Aes.AArch64.Fn.expandKey
+abbrev expandKeyCode : Prog isa := Impl.Aes.AArch64.Fn.expandKey.body
 
 theorem expandKeyCode_verified : Verified AArch64.target expandKeyCode (Spec.Aes.expandKeyContract AArch64.abi 512) :=
   Clears.Verified.withClears (Proof.Aes.AArch64.expandKey_framed Proof.Aes.AArch64.expandKey_verified) (by decide)
@@ -47,7 +49,7 @@ theorem expandKeyCode_noResidue : NoResidue expandKeyCode (Spec.Aes.expandKeyCon
     (sp_of_pre (sig := Spec.Aes.expandKeyApi.sig) (by decide) (by decide) (Nat.le_refl _)) ⟨_, by taint_decide_ct⟩
 
 /-- `vg_aes_expand_key_aes`. -/
-abbrev expandKeyAesCode : Prog isa := Impl.Aes.AArch64.Fn.expandKeyAes
+abbrev expandKeyAesCode : Prog isa := Impl.Aes.AArch64.Fn.expandKeyAes.body
 
 theorem expandKeyAesCode_verified : Verified AArch64.target expandKeyAesCode (Spec.Aes.expandKeyContract AArch64.abi 512) :=
   Clears.Verified.withClears (Proof.Aes.AArch64.expandKey_framed Proof.Aes.AArch64.Aese.Key.expandKey_verified) (by decide)
@@ -56,10 +58,9 @@ theorem expandKeyAesCode_noResidue : NoResidue expandKeyAesCode (Spec.Aes.expand
   noResidue_of_doneG expandKeyAesCode_verified ⟨by decide, by decide, by decide⟩
     (sp_of_pre (sig := Spec.Aes.expandKeyApi.sig) (by decide) (by decide) (Nat.le_refl _)) ⟨_, by taint_decide_ct⟩
 
-/-- The function as its registration binds it: it meets its contract in constant time and returns
-without secret residue. -/
-theorem _root_.VG.Proof.Aes.AArch64.KeyResidue.expandKeyCode_scrubbed :
-    VerifiedScrubbed AArch64.target Impl.Aes.AArch64.Fn.expandKey
+/-- `expandKeyCode_scrubbed`, before the function is put in its frame. -/
+theorem _root_.VG.Proof.Aes.AArch64.KeyResidue.expandKeyCode_scrubbed.body :
+    VerifiedScrubbed AArch64.target Impl.Aes.AArch64.Fn.expandKey.body
       (Spec.Aes.expandKeyContract AArch64.abi 512) 0 :=
   ⟨Proof.Aes.AArch64.KeyResidue.expandKeyCode_verified,
     Proof.Aes.AArch64.KeyResidue.expandKeyCode_noResidue, (fun ty _ h => by cases ty <;> cases h),
@@ -67,11 +68,28 @@ theorem _root_.VG.Proof.Aes.AArch64.KeyResidue.expandKeyCode_scrubbed :
 
 /-- The function as its registration binds it: it meets its contract in constant time and returns
 without secret residue. -/
-theorem _root_.VG.Proof.Aes.AArch64.KeyResidue.expandKeyAesCode_scrubbed :
-    VerifiedScrubbed AArch64.target Impl.Aes.AArch64.Fn.expandKeyAes
+theorem _root_.VG.Proof.Aes.AArch64.KeyResidue.expandKeyCode_scrubbed :
+    VerifiedScrubbed AArch64.target Impl.Aes.AArch64.Fn.expandKey
+      (Spec.Aes.expandKeyContract AArch64.abi (512 + 16)) 0 :=
+  AArch64.framed_scrubbed .abi Proof.Aes.AArch64.KeyResidue.expandKeyCode_scrubbed.body (by lit_decide) (by decide)
+    (fun vs m m₁ m₂ r hl _ => Proof.Aes.expandKeyPostOut_local _ vs m m₁ m₂ r hl)
+    (AArch64.sat_regsOf (List.replicate 8 16) (by decide) (by decide) (by decide +kernel) (.inl rfl))
+
+/-- `expandKeyAesCode_scrubbed`, before the function is put in its frame. -/
+theorem _root_.VG.Proof.Aes.AArch64.KeyResidue.expandKeyAesCode_scrubbed.body :
+    VerifiedScrubbed AArch64.target Impl.Aes.AArch64.Fn.expandKeyAes.body
       (Spec.Aes.expandKeyContract AArch64.abi 512) 0 :=
   ⟨Proof.Aes.AArch64.KeyResidue.expandKeyAesCode_verified,
     Proof.Aes.AArch64.KeyResidue.expandKeyAesCode_noResidue, (fun ty _ h => by cases ty <;> cases h),
     fpSafe_of_allInstrs (by lit_decide)⟩
+
+/-- The function as its registration binds it: it meets its contract in constant time and returns
+without secret residue. -/
+theorem _root_.VG.Proof.Aes.AArch64.KeyResidue.expandKeyAesCode_scrubbed :
+    VerifiedScrubbed AArch64.target Impl.Aes.AArch64.Fn.expandKeyAes
+      (Spec.Aes.expandKeyContract AArch64.abi (512 + 16)) 0 :=
+  AArch64.framed_scrubbed .abi Proof.Aes.AArch64.KeyResidue.expandKeyAesCode_scrubbed.body (by lit_decide) (by decide)
+    (fun vs m m₁ m₂ r hl _ => Proof.Aes.expandKeyPostOut_local _ vs m m₁ m₂ r hl)
+    (AArch64.sat_regsOf (List.replicate 8 16) (by decide) (by decide) (by decide +kernel) (.inl rfl))
 
 end VG.Proof.Aes.AArch64.KeyResidue

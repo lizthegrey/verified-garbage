@@ -1,6 +1,7 @@
 module
 
 public import VerifiedGarbage.TCB.Registration
+import VerifiedGarbage.Proof.Framework.AArch64.Framed
 import VerifiedGarbage.Proof.Sm3.AArch64.Stream.Init
 public import VerifiedGarbage.Proof.Sm3.AArch64.Stream.Md
 public import VerifiedGarbage.Proof.Sm3.Scratch
@@ -158,23 +159,47 @@ theorem finalize_side (v : Compress) :
     Code.aarch64Depth, Instr.frameUnits, v.finalizeDepth]
   decide
 
-/-- `vg_sm3_update` over `v` as emitted, cleanup included. -/
-theorem update_scrubbed (v : Compress) :
-    VerifiedScrubbed AArch64.target (Impl.Sm3.AArch64.Stream.Fn.update v.impl)
+/-- `update_scrubbed`, before the function is put in its frame. -/
+theorem update_scrubbed.body (v : Compress) :
+    VerifiedScrubbed AArch64.target (Impl.Sm3.AArch64.Stream.Fn.update.body v.impl)
       (Spec.Sm3.updateContract AArch64.abi (16 + 112)) 0 :=
   verifiedScrubbedAll (api := Spec.Sm3.updateApi)
     { suffix := v.suffix
       code := Impl.StackScratch.AArch64.withStackScratch 112 .x4 v.update
       verified := update v } _ updateOk (update_side v)
 
-/-- `vg_sm3_finalize` over `v` as emitted, cleanup included. -/
-theorem finalize_scrubbed (v : Compress) :
-    VerifiedScrubbed AArch64.target (Impl.Sm3.AArch64.Stream.Fn.finalize v.impl)
+/-- `vg_sm3_update` over `v` as emitted, cleanup included. -/
+theorem update_scrubbed (v : Compress) :
+    VerifiedScrubbed AArch64.target (Impl.Sm3.AArch64.Stream.Fn.update v.impl)
+      (Spec.Sm3.updateContract AArch64.abi (16 + 112 + 16)) 0 :=
+  AArch64.framed_ok .abi (update_scrubbed.body v)
+    (by
+      unfold Impl.Sm3.AArch64.Stream.Fn.update.body
+      exact AArch64.noIcall_scrubAll (AArch64.noIcall_of_scrubSide (update_side v)))
+    (by decide)
+    (by decide) Proof.Sm3.AArch64.Shared.updateOk
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
+
+/-- `finalize_scrubbed`, before the function is put in its frame. -/
+theorem finalize_scrubbed.body (v : Compress) :
+    VerifiedScrubbed AArch64.target (Impl.Sm3.AArch64.Stream.Fn.finalize.body v.impl)
       (Spec.Sm3.finalizeContract AArch64.abi (16 + 112)) 0 :=
   verifiedScrubbedAll (api := Spec.Sm3.finalizeApi)
     { suffix := v.suffix
       code := Impl.StackScratch.AArch64.withStackScratch 112 .x3 v.finalize
       verified := finalize v } _ finalizeOk (finalize_side v)
+
+/-- `vg_sm3_finalize` over `v` as emitted, cleanup included. -/
+theorem finalize_scrubbed (v : Compress) :
+    VerifiedScrubbed AArch64.target (Impl.Sm3.AArch64.Stream.Fn.finalize v.impl)
+      (Spec.Sm3.finalizeContract AArch64.abi (16 + 112 + 16)) 0 :=
+  AArch64.framed_ok .abi (finalize_scrubbed.body v)
+    (by
+      unfold Impl.Sm3.AArch64.Stream.Fn.finalize.body
+      exact AArch64.noIcall_scrubAll (AArch64.noIcall_of_scrubSide (finalize_side v)))
+    (by decide)
+    (by decide) Proof.Sm3.AArch64.Shared.finalizeOk
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
 
 /-- The function as its registration binds it: it meets its contract in constant time and returns
 without secret residue. -/

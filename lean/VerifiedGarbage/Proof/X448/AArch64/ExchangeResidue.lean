@@ -15,6 +15,7 @@ public import VerifiedGarbage.Proof.X448.AArch64.Fast.Verified
 public meta import VerifiedGarbage.Proof.X448.AArch64.Fast.Verified
 public import VerifiedGarbage.TCB.AArch64.Residue
 public meta import VerifiedGarbage.TCB.AArch64.Residue
+import VerifiedGarbage.Proof.Framework.AArch64.Framed
 import VerifiedGarbage.Proof.Framework.AArch64.Clears
 meta import VerifiedGarbage.Proof.Framework.AArch64.Clears
 import VerifiedGarbage.Proof.Framework.AArch64.Lit
@@ -77,15 +78,23 @@ theorem exchangeScrubOk : RTaintF.ScrubOk (Spec.X448.exchangeContract AArch64.ab
   exchangeOk
 
 /-- `vg_x448_exchange`. -/
-abbrev exchangeCode : Prog isa := Impl.X448.AArch64.Fn.exchange
+abbrev exchangeCode : Prog isa := Impl.X448.AArch64.Fn.exchange.body
+
+/-- `exchangeCode_scrubbed`, before the function is put in its frame. -/
+theorem _root_.VG.Proof.X448.AArch64.ExchangeResidue.exchangeCode_scrubbed.body :
+    VerifiedScrubbed AArch64.target Impl.X448.AArch64.Fn.exchange.body
+      (Spec.X448.exchangeContract AArch64.abi 16) 32 :=
+  AArch64.Scrub.verifiedScrubbedSel (P₀ := 0) exchangeBase_verified ⟨by decide, by decide, by decide⟩ (by decide) exchangeScrubOk
+    (fun _ _ _ _ _ hb => by simp at hb) ⟨_, by taint_decide_ct⟩
+    (by lit_decide)
 
 /-- The function as its registration binds it: it meets its contract in constant time and returns
 without secret residue. -/
 theorem _root_.VG.Proof.X448.AArch64.ExchangeResidue.exchangeCode_scrubbed :
     VerifiedScrubbed AArch64.target Impl.X448.AArch64.Fn.exchange
-      (Spec.X448.exchangeContract AArch64.abi 16) 32 :=
-  AArch64.Scrub.verifiedScrubbedSel (P₀ := 0) exchangeBase_verified ⟨by decide, by decide, by decide⟩ (by decide) exchangeScrubOk
-    (fun _ _ _ _ _ hb => by simp at hb) ⟨_, by taint_decide_ct⟩
-    (by lit_decide)
+      (Spec.X448.exchangeContract AArch64.abi (16 + 16)) 32 :=
+  AArch64.framed_sel .abi Proof.X448.AArch64.ExchangeResidue.exchangeCode_scrubbed.body (by lit_decide) (by decide)
+    (by decide) Proof.X448.AArch64.ExchangeResidue.exchangeScrubOk
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
 
 end VG.Proof.X448.AArch64.ExchangeResidue

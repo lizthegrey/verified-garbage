@@ -1,5 +1,6 @@
 module
 
+public import VerifiedGarbage.Impl.Frame.AArch64
 public import VerifiedGarbage.Impl.Idea.AArch64
 public import VerifiedGarbage.Impl.Idea.AArch64.FbFinal
 public import VerifiedGarbage.Impl.Idea.AArch64.Modes
@@ -22,37 +23,77 @@ namespace VG.Impl.Idea.AArch64.Fn
 open VG.AArch64
 open VG.Impl.Scrub.AArch64
 
-def cbcDecryptChained : Prog isa :=
+/-- The code of `cbcDecryptChained`, cleanup included, before its frame. -/
+def cbcDecryptChained.body : Prog isa :=
   withClears [.x3, .x4, .x6, .x7, .x8, .x9, .x10, .x11, .x12] [] none
     (Impl.StackScratch.AArch64.withStackScratchWiped 208 .x4 26 Impl.Idea.AArch64.cbcDecryptChained)
 
-def cbcEncryptChained : Prog isa :=
+/-- `cbcDecryptChained`, in its frame. -/
+def cbcDecryptChained : Prog AArch64.isa :=
+  Frame.AArch64.framed cbcDecryptChained.body
+
+/-- The code of `cbcEncryptChained`, cleanup included, before its frame. -/
+def cbcEncryptChained.body : Prog isa :=
   withClears [.x3, .x4, .x6, .x7, .x8, .x9, .x10, .x11, .x12, .x13, .x14] [] none
     (Impl.StackScratch.AArch64.withStackScratchWiped 208 .x4 26 Impl.Idea.AArch64.cbcEncryptChained)
 
-def cfbDecrypt : Prog isa :=
+/-- `cbcEncryptChained`, in its frame. -/
+def cbcEncryptChained : Prog AArch64.isa :=
+  Frame.AArch64.framed cbcEncryptChained.body
+
+/-- The code of `cfbDecrypt`, cleanup included, before its frame. -/
+def cfbDecrypt.body : Prog isa :=
   withClears [.x3, .x4, .x6, .x7, .x8, .x9, .x10, .x11, .x12, .x13, .x14] [] none
     (Impl.StackScratch.AArch64.withStackScratchWiped 208 .x4 26 Impl.Idea.AArch64.cfbDecrypt)
 
-def cfbDecryptFinal : Prog isa :=
+/-- `cfbDecrypt`, in its frame. -/
+def cfbDecrypt : Prog AArch64.isa :=
+  Frame.AArch64.framed cfbDecrypt.body
+
+/-- The code of `cfbDecryptFinal`, cleanup included, before its frame. -/
+def cfbDecryptFinal.body : Prog isa :=
   withClears [.x3, .x4, .x6, .x7, .x9, .x10, .x11, .x12, .x13, .x14] [] none
     (Impl.StackScratch.AArch64.withStackScratchWiped 208 .x4 26 Impl.Idea.AArch64.cfbDecryptFinal)
 
-def cfbEncrypt : Prog isa :=
+/-- `cfbDecryptFinal`, in its frame. -/
+def cfbDecryptFinal : Prog AArch64.isa :=
+  Frame.AArch64.framed cfbDecryptFinal.body
+
+/-- The code of `cfbEncrypt`, cleanup included, before its frame. -/
+def cfbEncrypt.body : Prog isa :=
   withClears [.x3, .x4, .x6, .x7, .x8, .x9, .x10, .x11, .x12, .x13, .x14] [] none
     (Impl.StackScratch.AArch64.withStackScratchWiped 208 .x4 26 Impl.Idea.AArch64.cfbEncrypt)
 
-def cfbEncryptFinal : Prog isa :=
+/-- `cfbEncrypt`, in its frame. -/
+def cfbEncrypt : Prog AArch64.isa :=
+  Frame.AArch64.framed cfbEncrypt.body
+
+/-- The code of `cfbEncryptFinal`, cleanup included, before its frame. -/
+def cfbEncryptFinal.body : Prog isa :=
   withClears [.x3, .x4, .x6, .x7, .x9, .x10, .x11, .x12, .x13, .x14] [] none
     (Impl.StackScratch.AArch64.withStackScratchWiped 208 .x4 26 Impl.Idea.AArch64.cfbEncryptFinal)
 
-def ofb : Prog isa :=
+/-- `cfbEncryptFinal`, in its frame. -/
+def cfbEncryptFinal : Prog AArch64.isa :=
+  Frame.AArch64.framed cfbEncryptFinal.body
+
+/-- The code of `ofb`, cleanup included, before its frame. -/
+def ofb.body : Prog isa :=
   withClears [.x3, .x4, .x6, .x7, .x8, .x9, .x10, .x11, .x12, .x13, .x14] [] none
     (Impl.StackScratch.AArch64.withStackScratchWiped 208 .x4 26 Impl.Idea.AArch64.ofb)
 
-def ofbFinal : Prog isa :=
+/-- `ofb`, in its frame. -/
+def ofb : Prog AArch64.isa :=
+  Frame.AArch64.framed ofb.body
+
+/-- The code of `ofbFinal`, cleanup included, before its frame. -/
+def ofbFinal.body : Prog isa :=
   withClears [.x3, .x4, .x6, .x7, .x9, .x10, .x11, .x12, .x13, .x14] [] none
     (Impl.StackScratch.AArch64.withStackScratchWiped 208 .x4 26 Impl.Idea.AArch64.ofbFinal)
+
+/-- `ofbFinal`, in its frame. -/
+def ofbFinal : Prog AArch64.isa :=
+  Frame.AArch64.framed ofbFinal.body
 
 /-- `ecb`, then what it leaves cleared. -/
 def ecb : Prog isa :=

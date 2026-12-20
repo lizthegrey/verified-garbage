@@ -8,6 +8,7 @@ public import VerifiedGarbage.Proof.Poly1305.AArch64.Init
 public import VerifiedGarbage.Proof.Poly1305.AArch64.Radix64.Finalize
 public import VerifiedGarbage.Proof.Poly1305.AArch64.Radix64.Update
 public import VerifiedGarbage.Spec.Poly1305.Contract
+import VerifiedGarbage.Proof.Framework.AArch64.Framed
 import VerifiedGarbage.Proof.Framework.AArch64.Exec
 import VerifiedGarbage.Proof.Framework.AArch64.RegUpd
 import VerifiedGarbage.Proof.Framework.AArch64.StackScratch
@@ -363,22 +364,43 @@ theorem init : VerifiedScrubbed target Impl.Poly1305.AArch64.init (initContract 
   ⟨init_verified, init_noResidue _, (fun ty _ h => by cases ty <;> cases h),
     fpSafe_of_allInstrs (by lit_decide)⟩
 
-theorem update : VerifiedScrubbed target Impl.Poly1305.AArch64.Fn.update (updateContract abi 128) 0 :=
+/-- `update`, before the function is put in its frame. -/
+theorem update.body : VerifiedScrubbed target Impl.Poly1305.AArch64.Fn.update.body (updateContract abi 128) 0 :=
   verifiedScrubbedAll (api := updateApi)
     { code := Impl.StackScratch.AArch64.withStackScratch 128 .x4 Impl.Poly1305.AArch64.Radix64.update,
       verified := Radix64.update_framed }
     _ (Scrub.updateOk 128) (by dsimp only; lit_decide)
 
-theorem updateNeon : VerifiedScrubbed target Impl.Poly1305.AArch64.Fn.updateNeon (updateContract abi 128) 0 :=
+/-- `update`, in its frame. -/
+theorem update : VerifiedScrubbed target Impl.Poly1305.AArch64.Fn.update (updateContract abi (128 + 16)) 0 :=
+  AArch64.framed_ok .abi update.body (by lit_decide) (by decide)
+    (by decide) (Proof.Poly1305.AArch64.Scrub.updateOk _)
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
+
+/-- `updateNeon`, before the function is put in its frame. -/
+theorem updateNeon.body : VerifiedScrubbed target Impl.Poly1305.AArch64.Fn.updateNeon.body (updateContract abi 128) 0 :=
   verifiedScrubbedAll (api := updateApi)
     { code := Impl.StackScratch.AArch64.withStackScratch 128 .x4 Impl.Poly1305.AArch64.Vector.update,
       verified := Vector.update_framed }
     _ (Scrub.updateOk 128) (by dsimp only; lit_decide)
 
-theorem finalize : VerifiedScrubbed target Impl.Poly1305.AArch64.Fn.finalize (finalizeContract abi 128) 0 :=
+/-- `updateNeon`, in its frame. -/
+theorem updateNeon : VerifiedScrubbed target Impl.Poly1305.AArch64.Fn.updateNeon (updateContract abi (128 + 16)) 0 :=
+  AArch64.framed_ok .abi updateNeon.body (by lit_decide) (by decide)
+    (by decide) (Proof.Poly1305.AArch64.Scrub.updateOk _)
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
+
+/-- `finalize`, before the function is put in its frame. -/
+theorem finalize.body : VerifiedScrubbed target Impl.Poly1305.AArch64.Fn.finalize.body (finalizeContract abi 128) 0 :=
   verifiedScrubbedAll (api := finalizeApi)
     { code := Impl.StackScratch.AArch64.withStackScratch 128 .x3 Impl.Poly1305.AArch64.Radix64.finalize,
       verified := Radix64.finalize_framed }
     _ (Scrub.finalizeOk 128) (by dsimp only; lit_decide)
+
+/-- `finalize`, in its frame. -/
+theorem finalize : VerifiedScrubbed target Impl.Poly1305.AArch64.Fn.finalize (finalizeContract abi (128 + 16)) 0 :=
+  AArch64.framed_ok .abi finalize.body (by lit_decide) (by decide)
+    (by decide) (Proof.Poly1305.AArch64.Scrub.finalizeOk _)
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
 
 end VG.Proof.Poly1305.AArch64.Fn

@@ -5,6 +5,7 @@ public import VerifiedGarbage.Spec.Camellia.CtrFinal
 public import VerifiedGarbage.Proof.Framework.AArch64.ScrubAll
 public import VerifiedGarbage.Proof.Framework.AArch64.ScrubProved
 public import VerifiedGarbage.Proof.Camellia.AArch64.CtrFinal
+import VerifiedGarbage.Proof.Framework.AArch64.Framed
 import VerifiedGarbage.Proof.Camellia.AArch64.Lit
 import VerifiedGarbage.Proof.AesEcb.Wipe
 import VerifiedGarbage.Proof.AesCbc.Wipe
@@ -68,17 +69,32 @@ namespace VG.Proof.Camellia.AArch64.Fn
 
 open VG.AArch64 VG.AArch64.Scrub
 
-theorem ctr : VerifiedScrubbed target Impl.Camellia.AArch64.Fn.ctr (Spec.Camellia.ctrContract abi 3344) 0 :=
+/-- `ctr`, before the function is put in its frame. -/
+theorem ctr.body : VerifiedScrubbed target Impl.Camellia.AArch64.Fn.ctr.body (Spec.Camellia.ctrContract abi 3344) 0 :=
   verifiedScrubbedAll (api := Spec.Camellia.ctrApi)
     { code := Impl.StackScratch.AArch64.withStackScratch 3344 .x5 Impl.Camellia.AArch64.ctr,
       verified := ctr_framed }
     _ CtrScrub.ctrOk (by dsimp only; lit_decide)
 
-theorem ctrFinal :
-    VerifiedScrubbed target Impl.Camellia.AArch64.Fn.ctrFinal (Spec.Camellia.ctrFinalContract abi 3424) 0 :=
+/-- `ctr`, in its frame. -/
+theorem ctr : VerifiedScrubbed target Impl.Camellia.AArch64.Fn.ctr (Spec.Camellia.ctrContract abi (3344 + 16)) 0 :=
+  AArch64.framed_ok .abi ctr.body (by lit_decide) (by decide)
+    (by decide) Proof.Camellia.AArch64.CtrScrub.ctrOk
+    (AArch64.sat_regsOf (List.replicate 8 18) (by decide) (by decide) (by decide +kernel) (.inl rfl))
+
+/-- `ctrFinal`, before the function is put in its frame. -/
+theorem ctrFinal.body :
+    VerifiedScrubbed target Impl.Camellia.AArch64.Fn.ctrFinal.body (Spec.Camellia.ctrFinalContract abi 3424) 0 :=
   verifiedScrubbedAll (api := Spec.Camellia.ctrFinalApi)
     { code := Impl.StackScratch.AArch64.withStackScratchWiped 80 .x5 10 Impl.Camellia.AArch64.ctrFinal,
       verified := CtrFinal.ctrFinal_framed }
     _ CtrScrub.ctrFinalOk (by dsimp only; lit_decide)
+
+/-- `ctrFinal`, in its frame. -/
+theorem ctrFinal :
+    VerifiedScrubbed target Impl.Camellia.AArch64.Fn.ctrFinal (Spec.Camellia.ctrFinalContract abi (3424 + 16)) 0 :=
+  AArch64.framed_ok .abi ctrFinal.body (by lit_decide) (by decide)
+    (by decide) Proof.Camellia.AArch64.CtrScrub.ctrFinalOk
+    (AArch64.sat_regsOf (List.replicate 8 18) (by decide) (by decide) (by decide +kernel) (.inl rfl))
 
 end VG.Proof.Camellia.AArch64.Fn

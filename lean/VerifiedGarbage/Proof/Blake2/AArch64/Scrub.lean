@@ -4,6 +4,7 @@ public import VerifiedGarbage.Spec.Blake2.Contract
 public import VerifiedGarbage.Proof.Framework.AArch64.ScrubProved
 public import VerifiedGarbage.Proof.Blake2.AArch64.Stream.Verified
 public import VerifiedGarbage.Proof.Blake2.AArch64.Stream.CT
+import VerifiedGarbage.Proof.Framework.AArch64.Framed
 import VerifiedGarbage.Proof.Blake2.AArch64.Stream.Lit
 import VerifiedGarbage.Proof.Blake2.AArch64.Lit
 import VerifiedGarbage.Proof.Blake2.Scratch
@@ -60,37 +61,69 @@ theorem initB :
   ⟨Stream.initBCleared_verified, Stream.initBCleared_noResidue _, (fun ty _ h => by cases ty <;> cases h),
     fpSafe_of_allInstrs (by lit_decide)⟩
 
-theorem updateB :
-    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.update b) (updateBContract abi (16 + 112)) 0 :=
+/-- `updateB`, before the function is put in its frame. -/
+theorem updateB.body :
+    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.update.body b) (updateBContract abi (16 + 112)) 0 :=
   verifiedScrubbedAll (api := updateBApi)
     { code := Impl.StackScratch.AArch64.withStackScratch 112 .x4 (Impl.Blake2.AArch64.Stream.update b),
       verified := Stream.updateB_framed }
     _ (Scrub.updateBOk 128) (by dsimp only; lit_decide)
 
-theorem finalizeB :
-    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.finalize b) (finalizeBContract abi (16 + 112)) 0 :=
+/-- `updateB`, in its frame. -/
+theorem updateB :
+    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.update b) (updateBContract abi (16 + 112 + 16)) 0 :=
+  AArch64.framed_ok .abi updateB.body (by lit_decide) (by decide)
+    (by decide) (Proof.Blake2.AArch64.Scrub.updateBOk _)
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
+
+/-- `finalizeB`, before the function is put in its frame. -/
+theorem finalizeB.body :
+    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.finalize.body b) (finalizeBContract abi (16 + 112)) 0 :=
   verifiedScrubbedAll (api := finalizeBApi)
     { code := Impl.StackScratch.AArch64.withStackScratch 112 .x3 (Impl.Blake2.AArch64.Stream.finalize b),
       verified := Stream.finalizeB_framed }
     _ (Scrub.finalizeBOk 128) (by dsimp only; lit_decide)
+
+/-- `finalizeB`, in its frame. -/
+theorem finalizeB :
+    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.finalize b) (finalizeBContract abi (16 + 112 + 16)) 0 :=
+  AArch64.framed_ok .abi finalizeB.body (by lit_decide) (by decide)
+    (by decide) (Proof.Blake2.AArch64.Scrub.finalizeBOk _)
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
 
 theorem initS :
     VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.init s) (initSContract abi) 0 :=
   ⟨Stream.initSCleared_verified, Stream.initSCleared_noResidue _, (fun ty _ h => by cases ty <;> cases h),
     fpSafe_of_allInstrs (by lit_decide)⟩
 
-theorem updateS :
-    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.update s) (updateSContract abi (16 + 112)) 0 :=
+/-- `updateS`, before the function is put in its frame. -/
+theorem updateS.body :
+    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.update.body s) (updateSContract abi (16 + 112)) 0 :=
   verifiedScrubbedAll (api := updateSApi)
     { code := Impl.StackScratch.AArch64.withStackScratch 112 .x4 (Impl.Blake2.AArch64.Stream.update s),
       verified := Stream.updateS_framed }
     _ (Scrub.updateSOk 128) (by dsimp only; lit_decide)
 
-theorem finalizeS :
-    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.finalize s) (finalizeSContract abi (16 + 112)) 0 :=
+/-- `updateS`, in its frame. -/
+theorem updateS :
+    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.update s) (updateSContract abi (16 + 112 + 16)) 0 :=
+  AArch64.framed_ok .abi updateS.body (by lit_decide) (by decide)
+    (by decide) (Proof.Blake2.AArch64.Scrub.updateSOk _)
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
+
+/-- `finalizeS`, before the function is put in its frame. -/
+theorem finalizeS.body :
+    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.finalize.body s) (finalizeSContract abi (16 + 112)) 0 :=
   verifiedScrubbedAll (api := finalizeSApi)
     { code := Impl.StackScratch.AArch64.withStackScratch 112 .x3 (Impl.Blake2.AArch64.Stream.finalize s),
       verified := Stream.finalizeS_framed }
     _ (Scrub.finalizeSOk 128) (by dsimp only; lit_decide)
+
+/-- `finalizeS`, in its frame. -/
+theorem finalizeS :
+    VerifiedScrubbed target (Impl.Blake2.AArch64.Fn.finalize s) (finalizeSContract abi (16 + 112 + 16)) 0 :=
+  AArch64.framed_ok .abi finalizeS.body (by lit_decide) (by decide)
+    (by decide) (Proof.Blake2.AArch64.Scrub.finalizeSOk _)
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
 
 end VG.Proof.Blake2.AArch64.Fn

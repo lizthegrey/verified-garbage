@@ -13,6 +13,7 @@ public import VerifiedGarbage.Proof.AesOfb.Spec
 public import VerifiedGarbage.Proof.Framework.AArch64.ScrubProved
 public import VerifiedGarbage.Proof.Framework.Scratch
 public import VerifiedGarbage.Spec.Ofb.Contract
+import VerifiedGarbage.Proof.Framework.AArch64.Framed
 import VerifiedGarbage.Proof.Aes.AArch64.CodeLit
 import VerifiedGarbage.Proof.AesCbc.AArch64.CT
 import VerifiedGarbage.Proof.AesCbc.AArch64.Verified
@@ -239,13 +240,25 @@ theorem cryptFinal_side (v : Proof.Aes.AArch64.BlocksImpl) :
     Code.aarch64Depth, AArch64.Instr.frameUnits, Proof.Aes.AArch64.depth_of_noFrames v.encNoFrames]
   decide
 
-/-- `vg_aes_ofb_final` as emitted, cleanup included. -/
-theorem cryptFinal_scrubbed (v : Proof.Aes.AArch64.BlocksImpl) :
-    VerifiedScrubbed AArch64.target (Impl.AesOfb.AArch64.Fn.cryptFinal v.enc v.suffix)
+/-- `cryptFinal_scrubbed`, before the function is put in its frame. -/
+theorem cryptFinal_scrubbed.body (v : Proof.Aes.AArch64.BlocksImpl) :
+    VerifiedScrubbed AArch64.target (Impl.AesOfb.AArch64.Fn.cryptFinal.body v.enc v.suffix)
       (Spec.Ofb.aesFinalContract AArch64.abi 64) 0 :=
   AArch64.Scrub.verifiedScrubbedAll (api := Spec.Ofb.aesFinalApi)
     { code := Impl.StackScratch.AArch64.withStackScratchWiped 64 .x6 8 (Impl.AesOfb.AArch64.cryptFinal v.enc v.suffix)
       verified := Proof.AesOfb.final_keyed (cryptFinal_framed v) } _
     Proof.Aes.AArch64.ModesScrub.ofbFinalOk (cryptFinal_side v)
+
+/-- `vg_aes_ofb_final` as emitted, cleanup included. -/
+theorem cryptFinal_scrubbed (v : Proof.Aes.AArch64.BlocksImpl) :
+    VerifiedScrubbed AArch64.target (Impl.AesOfb.AArch64.Fn.cryptFinal v.enc v.suffix)
+      (Spec.Ofb.aesFinalContract AArch64.abi (64 + 16)) 0 :=
+  AArch64.framed_ok .abi (cryptFinal_scrubbed.body v)
+    (by
+      unfold Impl.AesOfb.AArch64.Fn.cryptFinal.body
+      exact AArch64.noIcall_scrubAll (AArch64.noIcall_of_scrubSide (cryptFinal_side v)))
+    (by decide)
+    (by decide) Proof.Aes.AArch64.ModesScrub.ofbFinalOk
+    (AArch64.sat_regsOf (List.replicate 8 10) (by decide) (by decide) (by decide +kernel) (.inl rfl))
 
 end VG.Proof.AesOfb.AArch64

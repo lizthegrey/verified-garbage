@@ -1,5 +1,6 @@
 module
 
+public import VerifiedGarbage.Impl.Frame.AArch64
 public import VerifiedGarbage.Impl.Aes.AArch64.Aese
 public import VerifiedGarbage.Impl.Aes.AArch64.ExpandKey
 public import VerifiedGarbage.Impl.Scrub.AArch64
@@ -21,16 +22,24 @@ namespace VG.Impl.Aes.AArch64.Fn
 open VG.AArch64
 open VG.Impl.Scrub.AArch64
 
-/-- `vg_aes_expand_key_aes`. -/
-def expandKeyAes : Prog isa :=
+/-- The code of `expandKeyAes`, cleanup included, before its frame. -/
+def expandKeyAes.body : Prog isa :=
   withClears [.x4, .x5, .x6, .x7, .x8, .x9, .x11, .x12, .x13]
     [.v1] none
     (Impl.StackScratch.AArch64.withStackScratchWiped 512 .x3 64 Impl.Aes.AArch64.Aese.expandKey)
 
-/-- `vg_aes_expand_key`. -/
-def expandKey : Prog isa :=
+/-- `vg_aes_expand_key_aes`. -/
+def expandKeyAes : Prog AArch64.isa :=
+  Frame.AArch64.framed expandKeyAes.body
+
+/-- The code of `expandKey`, cleanup included, before its frame. -/
+def expandKey.body : Prog isa :=
   withClears [.x6, .x8]
     [.v0, .v1, .v2, .v3] none
     (Impl.StackScratch.AArch64.withStackScratchWiped 512 .x3 64 Impl.Aes.AArch64.expandKey)
+
+/-- `vg_aes_expand_key`. -/
+def expandKey : Prog AArch64.isa :=
+  Frame.AArch64.framed expandKey.body
 
 end VG.Impl.Aes.AArch64.Fn

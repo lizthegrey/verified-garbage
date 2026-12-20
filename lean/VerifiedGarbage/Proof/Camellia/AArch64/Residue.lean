@@ -19,6 +19,7 @@ public import VerifiedGarbage.TCB.AArch64.Residue
 public meta import VerifiedGarbage.TCB.AArch64.Residue
 public import VerifiedGarbage.Proof.Framework.AArch64.ResidueWin
 public meta import VerifiedGarbage.Proof.Framework.AArch64.ResidueWin
+import VerifiedGarbage.Proof.Framework.AArch64.Framed
 import VerifiedGarbage.Proof.Framework.AArch64.ScrubProved
 meta import VerifiedGarbage.Proof.Framework.AArch64.ScrubProved
 import VerifiedGarbage.Proof.Framework.AArch64.Clears
@@ -52,7 +53,7 @@ namespace VG.Proof.Camellia.AArch64.Residue
 open VG VG.AArch64 VG.AArch64.Scrub VG.Impl.Scrub.AArch64 VG.AArch64.RTaintG
 
 /-- `vg_camellia_expand_key`. -/
-abbrev expandKeyCode : Prog isa := Impl.Camellia.AArch64.Fn.expandKey
+abbrev expandKeyCode : Prog isa := Impl.Camellia.AArch64.Fn.expandKey.body
 
 theorem expandKeyCode_verified : Verified AArch64.target expandKeyCode (Spec.Camellia.expandKeyContract AArch64.abi 160) :=
   Clears.Verified.withClears expandKey_framed (by decide)
@@ -61,14 +62,22 @@ theorem expandKeyCode_noResidue : NoResidue expandKeyCode (Spec.Camellia.expandK
   noResidue_of_doneG expandKeyCode_verified ⟨by decide, by decide, by decide⟩
     (sp_of_pre (sig := Spec.Camellia.expandKeySig) (by decide) (by decide) (Nat.le_refl _)) ⟨_, by taint_decide_ct⟩
 
-/-- The function as its registration binds it: it meets its contract in constant time and returns
-without secret residue. -/
-theorem _root_.VG.Proof.Camellia.AArch64.Residue.expandKeyCode_scrubbed :
-    VerifiedScrubbed AArch64.target Impl.Camellia.AArch64.Fn.expandKey
+/-- `expandKeyCode_scrubbed`, before the function is put in its frame. -/
+theorem _root_.VG.Proof.Camellia.AArch64.Residue.expandKeyCode_scrubbed.body :
+    VerifiedScrubbed AArch64.target Impl.Camellia.AArch64.Fn.expandKey.body
       (Spec.Camellia.expandKeyContract AArch64.abi 160) 0 :=
   ⟨Proof.Camellia.AArch64.Residue.expandKeyCode_verified,
     Proof.Camellia.AArch64.Residue.expandKeyCode_noResidue, (fun ty _ h => by cases ty <;> cases h),
     fpSafe_of_allInstrs (by lit_decide)⟩
+
+/-- The function as its registration binds it: it meets its contract in constant time and returns
+without secret residue. -/
+theorem _root_.VG.Proof.Camellia.AArch64.Residue.expandKeyCode_scrubbed :
+    VerifiedScrubbed AArch64.target Impl.Camellia.AArch64.Fn.expandKey
+      (Spec.Camellia.expandKeyContract AArch64.abi (160 + 16)) 0 :=
+  AArch64.framed_scrubbed .abi Proof.Camellia.AArch64.Residue.expandKeyCode_scrubbed.body (by lit_decide) (by decide)
+    (fun vs m m₁ m₂ r hl _ => Proof.Camellia.expandKeyPostOut_local _ vs m m₁ m₂ r hl)
+    (AArch64.sat_regsOf (List.replicate 8 16) (by decide) (by decide) (by decide +kernel) (.inl rfl))
 
 /-! ## The modes
 

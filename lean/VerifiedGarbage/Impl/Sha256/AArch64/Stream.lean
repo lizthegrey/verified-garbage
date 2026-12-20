@@ -1,5 +1,6 @@
 module
 
+public import VerifiedGarbage.Impl.Frame.AArch64
 public import VerifiedGarbage.Impl.Sha256.AArch64
 public import VerifiedGarbage.Impl.MdStream.AArch64
 public import VerifiedGarbage.Impl.Scrub.AArch64.Writes
@@ -97,27 +98,47 @@ namespace Fn
 open VG.Impl.Scrub.AArch64 (scrubOf)
 open VG.Impl.StackScratch.AArch64 (withStackScratch)
 
-/-- `vg_sha256_update` over the compression function `code`, its working space in a frame of its own. -/
-def update (name : String) (code : Prog isa) : Prog isa :=
+/-- The code of `update`, cleanup included, before its frame. -/
+def update.body (name : String) (code : Prog isa) : Prog isa :=
   scrubOf (16 + 160) 0 (withStackScratch 160 .x4 (MdStream.AArch64.update params name code))
 
-/-- `vg_sha256_finalize` over the compression function `code`, its working space in a frame of its own. -/
-def finalize (name : String) (code : Prog isa) : Prog isa :=
+/-- `vg_sha256_update` over the compression function `code`, its working space in a frame of its own. -/
+def update (name : String) (code : VG.Prog VG.AArch64.isa) : Prog AArch64.isa :=
+  Frame.AArch64.framed (update.body name code)
+
+/-- The code of `finalize`, cleanup included, before its frame. -/
+def finalize.body (name : String) (code : Prog isa) : Prog isa :=
   scrubOf (16 + 160) 0 (withStackScratch 160 .x3 (MdStream.AArch64.finalize params name code))
 
-/-- `vg_sha256_digest`, the one-shot digest over the compression function `code`, in its frame. -/
-def digest256 (name : String) (code : Prog isa) : Prog isa :=
+/-- `vg_sha256_finalize` over the compression function `code`, its working space in a frame of its own. -/
+def finalize (name : String) (code : VG.Prog VG.AArch64.isa) : Prog AArch64.isa :=
+  Frame.AArch64.framed (finalize.body name code)
+
+/-- The code of `digest256`, cleanup included, before its frame. -/
+def digest256.body (name : String) (code : Prog isa) : Prog isa :=
   scrubOf (MdStream.AArch64.OneShot.frameBytes params) 0
     (MdStream.AArch64.OneShot.digest { params with out := out256 } (initQ Spec.Sha256.H0) name code)
 
-/-- `vg_sha224_finalize` over the compression function `code`, its working space in a frame of its own. -/
-def finalize224 (name : String) (code : Prog isa) : Prog isa :=
+/-- `vg_sha256_digest`, the one-shot digest over the compression function `code`, in its frame. -/
+def digest256 (name : String) (code : VG.Prog VG.AArch64.isa) : Prog AArch64.isa :=
+  Frame.AArch64.framed (digest256.body name code)
+
+/-- The code of `finalize224`, cleanup included, before its frame. -/
+def finalize224.body (name : String) (code : Prog isa) : Prog isa :=
   scrubOf (16 + 160) 0 (withStackScratch 160 .x3 (MdStream.AArch64.finalize params224 name code))
 
-/-- `vg_sha224_digest`, the one-shot digest over the compression function `code`, in its frame. -/
-def digest224 (name : String) (code : Prog isa) : Prog isa :=
+/-- `vg_sha224_finalize` over the compression function `code`, its working space in a frame of its own. -/
+def finalize224 (name : String) (code : VG.Prog VG.AArch64.isa) : Prog AArch64.isa :=
+  Frame.AArch64.framed (finalize224.body name code)
+
+/-- The code of `digest224`, cleanup included, before its frame. -/
+def digest224.body (name : String) (code : Prog isa) : Prog isa :=
   scrubOf (MdStream.AArch64.OneShot.frameBytes params) 0
     (MdStream.AArch64.OneShot.digest { params with out := MdStream.AArch64.out32 7 true } (initQ Spec.Sha256.H0_224) name code)
+
+/-- `vg_sha224_digest`, the one-shot digest over the compression function `code`, in its frame. -/
+def digest224 (name : String) (code : VG.Prog VG.AArch64.isa) : Prog AArch64.isa :=
+  Frame.AArch64.framed (digest224.body name code)
 
 end Fn
 

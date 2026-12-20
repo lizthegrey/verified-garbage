@@ -9,6 +9,7 @@ public import VerifiedGarbage.Proof.Seed.AArch64.Frame
 public meta import VerifiedGarbage.Proof.Seed.AArch64.Frame
 public import VerifiedGarbage.Proof.Seed.AArch64.Verified
 public meta import VerifiedGarbage.Proof.Seed.AArch64.Verified
+import VerifiedGarbage.Proof.Framework.AArch64.Framed
 import VerifiedGarbage.Proof.Framework.AArch64.ScrubProved
 meta import VerifiedGarbage.Proof.Framework.AArch64.ScrubProved
 import VerifiedGarbage.Proof.Framework.AArch64.Lit
@@ -30,10 +31,9 @@ namespace VG.Proof.Seed.AArch64.EcbResidue
 
 open VG VG.AArch64 VG.AArch64.Scrub
 
-/-- The function as its registration binds it: it meets its contract in constant time and returns
-without secret residue. -/
-theorem _root_.VG.Proof.Seed.AArch64.EcbResidue.ecbEncryptCode_scrubbed :
-    VerifiedScrubbed AArch64.target Impl.Seed.AArch64.Fn.ecbEncrypt
+/-- `ecbEncryptCode_scrubbed`, before the function is put in its frame. -/
+theorem _root_.VG.Proof.Seed.AArch64.EcbResidue.ecbEncryptCode_scrubbed.body :
+    VerifiedScrubbed AArch64.target Impl.Seed.AArch64.Fn.ecbEncrypt.body
       (Spec.Seed.ecbContract AArch64.abi Spec.Seed.Direction.encrypt 1472) 0 :=
   verifiedScrubbedOfC (Proof.Seed.AArch64.ecbFew_framed .encrypt)
     (scrubAllOk_regs (sig := Spec.Seed.ecbSig) (by decide) (by decide) (Nat.le_refl _) (Proof.Seed.ecbPostOut_local _ .encrypt))
@@ -41,11 +41,36 @@ theorem _root_.VG.Proof.Seed.AArch64.EcbResidue.ecbEncryptCode_scrubbed :
 
 /-- The function as its registration binds it: it meets its contract in constant time and returns
 without secret residue. -/
-theorem _root_.VG.Proof.Seed.AArch64.EcbResidue.ecbDecryptCode_scrubbed :
-    VerifiedScrubbed AArch64.target Impl.Seed.AArch64.Fn.ecbDecrypt
+theorem _root_.VG.Proof.Seed.AArch64.EcbResidue.ecbEncryptCode_scrubbed :
+    VerifiedScrubbed AArch64.target Impl.Seed.AArch64.Fn.ecbEncrypt
+      (Spec.Seed.ecbContract AArch64.abi Spec.Seed.Direction.encrypt (1472 + 16)) 0 :=
+  AArch64.framed_scrubbed .abi Proof.Seed.AArch64.EcbResidue.ecbEncryptCode_scrubbed.body
+    (by
+      unfold Impl.Seed.AArch64.Fn.ecbEncrypt.body
+      exact AArch64.noIcall_scrubAllC (by lit_decide))
+    (by decide)
+    (fun vs m m₁ m₂ r hl _ => Proof.Seed.ecbPostOut_local _ _ vs m m₁ m₂ r hl)
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
+
+/-- `ecbDecryptCode_scrubbed`, before the function is put in its frame. -/
+theorem _root_.VG.Proof.Seed.AArch64.EcbResidue.ecbDecryptCode_scrubbed.body :
+    VerifiedScrubbed AArch64.target Impl.Seed.AArch64.Fn.ecbDecrypt.body
       (Spec.Seed.ecbContract AArch64.abi Spec.Seed.Direction.decrypt 1472) 0 :=
   verifiedScrubbedOfC (Proof.Seed.AArch64.ecbFew_framed .decrypt)
     (scrubAllOk_regs (sig := Spec.Seed.ecbSig) (by decide) (by decide) (Nat.le_refl _) (Proof.Seed.ecbPostOut_local _ .decrypt))
     (by decide) (by lit_decide) (by lit_decide) (.inl rfl)
+
+/-- The function as its registration binds it: it meets its contract in constant time and returns
+without secret residue. -/
+theorem _root_.VG.Proof.Seed.AArch64.EcbResidue.ecbDecryptCode_scrubbed :
+    VerifiedScrubbed AArch64.target Impl.Seed.AArch64.Fn.ecbDecrypt
+      (Spec.Seed.ecbContract AArch64.abi Spec.Seed.Direction.decrypt (1472 + 16)) 0 :=
+  AArch64.framed_scrubbed .abi Proof.Seed.AArch64.EcbResidue.ecbDecryptCode_scrubbed.body
+    (by
+      unfold Impl.Seed.AArch64.Fn.ecbDecrypt.body
+      exact AArch64.noIcall_scrubAllC (by lit_decide))
+    (by decide)
+    (fun vs m m₁ m₂ r hl _ => Proof.Seed.ecbPostOut_local _ _ vs m m₁ m₂ r hl)
+    (AArch64.sat_regsOf (List.replicate 8 0) (by decide) (by decide) (by decide +kernel) trivial)
 
 end VG.Proof.Seed.AArch64.EcbResidue
