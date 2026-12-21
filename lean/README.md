@@ -51,7 +51,8 @@ VerifiedGarbage/
                     verified code, and a taint-tracking checker that proves
                     constant time by evaluation
   Artifacts/      The registry: one registration file per algorithm and target,
-                  each listing the artifacts it emits
+                  each listing the artifacts it emits (untrusted: see
+                  "What you need to trust")
                   (a function generic over a callee's implementations is
                   registered once for each element of their list,
                   `Proof/Variants/<Iface>/<Target>.lean`)
@@ -206,6 +207,19 @@ implementation it may choose is proven against the same contract.
   trusted with").
 
 Everything in `Impl/` and `Proof/` is checked by Lean and need not be read.
+Nor need the registration files (`Artifacts/`), which only bind: an
+artifact's code comes with its proof (`verified`), its contract is its
+`Api`'s (`ofApi`), which `Spec/` declares (`spec_apis`), the emitter checks
+that its CPU features are those its code needs, its stack and tables of
+constants are found in its proof's contract, how much of a buffer it writes
+(`written`) is proven (`writtenOk`), and the emitter checks that its tables
+of functions (`tables`) are every table of their interface. What a
+registration chooses (`suffix`, `extra`, `vendor`, `notWith`, and the order
+of its artifacts) only decides which proven implementation runs, and where:
+a `vendor` only narrows where one runs, and none runs without the features
+its code needs. `ci/check_registrations.py` checks that a registration file
+holds nothing else (no theorems, tactic proofs, tables of constants or stack
+sizes, and no artifact built by hand).
 
 To keep review of the trusted parts focused, new specs, additions to the TCB,
 and new implementations are never combined in one PR: an implementation is
@@ -357,7 +371,7 @@ python3 ci/trim_lean_imports.py -m VerifiedGarbage.Proof.YourModule \
 `--max-affected` selects source modules within the combined target budget,
 starting with smaller verification scopes and deferring the rest. Each subset
 is replanned together with its repairs; repairs are never detached from their
-causes. Public boundaries that would require editing reviewed registrations or
+causes. Public boundaries that would require editing registration files or
 variants, or modules marked `shake: keep-all`, are retained, allowing
 independent work to proceed. Pinned private imports are preserved when a
 public repair needs an additional occurrence.
