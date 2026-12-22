@@ -3,6 +3,9 @@ module
 public import VerifiedGarbage.Proof.SlhDsa.AArch64.SignCT
 public import VerifiedGarbage.Proof.SlhDsa.AArch64.ScrubKeyGen
 import VerifiedGarbage.Proof.Framework.KernelRfl
+import VerifiedGarbage.Proof.Framework.Lit
+import VerifiedGarbage.Proof.SlhDsa.AArch64.Thash4Lit
+meta import VerifiedGarbage.Proof.Framework.Lit
 import VerifiedGarbage.Proof.SlhDsa.AArch64.ForsCTFin
 import VerifiedGarbage.Proof.Framework.Omega
 import VerifiedGarbage.Proof.Framework.Offset
@@ -78,7 +81,7 @@ theorem stub_ok {p : Params} (hp : Shake6 p) (sha3 apple : Bool) (sfx set : Stri
       Nat.ble (Code.aarch64Depth2 3 0 (Impl.SlhDsa.AArch64.Shake.sign p (stubOf (fnsOf' p sha3 apple sfx set)))) 4 =
         true := by
   rcases hp with rfl | rfl | rfl | rfl | rfl | rfl <;> cases sha3 <;>
-    exact ⟨by kernel_rfl, by kernel_rfl⟩
+    exact ⟨by rw_lit; kernel_rfl, by rw_lit; kernel_rfl⟩
 
 theorem sign_side {p : Params} (hp : Shake6 p) (T : Thash4Impl p.family p.n) (set : String) :
     sideAll (fun i => !i.writesDit) (Impl.SlhDsa.AArch64.Shake.sign p (fnsOf p T set)) = true ∧
@@ -92,7 +95,7 @@ theorem sign_side {p : Params} (hp : Shake6 p) (T : Thash4Impl p.family p.n) (se
 theorem stub_plain {p : Params} (hp : Shake6 p) (sha3 apple : Bool) (sfx set : String) :
     Impl.Frame.AArch64.plain (Impl.SlhDsa.AArch64.Shake.sign p (stubOf (fnsOf' p sha3 apple sfx set))) .rust true =
       true := by
-  rcases hp with rfl | rfl | rfl | rfl | rfl | rfl <;> cases sha3 <;> kernel_rfl
+  rcases hp with rfl | rfl | rfl | rfl | rfl | rfl <;> cases sha3 <;> (rw_lit; kernel_rfl)
 
 theorem sign_plain {p : Params} (hp : Shake6 p) (T : Thash4Impl p.family p.n) (set : String) :
     Impl.Frame.AArch64.plain (Impl.SlhDsa.AArch64.Shake.sign p (fnsOf p T set)) .rust true = true := by

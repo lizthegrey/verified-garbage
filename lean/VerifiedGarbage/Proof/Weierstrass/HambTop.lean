@@ -302,13 +302,45 @@ theorem hsafeT_tsTop_k {nf w t k : Nat} (hw : 1 ≤ w) (ht : 1 ≤ t) (hnf : 1 �
   rw [Int.mul_add, Int.mul_one]
   omega
 
+/-- The bits of `B` that a comb of `6` teeth in `2` rounds reads for its first digit, in their
+places: `Nat` arithmetic, which the kernel runs natively. -/
+def dig62 (B : Nat) : Nat :=
+  B % 2 + 4 * (B / 4 % 2) + 16 * (B / 16 % 2) + 64 * (B / 64 % 2) + 256 * (B / 256 % 2) + 1024 * (B / 1024 % 2)
+
+theorem hDig62_eq (B : Nat) : hDig B 6 2 0 0 = 2 * (dig62 B : Int) - 1365 := by
+  have e (p : Nat) : hEps B p = 2 * ((B / 2 ^ p % 2 : Nat) : Int) - 1 := by
+    rw [hEps, Nat.testBit_eq_decide_div_mod_eq]
+    rcases Nat.mod_two_eq_zero_or_one (B / 2 ^ p) with h | h <;> simp [h]
+  simp only [hDig, isum, e, dig62, Nat.reduceMul, Nat.reduceAdd, Nat.reducePow, Nat.div_one, Int.reducePow]
+  omega
+
+/-- `p` of every number below `n`: a loop the kernel runs without `Decidable` instances. -/
+def allBelow (p : Nat → Bool) : Nat → Bool
+  | 0 => true
+  | n + 1 => p n && allBelow p n
+
+theorem allBelow_spec {p : Nat → Bool} : ∀ {n : Nat}, allBelow p n = true → ∀ k < n, p k = true
+  | 0, _, k, hk => absurd hk (Nat.not_lt_zero k)
+  | n + 1, h, k, hk => by
+    rw [allBelow, Bool.and_eq_true] at h
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hk with hk | rfl
+    · exact allBelow_spec h.2 k hk
+    · exact h.1
+
 /-- The last addition of a comb of `6` teeth in `2` rounds is of distinct points for every
 `k < n` (`n ∤ k - d`, `d` its first digit, at most `1365`) where it is for the `k` and `n - k`
-below `1366`, which the kernel checks. -/
+below `1366`, which the kernel checks, in `Nat` (`hDig62_eq`). -/
 theorem safe62_of_checks {n c0 : Nat} (hn : 2732 < n)
-    (hlo : ∀ k < 1366, hDig (k + c0) 6 2 0 0 ≠ k)
-    (hhi : ∀ j < 1366, 1 ≤ j → hDig (n - j + c0) 6 2 0 0 ≠ -(j : Int)) :
+    (hlo : allBelow (fun k => !Nat.beq (2 * dig62 (k + c0)) (k + 1365)) 1366 = true)
+    (hhi : allBelow (fun j => !Nat.beq (2 * dig62 (n - (j + 1) + c0) + (j + 1)) 1365) 1365 = true) :
     ∀ k < n, ¬ (n : Int) ∣ ((k : Int) - hDig (k + c0) 6 2 0 0) := by
+  replace hlo : ∀ k < 1366, hDig (k + c0) 6 2 0 0 ≠ k := fun k hk h =>
+    absurd (allBelow_spec hlo k hk) (by
+      rw [hDig62_eq] at h; rw [show 2 * dig62 (k + c0) = k + 1365 by omega, Nat.beq_refl]; decide)
+  replace hhi : ∀ j < 1366, 1 ≤ j → hDig (n - j + c0) 6 2 0 0 ≠ -(j : Int) := fun j hj h1 h =>
+    absurd (allBelow_spec hhi (j - 1) (by omega)) (by
+      rw [hDig62_eq] at h
+      rw [show j - 1 + 1 = j by omega, show 2 * dig62 (n - j + c0) + j = 1365 by omega]; decide)
   intro k hk ⟨m, hm⟩
   obtain ⟨b1, b2⟩ := hDig62_le (k + c0)
   have hm01 : m = 0 ∨ m = 1 := by
