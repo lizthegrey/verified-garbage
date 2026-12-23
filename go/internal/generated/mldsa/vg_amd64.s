@@ -6692,7 +6692,7 @@ TEXT vg_mldsa87_sign_message_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa44_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx512<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx512<>(SB), AX
@@ -6717,8 +6717,10 @@ TEXT vg_mldsa44_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa44_verify_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -6754,15 +6756,16 @@ TEXT vg_mldsa44_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -6776,7 +6779,7 @@ TEXT vg_mldsa44_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa65_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx512<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx512<>(SB), AX
@@ -6801,8 +6804,10 @@ TEXT vg_mldsa65_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa65_verify_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -6838,15 +6843,16 @@ TEXT vg_mldsa65_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -6860,7 +6866,7 @@ TEXT vg_mldsa65_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa87_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx512<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx512<>(SB), AX
@@ -6885,8 +6891,10 @@ TEXT vg_mldsa87_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa87_verify_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -6922,15 +6930,16 @@ TEXT vg_mldsa87_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -6944,7 +6953,7 @@ TEXT vg_mldsa87_verify_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa44_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx512<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx512<>(SB), AX
@@ -6969,8 +6978,10 @@ TEXT vg_mldsa44_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa44_verify_prepared_matrix_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -7006,15 +7017,16 @@ TEXT vg_mldsa44_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7028,7 +7040,7 @@ TEXT vg_mldsa44_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa65_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx512<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx512<>(SB), AX
@@ -7053,8 +7065,10 @@ TEXT vg_mldsa65_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa65_verify_prepared_matrix_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -7090,15 +7104,16 @@ TEXT vg_mldsa65_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7112,7 +7127,7 @@ TEXT vg_mldsa65_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa87_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx512<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx512<>(SB), AX
@@ -7137,8 +7152,10 @@ TEXT vg_mldsa87_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa87_verify_prepared_matrix_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -7174,15 +7191,16 @@ TEXT vg_mldsa87_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7196,7 +7214,7 @@ TEXT vg_mldsa87_verify_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa44_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx2<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx2<>(SB), AX
@@ -7221,8 +7239,10 @@ TEXT vg_mldsa44_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa44_verify_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -7242,15 +7262,16 @@ TEXT vg_mldsa44_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7263,7 +7284,7 @@ TEXT vg_mldsa44_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa65_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx2<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx2<>(SB), AX
@@ -7288,8 +7309,10 @@ TEXT vg_mldsa65_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa65_verify_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -7309,15 +7332,16 @@ TEXT vg_mldsa65_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7330,7 +7354,7 @@ TEXT vg_mldsa65_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa87_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx2<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx2<>(SB), AX
@@ -7355,8 +7379,10 @@ TEXT vg_mldsa87_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa87_verify_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -7376,15 +7402,16 @@ TEXT vg_mldsa87_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7397,7 +7424,7 @@ TEXT vg_mldsa87_verify_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa44_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx2<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx2<>(SB), AX
@@ -7422,8 +7449,10 @@ TEXT vg_mldsa44_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa44_verify_prepared_matrix_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -7443,15 +7472,16 @@ TEXT vg_mldsa44_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7464,7 +7494,7 @@ TEXT vg_mldsa44_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa65_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx2<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx2<>(SB), AX
@@ -7489,8 +7519,10 @@ TEXT vg_mldsa65_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa65_verify_prepared_matrix_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -7510,15 +7542,16 @@ TEXT vg_mldsa65_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7531,7 +7564,7 @@ TEXT vg_mldsa65_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa87_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt_avx2<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_montgomery_inv_ntt_avx2<>(SB), AX
@@ -7556,8 +7589,10 @@ TEXT vg_mldsa87_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa87_verify_prepared_matrix_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -7577,15 +7612,16 @@ TEXT vg_mldsa87_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
-	VMOVDQU Y0, 192(SP)
-	VMOVDQU Y0, 160(SP)
-	VMOVDQU Y0, 128(SP)
-	VMOVDQU Y0, 96(SP)
-	VMOVDQU Y0, 64(SP)
-	VMOVDQU Y0, 32(SP)
-	VMOVDQU Y0, (SP)
-	ADJSP $-224
+	ADJSP $240
+	VMOVDQU Y0, 208(SP)
+	VMOVDQU Y0, 176(SP)
+	VMOVDQU Y0, 144(SP)
+	VMOVDQU Y0, 112(SP)
+	VMOVDQU Y0, 80(SP)
+	VMOVDQU Y0, 48(SP)
+	VMOVDQU Y0, 16(SP)
+	MOVOU X0, (SP)
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7598,7 +7634,7 @@ TEXT vg_mldsa87_verify_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa44_verify<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_inv_ntt<>(SB), AX
@@ -7623,8 +7659,10 @@ TEXT vg_mldsa44_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa44_verify_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	PXOR X0, X0
 	PXOR X1, X1
 	PXOR X2, X2
@@ -7644,7 +7682,8 @@ TEXT vg_mldsa44_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
+	ADJSP $240
+	MOVOU X0, 224(SP)
 	MOVOU X0, 208(SP)
 	MOVOU X0, 192(SP)
 	MOVOU X0, 176(SP)
@@ -7659,7 +7698,7 @@ TEXT vg_mldsa44_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVOU X0, 32(SP)
 	MOVOU X0, 16(SP)
 	MOVOU X0, (SP)
-	ADJSP $-224
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7672,7 +7711,7 @@ TEXT vg_mldsa44_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa65_verify<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_inv_ntt<>(SB), AX
@@ -7697,8 +7736,10 @@ TEXT vg_mldsa65_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa65_verify_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	PXOR X0, X0
 	PXOR X1, X1
 	PXOR X2, X2
@@ -7718,7 +7759,8 @@ TEXT vg_mldsa65_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
+	ADJSP $240
+	MOVOU X0, 224(SP)
 	MOVOU X0, 208(SP)
 	MOVOU X0, 192(SP)
 	MOVOU X0, 176(SP)
@@ -7733,7 +7775,7 @@ TEXT vg_mldsa65_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVOU X0, 32(SP)
 	MOVOU X0, 16(SP)
 	MOVOU X0, (SP)
-	ADJSP $-224
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7746,7 +7788,7 @@ TEXT vg_mldsa65_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa87_verify<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_inv_ntt<>(SB), AX
@@ -7771,8 +7813,10 @@ TEXT vg_mldsa87_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa87_verify_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	PXOR X0, X0
 	PXOR X1, X1
 	PXOR X2, X2
@@ -7792,7 +7836,8 @@ TEXT vg_mldsa87_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
+	ADJSP $240
+	MOVOU X0, 224(SP)
 	MOVOU X0, 208(SP)
 	MOVOU X0, 192(SP)
 	MOVOU X0, 176(SP)
@@ -7807,7 +7852,7 @@ TEXT vg_mldsa87_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVOU X0, 32(SP)
 	MOVOU X0, 16(SP)
 	MOVOU X0, (SP)
-	ADJSP $-224
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7820,7 +7865,7 @@ TEXT vg_mldsa87_verify<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa44_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_inv_ntt<>(SB), AX
@@ -7845,8 +7890,10 @@ TEXT vg_mldsa44_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa44_verify_prepared_matrix_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	PXOR X0, X0
 	PXOR X1, X1
 	PXOR X2, X2
@@ -7866,7 +7913,8 @@ TEXT vg_mldsa44_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
+	ADJSP $240
+	MOVOU X0, 224(SP)
 	MOVOU X0, 208(SP)
 	MOVOU X0, 192(SP)
 	MOVOU X0, 176(SP)
@@ -7881,7 +7929,7 @@ TEXT vg_mldsa44_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVOU X0, 32(SP)
 	MOVOU X0, 16(SP)
 	MOVOU X0, (SP)
-	ADJSP $-224
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7894,7 +7942,7 @@ TEXT vg_mldsa44_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa65_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_inv_ntt<>(SB), AX
@@ -7919,8 +7967,10 @@ TEXT vg_mldsa65_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa65_verify_prepared_matrix_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	PXOR X0, X0
 	PXOR X1, X1
 	PXOR X2, X2
@@ -7940,7 +7990,8 @@ TEXT vg_mldsa65_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
+	ADJSP $240
+	MOVOU X0, 224(SP)
 	MOVOU X0, 208(SP)
 	MOVOU X0, 192(SP)
 	MOVOU X0, 176(SP)
@@ -7955,7 +8006,7 @@ TEXT vg_mldsa65_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVOU X0, 32(SP)
 	MOVOU X0, 16(SP)
 	MOVOU X0, (SP)
-	ADJSP $-224
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -7968,7 +8019,7 @@ TEXT vg_mldsa65_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	RET
 
 TEXT vg_mldsa87_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
-	ADJSP $184
+	ADJSP $200
 	LEAQ vg_mldsa_ntt<>(SB), AX
 	MOVQ AX, 88(SP)
 	LEAQ vg_mldsa_inv_ntt<>(SB), AX
@@ -7993,8 +8044,10 @@ TEXT vg_mldsa87_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 168(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 176(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 184(SP)
 	CALL vg_mldsa87_verify_prepared_matrix_shared<>(SB)
-	ADJSP $-184
+	ADJSP $-200
 	PXOR X0, X0
 	PXOR X1, X1
 	PXOR X2, X2
@@ -8014,7 +8067,8 @@ TEXT vg_mldsa87_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R11, R11
 	ADJSP $8
 	MOVQ R11, (SP)
-	ADJSP $224
+	ADJSP $240
+	MOVOU X0, 224(SP)
 	MOVOU X0, 208(SP)
 	MOVOU X0, 192(SP)
 	MOVOU X0, 176(SP)
@@ -8029,7 +8083,7 @@ TEXT vg_mldsa87_verify_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVOU X0, 32(SP)
 	MOVOU X0, 16(SP)
 	MOVOU X0, (SP)
-	ADJSP $-224
+	ADJSP $-240
 	ADJSP $-8
 	MOVL AX, AX
 	XORL CX, CX
@@ -8071,6 +8125,8 @@ TEXT vg_mldsa44_verify_message_cached_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa44_verify_message_cached_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -8164,6 +8220,8 @@ TEXT vg_mldsa65_verify_message_cached_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa65_verify_message_cached_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -8257,6 +8315,8 @@ TEXT vg_mldsa87_verify_message_cached_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa87_verify_message_cached_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -8350,6 +8410,8 @@ TEXT vg_mldsa44_verify_message_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa44_verify_message_prepared_matrix_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -8443,6 +8505,8 @@ TEXT vg_mldsa65_verify_message_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa65_verify_message_prepared_matrix_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -8536,6 +8600,8 @@ TEXT vg_mldsa87_verify_message_prepared_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa87_verify_message_prepared_matrix_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -8629,6 +8695,8 @@ TEXT vg_mldsa44_verify_message_cached_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa44_verify_message_cached_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -8705,6 +8773,8 @@ TEXT vg_mldsa65_verify_message_cached_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa65_verify_message_cached_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -8781,6 +8851,8 @@ TEXT vg_mldsa87_verify_message_cached_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa87_verify_message_cached_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -8857,6 +8929,8 @@ TEXT vg_mldsa44_verify_message_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa44_verify_message_prepared_matrix_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -8933,6 +9007,8 @@ TEXT vg_mldsa65_verify_message_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa65_verify_message_prepared_matrix_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -9009,6 +9085,8 @@ TEXT vg_mldsa87_verify_message_prepared_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa87_verify_message_prepared_matrix_shared<>(SB)
 	ADJSP $-120
 	VPXOR X0, X0, X0
@@ -9085,6 +9163,8 @@ TEXT vg_mldsa44_verify_message_cached<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa44_verify_message_cached_shared<>(SB)
 	ADJSP $-120
 	PXOR X0, X0
@@ -9160,6 +9240,8 @@ TEXT vg_mldsa65_verify_message_cached<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa65_verify_message_cached_shared<>(SB)
 	ADJSP $-120
 	PXOR X0, X0
@@ -9235,6 +9317,8 @@ TEXT vg_mldsa87_verify_message_cached<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa87_verify_message_cached_shared<>(SB)
 	ADJSP $-120
 	PXOR X0, X0
@@ -9310,6 +9394,8 @@ TEXT vg_mldsa44_verify_message_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa44_verify_message_prepared_matrix_shared<>(SB)
 	ADJSP $-120
 	PXOR X0, X0
@@ -9385,6 +9471,8 @@ TEXT vg_mldsa65_verify_message_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa65_verify_message_prepared_matrix_shared<>(SB)
 	ADJSP $-120
 	PXOR X0, X0
@@ -9460,6 +9548,8 @@ TEXT vg_mldsa87_verify_message_prepared_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 96(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 104(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 112(SP)
 	CALL vg_mldsa87_verify_message_prepared_matrix_shared<>(SB)
 	ADJSP $-120
 	PXOR X0, X0
@@ -25256,6 +25346,8 @@ TEXT vg_mldsa44_sign_with_cache_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 128(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 136(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 144(SP)
 	MOVL $0, R10
 	CALL vg_mldsa44_sign_with_cache_body<>(SB)
 	ADJSP $-152
@@ -26261,7 +26353,8 @@ L241:
 	ADDQ $5120, CX
 	MOVQ BX, R8
 	ADDQ $3072, R8
-	CALL vg_mldsa_sample_in_ball<>(SB)
+	MOVQ 152(SP), R11
+	CALL R11
 	TESTL AX, AX
 	JNE L242
 	MOVL $0, R15
@@ -27562,7 +27655,7 @@ L21:
 	VZEROUPPER
 	RET
 
-TEXT vg_mldsa_sample_in_ball<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mldsa_sample_in_ball_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ BX, 2024(R8)
 	MOVQ R15, 2032(R8)
 	MOVQ R12, 2040(R8)
@@ -27602,14 +27695,14 @@ TEXT vg_mldsa_sample_in_ball<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL DX, DX
 	MOVQ BX, R9
 	ADDQ $200, R9
-	CALL vg_keccak_absorb_scratch<>(SB)
+	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ BX, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ BX, R8
 	ADDQ $200, R8
-	CALL vg_keccak_pad_scratch<>(SB)
+	CALL vg_keccak_pad_scratch_avx512<>(SB)
 	MOVQ R15, R9
 	MOVL $16, R10
 	PXOR X0, X0
@@ -27663,7 +27756,7 @@ L22:
 	MOVL $136, R8
 	MOVQ BX, R9
 	ADDQ $200, R9
-	CALL vg_keccak_squeeze_scratch<>(SB)
+	CALL vg_keccak_squeeze_scratch_avx512<>(SB)
 	MOVQ 2016(BX), DI
 	MOVQ 2008(BX), R9
 	MOVQ BX, SI
@@ -28487,6 +28580,8 @@ TEXT vg_mldsa65_sign_with_cache_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 128(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 136(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 144(SP)
 	MOVL $1, R10
 	CALL vg_mldsa65_sign_with_cache_body<>(SB)
 	ADJSP $-152
@@ -29855,7 +29950,8 @@ L254:
 	ADDQ $5120, CX
 	MOVQ BX, R8
 	ADDQ $3072, R8
-	CALL vg_mldsa_sample_in_ball<>(SB)
+	MOVQ 152(SP), R11
+	CALL R11
 	TESTL AX, AX
 	JNE L255
 	MOVL $0, R15
@@ -31457,6 +31553,8 @@ TEXT vg_mldsa87_sign_with_cache_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 128(SP)
 	LEAQ vg_keccak_squeeze_scratch_avx512<>(SB), AX
 	MOVQ AX, 136(SP)
+	LEAQ vg_mldsa_sample_in_ball_avx512<>(SB), AX
+	MOVQ AX, 144(SP)
 	MOVL $1, R10
 	CALL vg_mldsa87_sign_with_cache_body<>(SB)
 	ADJSP $-152
@@ -33149,7 +33247,8 @@ L259:
 	ADDQ $5120, CX
 	MOVQ BX, R8
 	ADDQ $3072, R8
-	CALL vg_mldsa_sample_in_ball<>(SB)
+	MOVQ 152(SP), R11
+	CALL R11
 	TESTL AX, AX
 	JNE L260
 	MOVL $0, R15
@@ -34166,6 +34265,8 @@ TEXT vg_mldsa44_sign_with_cache_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 128(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 136(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 144(SP)
 	MOVL $0, R10
 	CALL vg_mldsa44_sign_with_cache_body<>(SB)
 	ADJSP $-152
@@ -35015,6 +35116,142 @@ L21:
 	VZEROUPPER
 	RET
 
+TEXT vg_mldsa_sample_in_ball<>(SB), NOSPLIT|NOFRAME, $0-0
+	MOVQ BX, 2024(R8)
+	MOVQ R15, 2032(R8)
+	MOVQ R12, 2040(R8)
+	MOVQ R8, BX
+	MOVQ CX, R15
+	MOVL DX, R12
+	MOVQ DI, CX
+	MOVQ SI, R8
+	XORL AX, AX
+	MOVQ AX, (BX)
+	MOVQ AX, 8(BX)
+	MOVQ AX, 16(BX)
+	MOVQ AX, 24(BX)
+	MOVQ AX, 32(BX)
+	MOVQ AX, 40(BX)
+	MOVQ AX, 48(BX)
+	MOVQ AX, 56(BX)
+	MOVQ AX, 64(BX)
+	MOVQ AX, 72(BX)
+	MOVQ AX, 80(BX)
+	MOVQ AX, 88(BX)
+	MOVQ AX, 96(BX)
+	MOVQ AX, 104(BX)
+	MOVQ AX, 112(BX)
+	MOVQ AX, 120(BX)
+	MOVQ AX, 128(BX)
+	MOVQ AX, 136(BX)
+	MOVQ AX, 144(BX)
+	MOVQ AX, 152(BX)
+	MOVQ AX, 160(BX)
+	MOVQ AX, 168(BX)
+	MOVQ AX, 176(BX)
+	MOVQ AX, 184(BX)
+	MOVQ AX, 192(BX)
+	MOVQ BX, DI
+	MOVL $136, SI
+	XORL DX, DX
+	MOVQ BX, R9
+	ADDQ $200, R9
+	CALL vg_keccak_absorb_scratch<>(SB)
+	MOVQ BX, DI
+	MOVL $136, SI
+	MOVQ AX, DX
+	MOVL $31, CX
+	MOVQ BX, R8
+	ADDQ $200, R8
+	CALL vg_keccak_pad_scratch<>(SB)
+	MOVQ R15, R9
+	MOVL $16, R10
+	PXOR X0, X0
+L20:
+	MOVOU X0, (R9)
+	MOVOU X0, 16(R9)
+	MOVOU X0, 32(R9)
+	MOVOU X0, 48(R9)
+	ADDQ $64, R9
+	SUBQ $1, R10
+	JNE L20
+	MOVQ (BX), R9
+	MOVL $256, DI
+	SUBL R12, DI
+	MOVL $136, R12
+	MOVQ BX, SI
+	ADDQ $8, SI
+	MOVL $128, CX
+	MOVL $0, R11
+L21:
+	MOVBLZX (SI), AX
+	MOVL (R15)(AX*4), DX
+	MOVL DX, (R15)(DI*4)
+	MOVQ R9, R10
+	SHRQ $1, R10
+	SBBL DX, DX
+	ANDL $8380415, DX
+	ADDL $1, DX
+	CMPQ DI, AX
+	CMOVQCS R11, DX
+	CMOVQCC R10, R9
+	SBBQ $-1, DI
+	MOVL DX, (R15)(AX*4)
+	ADDQ $1, SI
+	SUBQ $1, CX
+	CMPQ DI, $256
+	SBBQ AX, AX
+	ANDQ CX, AX
+	JNE L21
+	CMPQ DI, $256
+	JCS L22
+	JMP L23
+L22:
+	MOVQ DI, 2016(BX)
+	MOVQ R9, 2008(BX)
+	MOVQ BX, DI
+	MOVL $136, SI
+	MOVQ R12, DX
+	MOVQ BX, CX
+	ADDQ $976, CX
+	MOVL $136, R8
+	MOVQ BX, R9
+	ADDQ $200, R9
+	CALL vg_keccak_squeeze_scratch<>(SB)
+	MOVQ 2016(BX), DI
+	MOVQ 2008(BX), R9
+	MOVQ BX, SI
+	ADDQ $976, SI
+	MOVL $136, CX
+	MOVL $0, R11
+L24:
+	MOVBLZX (SI), AX
+	MOVL (R15)(AX*4), DX
+	MOVL DX, (R15)(DI*4)
+	MOVQ R9, R10
+	SHRQ $1, R10
+	SBBL DX, DX
+	ANDL $8380415, DX
+	ADDL $1, DX
+	CMPQ DI, AX
+	CMOVQCS R11, DX
+	CMOVQCC R10, R9
+	SBBQ $-1, DI
+	MOVL DX, (R15)(AX*4)
+	ADDQ $1, SI
+	SUBQ $1, CX
+	CMPQ DI, $256
+	SBBQ AX, AX
+	ANDQ CX, AX
+	JNE L24
+L23:
+	MOVQ DI, AX
+	SHRQ $8, AX
+	MOVQ 2032(BX), R15
+	MOVQ 2040(BX), R12
+	MOVQ 2024(BX), BX
+	RET
+
 TEXT vg_mldsa_add_windows_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	VMOVQ R9, X14
 	VPBROADCASTD X14, Y14
@@ -35332,6 +35569,8 @@ TEXT vg_mldsa65_sign_with_cache_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 128(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 136(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 144(SP)
 	MOVL $0, R10
 	CALL vg_mldsa65_sign_with_cache_body<>(SB)
 	ADJSP $-152
@@ -35375,6 +35614,8 @@ TEXT vg_mldsa87_sign_with_cache_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 128(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 136(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 144(SP)
 	MOVL $0, R10
 	CALL vg_mldsa87_sign_with_cache_body<>(SB)
 	ADJSP $-152
@@ -35496,6 +35737,8 @@ TEXT vg_mldsa44_sign_with_cache<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 128(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 136(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 144(SP)
 	MOVL $0, R10
 	CALL vg_mldsa44_sign_with_cache_body<>(SB)
 	ADJSP $-152
@@ -36557,6 +36800,8 @@ TEXT vg_mldsa65_sign_with_cache<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 128(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 136(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 144(SP)
 	MOVL $0, R10
 	CALL vg_mldsa65_sign_with_cache_body<>(SB)
 	ADJSP $-152
@@ -36600,6 +36845,8 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT|NOFRAME, $0-0
 	MOVQ AX, 128(SP)
 	LEAQ vg_keccak_squeeze_scratch<>(SB), AX
 	MOVQ AX, 136(SP)
+	LEAQ vg_mldsa_sample_in_ball<>(SB), AX
+	MOVQ AX, 144(SP)
 	MOVL $0, R10
 	CALL vg_mldsa87_sign_with_cache_body<>(SB)
 	ADJSP $-152
@@ -39184,7 +39431,8 @@ L24:
 	ADDQ $24576, CX
 	MOVQ BX, R8
 	ADDQ $4096, R8
-	CALL vg_mldsa_sample_in_ball<>(SB)
+	MOVQ 200(SP), R11
+	CALL R11
 	ANDL AX, R15
 	MOVQ BX, DI
 	ADDQ $24576, DI
@@ -40226,7 +40474,8 @@ L24:
 	ADDQ $24576, CX
 	MOVQ BX, R8
 	ADDQ $4096, R8
-	CALL vg_mldsa_sample_in_ball<>(SB)
+	MOVQ 200(SP), R11
+	CALL R11
 	ANDL AX, R15
 	MOVQ BX, DI
 	ADDQ $24576, DI
@@ -41352,7 +41601,8 @@ L24:
 	ADDQ $24576, CX
 	MOVQ BX, R8
 	ADDQ $4096, R8
-	CALL vg_mldsa_sample_in_ball<>(SB)
+	MOVQ 200(SP), R11
+	CALL R11
 	ANDL AX, R15
 	MOVQ BX, DI
 	ADDQ $24576, DI
