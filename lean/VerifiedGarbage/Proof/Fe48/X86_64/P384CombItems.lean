@@ -43,9 +43,9 @@ def toI : Item → IStep
   | .two x y => .two x.ops.1 x.ops.2.1 x.ops.2.2 y.ops.1 y.ops.2.1 y.ops.2.2
 
 def IStep.code (al pS : Nat) (sq ml mz : List Instr) : IStep → Prog isa
-  | .sel v s => .block (VG.Impl.Fe48.X86_64.P384.CombSel.selItem al pS v s)
+  | .sel v s => VG.Impl.Fe48.X86_64.P384.CombSel.selProg (fun a h => .block (VG.Impl.Fe48.X86_64.P384.CombSel.selBody a h)) al pS v s
   | .st c => c.code al pS sq ml
-  | .two a b o a' b' o' => VG.Impl.Fe48.X86_64.SlotProg.pairC al pS (.block mz) a b o a' b' o'
+  | .two a b o a' b' o' => VG.Impl.Fe48.X86_64.SlotProg.pairC al pS (.block (VG.Impl.Fe48.X86_64.SlotProg.pairBody mz)) a b o a' b' o'
 
 def iCode (al pS : Nat) (sq ml mz : List Instr) : List IStep → Prog isa
   | [] => .block []
@@ -347,13 +347,15 @@ theorem iprog_ok (hP : Prods P m 8 8 zs sq ml) (hmz : narR mz = some ml) (hal : 
       WP isa (c.code P.al pS sq ml mz) t fun t' => IInv P pS s₀ t' (c.slots U) (c.vals sv x) := by
     intro c U x t hc hU h
     cases c with
-    | sel v sl => exact hsel v sl U x t hc.1 hc.2 hU h
+    | sel v sl => exact WP.seq_iff.2 (WP.block_append_iff.1 (hsel v sl U x t hc.1 hc.2 hU h))
     | st c =>
       have hp : WP isa (c.code P.al pS sq ml) t fun t' => PInv P 8 pS pClob s₀ t' (c.slots U) (c.vals x) := by
         cases c with
         | mul => exact rtCall_ok hP hal hz hS hlim hcb hcs hc hU h.1
         | sqr => exact rtCall_ok hP hal hz hS hlim hcb hcs hc hU h.1
-        | sum c => exact sumCall_ok hS hlim (fun r hr => hr) (by decide) hcb hcs hc hU h.1
+        | sum c => exact sumCall_ok hS hlim (fun r hr => by
+            simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
+            rcases hr with rfl | rfl | rfl | rfl | rfl <;> decide) (by decide) hcb hcs hc hU h.1
       exact WP.mono (unch (PStep.code_noCalls _ _ _ _ c) h hp) fun t' ⟨h1, h2⟩ => ⟨h1, h2⟩
     | two a b o a' b' o' =>
       obtain ⟨ha, hb, ha', hb', ho, ho', hoo⟩ := hc

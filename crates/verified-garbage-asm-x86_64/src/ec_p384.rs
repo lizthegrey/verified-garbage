@@ -165,6 +165,22 @@ pub(crate) mod vg_p384_hcomb4_step_avx2;
 pub(crate) mod vg_p384_hcomb_point_avx2;
 
 #[rustfmt::skip]
+#[path = "internal/vg_p384_lin_add_ifma.rs"]
+pub(crate) mod vg_p384_lin_add_ifma;
+
+#[rustfmt::skip]
+#[path = "internal/vg_p384_lin_dbl_ifma.rs"]
+pub(crate) mod vg_p384_lin_dbl_ifma;
+
+#[rustfmt::skip]
+#[path = "internal/vg_p384_lin_dsub_ifma.rs"]
+pub(crate) mod vg_p384_lin_dsub_ifma;
+
+#[rustfmt::skip]
+#[path = "internal/vg_p384_lin_sub_ifma.rs"]
+pub(crate) mod vg_p384_lin_sub_ifma;
+
+#[rustfmt::skip]
 #[path = "internal/vg_p384_mul2.rs"]
 pub(crate) mod vg_p384_mul2;
 
@@ -175,10 +191,6 @@ pub(crate) mod vg_p384_mul4_ifma;
 #[rustfmt::skip]
 #[path = "internal/vg_p384_mul4n_avx2.rs"]
 pub(crate) mod vg_p384_mul4n_avx2;
-
-#[rustfmt::skip]
-#[path = "internal/vg_p384_mul8_ifma.rs"]
-pub(crate) mod vg_p384_mul8_ifma;
 
 #[rustfmt::skip]
 #[path = "internal/vg_p384_mul_base.rs"]
@@ -203,6 +215,26 @@ pub(crate) mod vg_p384_mul_mod_p_adx;
 #[rustfmt::skip]
 #[path = "internal/vg_p384_mul_tiles_avx2.rs"]
 pub(crate) mod vg_p384_mul_tiles_avx2;
+
+#[rustfmt::skip]
+#[path = "internal/vg_p384_pair8_ifma.rs"]
+pub(crate) mod vg_p384_pair8_ifma;
+
+#[rustfmt::skip]
+#[path = "internal/vg_p384_sel_x0_ifma.rs"]
+pub(crate) mod vg_p384_sel_x0_ifma;
+
+#[rustfmt::skip]
+#[path = "internal/vg_p384_sel_x1_ifma.rs"]
+pub(crate) mod vg_p384_sel_x1_ifma;
+
+#[rustfmt::skip]
+#[path = "internal/vg_p384_sel_y0_ifma.rs"]
+pub(crate) mod vg_p384_sel_y0_ifma;
+
+#[rustfmt::skip]
+#[path = "internal/vg_p384_sel_y1_ifma.rs"]
+pub(crate) mod vg_p384_sel_y1_ifma;
 
 #[rustfmt::skip]
 #[path = "internal/vg_p384_setup.rs"]

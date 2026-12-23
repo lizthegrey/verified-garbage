@@ -459,29 +459,32 @@ def slotItems : List Item × Nat × Nat :=
   | .ok gi => (gi.items.reverse, gi.g.ns, ((gi.g.find prog.2).map (·.1)).getD 0)
   | .error _ => ([], 0, 0)
 
-/-- An item's code: the selection's (`CombSel.selItem`), the step's, or the pair's, with the code `mz` of a product in
+/-- An item's code: the selection's (`CombSel.selProg`), the step's, or the pair's, with the code `mz` of a product in
 each half of the `zmm` registers. -/
 def Item.code (al pS : Nat) (sq ml mz : List Instr) : Item → Prog isa
-  | .sel v s => .block (P384.CombSel.selItem al pS v s)
+  | .sel v s => P384.CombSel.selProg (fun a h => .block (P384.CombSel.selBody a h)) al pS v s
   | .step st => st.code al pS sq ml
-  | .two x y => pairCode al pS (.block mz) x y
+  | .two x y => pairCode al pS (.block (pairBody mz)) x y
 
 def itemsCode (al pS : Nat) (sq ml mz : List Instr) : List Item → Prog isa
   | [] => .block []
   | [c] => c.code al pS sq ml mz
   | c :: l => .seq (c.code al pS sq ml mz) (itemsCode al pS sq ml mz l)
 
-/-- `Item.code`, with the squares and the products as programs. -/
-def Item.codeP (al pS : Nat) (sqP mlP mzP : Prog isa) : Item → Prog isa
-  | .sel v s => .block (P384.CombSel.selItem al pS v s)
-  | .step st => st.codeP al pS sqP mlP
+/-- `Item.code`, with the squares, the products, the selections and the sums' loops as programs (`mzP`: `pairBody`'s, `selP a h`:
+`selBody a h`'s). -/
+def Item.codeP (al pS : Nat) (sqP mlP mzP : Prog isa) (selP : Nat → Nat → Prog isa) (sumP : SlotProg.Sum → Prog isa) :
+    Item → Prog isa
+  | .sel v s => P384.CombSel.selProg selP al pS v s
+  | .step st => st.codeP al pS sqP mlP sumP
   | .two x y => pairCode al pS mzP x y
 
 /-- `itemsCode`, with the squares and the products as programs. -/
-def itemsCodeP (al pS : Nat) (sqP mlP mzP : Prog isa) : List Item → Prog isa
+def itemsCodeP (al pS : Nat) (sqP mlP mzP : Prog isa) (selP : Nat → Nat → Prog isa) (sumP : SlotProg.Sum → Prog isa) :
+    List Item → Prog isa
   | [] => .block []
-  | [c] => c.codeP al pS sqP mlP mzP
-  | c :: l => .seq (c.codeP al pS sqP mlP mzP) (itemsCodeP al pS sqP mlP mzP l)
+  | [c] => c.codeP al pS sqP mlP mzP selP sumP
+  | c :: l => .seq (c.codeP al pS sqP mlP mzP selP sumP) (itemsCodeP al pS sqP mlP mzP selP sumP l)
 
 end Slots
 
