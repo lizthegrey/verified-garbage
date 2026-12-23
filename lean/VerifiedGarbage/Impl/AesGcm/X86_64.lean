@@ -192,23 +192,23 @@ def maskBlocks : Prog isa :=
   .loop (.block [.movdquLoad .xmm1 maskByte, .xop (.bin .pand .xmm1 .xmm0), .movdquStore maskByte .xmm1,
     .alu .add .r10 (imm 16), .alu .sub .rcx (imm 1)]) .ne
 
-/-- The bytes at `r12` from `r10` to `rbp` ANDed with the mask in `r11`, one
+/-- The bytes at `r12` from `r10` to `L` (`rbp` unless given) ANDed with the mask in `r11`, one
 at a time. -/
-def maskBytes : Prog isa :=
+def maskBytes (L : Reg := .rbp) : Prog isa :=
   .loop (.block [.movzx8 .rax maskByte, .alu .and .rax (.reg .r11), .store8 maskByte .rax,
-    .alu .add .r10 (imm 1), .alu .cmp .r10 (.reg .rbp)]) .ne
+    .alu .add .r10 (imm 1), .alu .cmp .r10 (.reg L)]) .ne
 
-/-- The `rbp` bytes at `r12` ANDed with the mask in `r11` (`0 − ok`): the
+/-- The `L` (`rbp` unless given) bytes at `r12` ANDed with the mask in `r11` (`0 − ok`): the
 whole blocks (`rcx = ⌊rbp / 16⌋` of them, ZF set if none), with the mask in
 `xmm0`, then the last `rbp mod 16` bytes, from `r10 = 0`. -/
-def maskTail : Prog isa :=
+def maskTail (L : Reg := .rbp) : Prog isa :=
   .seq (.ite .e (.block []) (.seq (.block maskX) maskBlocks))
-    (.seq (.block [.alu .cmp .r10 (.reg .rbp)]) (.ite .e (.block []) maskBytes))
+    (.seq (.block [.alu .cmp .r10 (.reg L)]) (.ite .e (.block []) (maskBytes L)))
 
-/-- `rcx := min (16 - rbx, rbp)`. -/
-def minLen : Prog isa :=
-  .seq (.block [.mov32 .rcx (imm 16), .alu .sub .rcx (.reg .rbx), .alu .cmp .rbp (.reg .rcx)])
-    (.ite .b (.block [.mov .rcx (.reg .rbp)]) (.block []))
+/-- `rcx := min (16 - rbx, L)`, for `L` (`rbp` unless given). -/
+def minLen (L : Reg := .rbp) : Prog isa :=
+  .seq (.block [.mov32 .rcx (imm 16), .alu .sub .rcx (.reg .rbx), .alu .cmp L (.reg .rcx)])
+    (.ite .b (.block [.mov .rcx (.reg L)]) (.block []))
 
 /-- The `rbp` bytes at `r12` split into whole blocks and the rest: `p := r12`,
 `k :=` the number of whole blocks, and `r12`, `rbp` the rest. -/
@@ -280,9 +280,9 @@ def be64Store (r : Reg) (o : Nat) : List Instr :=
   [.mov .rax (.reg r), .alu .add .rax (.reg .rax), .alu .add .rax (.reg .rax), .alu .add .rax (.reg .rax),
     .bswap .rax, .store (at_ .r15 o) .rax]
 
-/-- The lengths block of `rbx` and `rbp` bytes, absorbed. -/
-def lens (yo : Nat) : Prog isa :=
-  .seq (.block (be64Store .rbx tO ++ be64Store .rbp (tO + 8))) (ghash1 c yo .r15 tO)
+/-- The lengths block of `rbx` and `n` (`rbp` unless given) bytes, absorbed. -/
+def lens (yo : Nat) (n : Reg := .rbp) : Prog isa :=
+  .seq (.block (be64Store .rbx tO ++ be64Store n (tO + 8))) (ghash1 c yo .r15 tO)
 
 /-! ## Counter mode -/
 
@@ -330,8 +330,8 @@ def cryptAl : Prog isa := .seq (cryptWhole c) (cryptTail c)
 /-! ## The tag and `J₀` -/
 
 /-- The tag into `W + o`. -/
-def tag (o : Nat) : Prog isa :=
-  .seq (lens c 16)
+def tag (o : Nat) (n : Reg := .rbp) : Prog isa :=
+  .seq (lens c 16 n)
   (.seq (.block (([.mov .rax (.mem (at_ .r14 16)), .store (at_ .r15 o) .rax, .mov .rax (.mem (at_ .r14 24)),
       .store (at_ .r15 (o + 8)) .rax, .mov .rdi (.reg .r13), .mov .rsi (.mem (at_ .r15 roundsO)),
       .mov .rdx (.reg .r14)] : List Instr) ++ ptr .rcx .r15 o ++ ([.mov32 .r8 (imm 1)] : List Instr) ++ ptr .r9 .r15 scrO))
@@ -560,8 +560,8 @@ def finTag (o : Nat) : Prog isa :=
   (.seq (.ite .e (.block [.mov .rbx (.reg .rax)]) (.block []))
   (.seq (.block [.alu .and .rbx (imm 15)])
   (.seq (flush c 16)
-  (.seq (.block [.mov .rbx (.mem (at_ .r15 alenO)), .mov .rbp (.mem (at_ .r15 tlenO))])
-    (tag c o)))))
+  (.seq (.block [.mov .rbx (.mem (at_ .r15 alenO)), .mov .r12 (.mem (at_ .r15 tlenO))])
+    (tag c o .r12)))))
 
 /-- `vg_aes_gcm_stream_finish`, with `work = [rsp + 8]`: the tag computed at
 `W` and copied to `tag`. -/
