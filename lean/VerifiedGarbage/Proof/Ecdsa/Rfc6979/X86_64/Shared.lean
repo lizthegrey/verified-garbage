@@ -1383,12 +1383,13 @@ theorem verifiedScrubbedUpX {c : Prog isa} {rb : Nat}
     (hpost : PostOut (sig.contract (((abi.withConsts cs).withFns [x]).withTables sig ts) pre post wa stack leak) rb)
     (hsp : c.all (fun i => !isa.writesSp i) = true)
     (hd : c.x86_64Depth ≤ stack)
-    (hl1 : c.allInstrs (fun i => decide (i.vecLevel ≤ 1)) = true)
+    (hl1 : c.allInstrs (fun i => decide (i.vecLevel ≤ 1) && !Taint.clobbers i .rbp) = true)
     (hup : UpperLock.up c true = true) (hic : ∀ f ∈ UpperLock.inames c, f ∈ tableFns ts ++ [x])
     (hb : sig.retBits (((abi.withConsts cs).withFns [x]).withTables sig ts).ptrBits = rb := by rfl) (hl : litSide stack rb = true := by decide) :
     VerifiedScrubbed target (scrubAll .sse rb stack c)
       (sig.contract (((abi.withConsts cs).withFns [x]).withTables sig ts) pre post wa stack leak) rb := by
   subst hb
+  obtain ⟨hl1, hfp⟩ := allInstrs_and_fp hl1
   simp only [litSide, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq, beq_iff_eq] at hl
   obtain ⟨⟨⟨hst, hcs⟩, hcv⟩, hrb⟩ := hl
   have hcv' : ∀ b ∈ chunksA stack, 0 < b ∧ b < 4096 ∧ b % 8 = 0 :=
@@ -1417,6 +1418,7 @@ theorem verifiedScrubbedUpX {c : Prog isa} {rb : Nat}
     hrb hpost hres ht (.inl mem_xregs) (fun e => absurd e (by decide)) (fun _ _ e => absurd e (by decide)) hgk
     (fun s₁ s₂ h f hf => all_pub_syms (contract_pub h) f (hic f hf))
   exact VerifiedScrubbed.kSeq key.1 key.2 (fun ty _ h => by cases ty <;> cases h) hpost
+    (scrubWith_fp _ _ _ _ _ _ _ ht.psOk ht.gsOk hfp)
 
 /-- `verifiedScrubbedAllF`, for a contract with the function `x` of public address. -/
 theorem verifiedScrubbedFX {c : Prog isa} (v : VecLevel) {rb : Nat}
@@ -1426,6 +1428,7 @@ theorem verifiedScrubbedFX {c : Prog isa} (v : VecLevel) {rb : Nat}
     (hd : c.x86_64Depth ≤ stack)
     (hlv : c.allInstrs (fun i => decide (i.vecLevelR ≤ v.level)) = true)
     (hmx : MxSame c) (hic : ∀ f ∈ UpperLock.inames c, f ∈ tableFns ts ++ [x])
+    (hfp : noFp c = true)
     (hb : sig.retBits (((abi.withConsts cs).withFns [x]).withTables sig ts).ptrBits = rb := by rfl) (hl : litSide stack rb = true := by decide) :
     VerifiedScrubbed target (scrubAll v rb stack c)
       (sig.contract (((abi.withConsts cs).withFns [x]).withTables sig ts) pre post wa stack leak) rb := by
@@ -1459,7 +1462,7 @@ theorem verifiedScrubbedFX {c : Prog isa} (v : VecLevel) {rb : Nat}
     hcs hst hcv' hlv' (fun _ => hmx) hrb hpost hres ht (.inl mem_xregs) (fun _ => mem_xregs)
     (fun _ _ e => absurd e (by decide)) hgk
   exact VerifiedScrubbed.kSeq key.1 (key.2 fun s₁ s₂ h f hf => all_pub_syms (contract_pub h) f (hic f hf))
-    (fun ty _ h => by cases ty <;> cases h) hpost
+    (fun ty _ h => by cases ty <;> cases h) hpost (scrubWith_fp _ _ _ _ _ _ _ ht.psOk ht.gsOk hfp)
 
 end
 
@@ -1869,7 +1872,7 @@ theorem wrapTV_scrubbed (v : VecLevel) (hv1 : 1 ≤ v.level) (hC : CurveT R T) (
   obtain ⟨h1, hl, hb, hcore⟩ := hs
   have hf := wrap_tfill R T.tries vs hv hcore
   simp only [Bool.and_eq_true, Nat.ble_eq, depthK_eq, lvAll_eq] at h1
-  obtain ⟨hlv, hmx⟩ := allInstrs_level (v := v) (Nat.le_refl _) (hf.all (fun c h => by
+  obtain ⟨hlv, hmx, hfp⟩ := allInstrs_level (v := v) (Nat.le_refl _) (hf.all (fun c h => by
     simp only [upCallee, Bool.and_eq_true, lvAll_eq] at h
     exact side_mono hv1 h.1.1.2) h1.2)
   have e3 : Impl.Ecdsa.Rfc6979.X86_64.Shared.Fn.stack (cfgT R T.tries vs) = Impl.Ecdsa.Rfc6979.X86_64.Shared.Fn.stack (cfgS R T.tries) := rfl
@@ -1878,7 +1881,7 @@ theorem wrapTV_scrubbed (v : VecLevel) (hv1 : 1 ≤ v.level) (hC : CurveT R T) (
     (by rw [e3]; exact Nat.le_trans hf.depth_le h1.1) hlv (mxSame_of_noLoad hmx) (fun f h => by
       rcases List.mem_append.mp (hf.inames f h) with h | h
       · exact List.mem_append_left _ (hmac_tables (ts := [("hmac", tables vs)]) rfl h)
-      · exact List.mem_append_right _ h) rfl (by rw [e3]; exact hl)
+      · exact List.mem_append_right _ h) hfp rfl (by rw [e3]; exact hl)
 
 /-- `wrapTV_scrubbed` for `Impl.Ecdsa.Rfc6979.X86_64.Shared.Fn.signAvx`. -/
 theorem wrapTA_scrubbed (hC : CurveT R T) (hsw : T.scratchWords = 1024) (hO : OK vs) (ht : T.tries < 2 ^ 32)

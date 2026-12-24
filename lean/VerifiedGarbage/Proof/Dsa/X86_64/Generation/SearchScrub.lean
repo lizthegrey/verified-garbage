@@ -94,7 +94,7 @@ def hashLevel (h : MdHash) : VecLevel := if h.features.contains "avx" then .avx 
 
 /-- What the cleanup needs of the instructions of code: vector instructions of
 at most the level `k`, and no load of MXCSR. -/
-abbrev Ins (k : Nat) : Instr → Bool := fun i => decide (i.vecLevelR ≤ k) && !loadsMxcsr i
+abbrev Ins (k : Nat) : Instr → Bool := fun i => (decide (i.vecLevelR ≤ k) && !loadsMxcsr i) && !Taint.clobbers i .rbp
 
 /-- What the cleanup needs of the search for a width with the hash `h` over
 a stub of its prime test, called indirectly by the name `"pt"`: the level
@@ -238,9 +238,9 @@ theorem scrubbedFns {c : Prog isa} {x : String} {xs : List String} (v : VecLevel
     (hins : c.allInstrs (Ins v.level) = true) (hin : ∀ n ∈ UpperLock.inames c, n ∈ x :: xs) :
     VerifiedScrubbed target (scrubAll v 32 632 c) (Proof.Dsa.parameterSearchAskedContract (abi.withFns (x :: xs)) 632)
       32 := by
-  obtain ⟨hlv, hmx⟩ := allInstrs_level (Nat.le_refl _) hins
+  obtain ⟨hlv, hmx, hfp⟩ := allInstrs_level (Nat.le_refl _) hins
   exact verifiedScrubbedAllFns v h (Proof.Dsa.X86_64.Scrub.parameterSearchOut 632) hsp hd hlv
-    (mxSame_of_noLoad hmx) hin
+    (mxSame_of_noLoad hmx) hin hfp
 
 /-- `Proof.Dsa.parameterSearchAskedApi`'s function as emitted over `p` and `v`
 meets its contract in constant time and returns without secret residue. -/
