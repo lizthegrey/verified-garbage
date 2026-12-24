@@ -3850,7 +3850,7 @@ L20:
 	XORL R11, R11
 	RET
 
-TEXT vg_mlkem768_encaps_h_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_encaps_h_vbmi2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R9, 8(SP)
 	CALL vg_mlkem768_encaps_h_body_vbmi2<>(SB)
@@ -3911,7 +3911,7 @@ TEXT vg_mlkem768_encaps_h_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem768_encaps_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_encaps_vbmi2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R8, 8(SP)
 	CALL vg_mlkem768_encaps_body_vbmi2<>(SB)
@@ -3972,7 +3972,7 @@ TEXT vg_mlkem768_encaps_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem768_keygen_matrix_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_keygen_matrix_vbmi2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem768_keygen_matrix_body_vbmi2<>(SB)
@@ -4033,7 +4033,7 @@ TEXT vg_mlkem768_keygen_matrix_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem768_decaps_matrix_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_decaps_matrix_vbmi2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem768_decaps_matrix_body_vbmi2<>(SB)
@@ -4094,7 +4094,7 @@ TEXT vg_mlkem768_decaps_matrix_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem1024_encaps_h_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_encaps_h_vbmi2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R9, 8(SP)
 	CALL vg_mlkem1024_encaps_h_body_vbmi2<>(SB)
@@ -4155,7 +4155,7 @@ TEXT vg_mlkem1024_encaps_h_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem1024_encaps_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_encaps_vbmi2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R8, 8(SP)
 	CALL vg_mlkem1024_encaps_body_vbmi2<>(SB)
@@ -4216,7 +4216,7 @@ TEXT vg_mlkem1024_encaps_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem1024_keygen_matrix_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_keygen_matrix_vbmi2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem1024_keygen_matrix_body_vbmi2<>(SB)
@@ -4277,7 +4277,7 @@ TEXT vg_mlkem1024_keygen_matrix_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem1024_decaps_matrix_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_decaps_matrix_vbmi2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem1024_decaps_matrix_body_vbmi2<>(SB)
@@ -4338,7 +4338,7 @@ TEXT vg_mlkem1024_decaps_matrix_vbmi2<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem768_encaps_h_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_encaps_h_avx512<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R9, 8(SP)
 	CALL vg_mlkem768_encaps_h_body_avx512<>(SB)
@@ -4399,7 +4399,7 @@ TEXT vg_mlkem768_encaps_h_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem768_encaps_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_encaps_avx512<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R8, 8(SP)
 	CALL vg_mlkem768_encaps_body_avx512<>(SB)
@@ -4460,7 +4460,7 @@ TEXT vg_mlkem768_encaps_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem768_keygen_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_keygen_matrix_avx512<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem768_keygen_matrix_body_avx512<>(SB)
@@ -4521,7 +4521,7 @@ TEXT vg_mlkem768_keygen_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem768_decaps_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_decaps_matrix_avx512<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem768_decaps_matrix_body_avx512<>(SB)
@@ -4582,7 +4582,7 @@ TEXT vg_mlkem768_decaps_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem1024_encaps_h_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_encaps_h_avx512<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R9, 8(SP)
 	CALL vg_mlkem1024_encaps_h_body_avx512<>(SB)
@@ -4643,7 +4643,7 @@ TEXT vg_mlkem1024_encaps_h_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem1024_encaps_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_encaps_avx512<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R8, 8(SP)
 	CALL vg_mlkem1024_encaps_body_avx512<>(SB)
@@ -4704,7 +4704,7 @@ TEXT vg_mlkem1024_encaps_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem1024_keygen_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_keygen_matrix_avx512<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem1024_keygen_matrix_body_avx512<>(SB)
@@ -4765,7 +4765,7 @@ TEXT vg_mlkem1024_keygen_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem1024_decaps_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_decaps_matrix_avx512<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem1024_decaps_matrix_body_avx512<>(SB)
@@ -4826,7 +4826,7 @@ TEXT vg_mlkem1024_decaps_matrix_avx512<>(SB), NOSPLIT|NOFRAME, $0-0
 	KXORW K1, K1, K1
 	RET
 
-TEXT vg_mlkem768_encaps_h_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_encaps_h_avx2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R9, 8(SP)
 	CALL vg_mlkem768_encaps_h_body_avx2<>(SB)
@@ -4870,7 +4870,7 @@ TEXT vg_mlkem768_encaps_h_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem768_encaps_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_encaps_avx2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R8, 8(SP)
 	CALL vg_mlkem768_encaps_body_avx2<>(SB)
@@ -4914,7 +4914,7 @@ TEXT vg_mlkem768_encaps_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem768_keygen_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_keygen_matrix_avx2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem768_keygen_matrix_body_avx2<>(SB)
@@ -4958,7 +4958,7 @@ TEXT vg_mlkem768_keygen_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem768_decaps_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_decaps_matrix_avx2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem768_decaps_matrix_body_avx2<>(SB)
@@ -5002,7 +5002,7 @@ TEXT vg_mlkem768_decaps_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_encaps_h_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_encaps_h_avx2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R9, 8(SP)
 	CALL vg_mlkem1024_encaps_h_body_avx2<>(SB)
@@ -5046,7 +5046,7 @@ TEXT vg_mlkem1024_encaps_h_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_encaps_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_encaps_avx2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R8, 8(SP)
 	CALL vg_mlkem1024_encaps_body_avx2<>(SB)
@@ -5090,7 +5090,7 @@ TEXT vg_mlkem1024_encaps_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_keygen_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_keygen_matrix_avx2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem1024_keygen_matrix_body_avx2<>(SB)
@@ -5134,7 +5134,7 @@ TEXT vg_mlkem1024_keygen_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_decaps_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_decaps_matrix_avx2<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem1024_decaps_matrix_body_avx2<>(SB)
@@ -5178,7 +5178,7 @@ TEXT vg_mlkem1024_decaps_matrix_avx2<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem768_encaps_h_avx<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_encaps_h_avx<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R9, 8(SP)
 	CALL vg_mlkem768_encaps_h_body<>(SB)
@@ -5222,7 +5222,7 @@ TEXT vg_mlkem768_encaps_h_avx<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem768_encaps_avx<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_encaps_avx<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R8, 8(SP)
 	CALL vg_mlkem768_encaps_body<>(SB)
@@ -5266,7 +5266,7 @@ TEXT vg_mlkem768_encaps_avx<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem768_keygen_matrix_avx<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_keygen_matrix_avx<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem768_keygen_body<>(SB)
@@ -5310,7 +5310,7 @@ TEXT vg_mlkem768_keygen_matrix_avx<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem768_decaps_matrix_avx<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_decaps_matrix_avx<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem768_decaps_body<>(SB)
@@ -5354,7 +5354,7 @@ TEXT vg_mlkem768_decaps_matrix_avx<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_encaps_h_avx<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_encaps_h_avx<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R9, 8(SP)
 	CALL vg_mlkem1024_encaps_h_body<>(SB)
@@ -5398,7 +5398,7 @@ TEXT vg_mlkem1024_encaps_h_avx<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_encaps_avx<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_encaps_avx<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R8, 8(SP)
 	CALL vg_mlkem1024_encaps_body<>(SB)
@@ -5442,7 +5442,7 @@ TEXT vg_mlkem1024_encaps_avx<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_keygen_matrix_avx<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_keygen_matrix_avx<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem1024_keygen_body<>(SB)
@@ -5486,7 +5486,7 @@ TEXT vg_mlkem1024_keygen_matrix_avx<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_decaps_matrix_avx<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_decaps_matrix_avx<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem1024_decaps_body<>(SB)
@@ -5530,7 +5530,7 @@ TEXT vg_mlkem1024_decaps_matrix_avx<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem768_encaps_h<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_encaps_h<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R9, 8(SP)
 	CALL vg_mlkem768_encaps_h_body<>(SB)
@@ -5575,7 +5575,7 @@ TEXT vg_mlkem768_encaps_h<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem768_encaps<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_encaps<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R8, 8(SP)
 	CALL vg_mlkem768_encaps_body<>(SB)
@@ -5620,7 +5620,7 @@ TEXT vg_mlkem768_encaps<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem768_keygen_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_keygen_matrix<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem768_keygen_body<>(SB)
@@ -5665,7 +5665,7 @@ TEXT vg_mlkem768_keygen_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem768_decaps_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem768_decaps_matrix<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem768_decaps_body<>(SB)
@@ -5710,7 +5710,7 @@ TEXT vg_mlkem768_decaps_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_encaps_h<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_encaps_h<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R9, 8(SP)
 	CALL vg_mlkem1024_encaps_h_body<>(SB)
@@ -5755,7 +5755,7 @@ TEXT vg_mlkem1024_encaps_h<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_encaps<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_encaps<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ R8, 8(SP)
 	CALL vg_mlkem1024_encaps_body<>(SB)
@@ -5800,7 +5800,7 @@ TEXT vg_mlkem1024_encaps<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_keygen_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_keygen_matrix<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem1024_keygen_body<>(SB)
@@ -5845,7 +5845,7 @@ TEXT vg_mlkem1024_keygen_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
 	XORL R10, R10
 	RET
 
-TEXT vg_mlkem1024_decaps_matrix<>(SB), NOSPLIT|NOFRAME, $0-0
+TEXT vg_mlkem1024_decaps_matrix<>(SB), NOSPLIT, $8-0
 	ADJSP $16
 	MOVQ CX, 8(SP)
 	CALL vg_mlkem1024_decaps_body<>(SB)
