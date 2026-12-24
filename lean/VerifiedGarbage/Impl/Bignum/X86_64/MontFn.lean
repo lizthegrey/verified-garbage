@@ -10,8 +10,9 @@ public import VerifiedGarbage.Impl.Bignum.X86_64.BaseSquare
 are given by their indices, in `edx`, `ecx` and `r8d`, and the working space
 by `rdi`, as the code that calls it has them. It uses no stack, so that
 calls of it run as their code inlined would (`Proof/Framework/X86_64/CallInline.lean`):
-it keeps `rbx`, `rbp` and `r12`–`r15` in the low quadwords of `xmm8`–`xmm13`
-(caller-saved) while it runs, and moves them back from there, without
+it keeps `rbx` and `r12`–`r15` in the low quadwords of `xmm8` and
+`xmm10`–`xmm13` (caller-saved) while it runs, and moves them back from
+there, without
 writing them to memory and loading them back, which costs a stalled
 store-to-load forwarding on some cores. It never writes `rdi`. For `a = b`
 it squares (`BaseSquare.square`), which keeps what it needs in `xmm0`–`xmm3`,
@@ -33,14 +34,15 @@ def arrAt (i : Reg) : MemOp := { base := .rdi, index := some i, scale := 8, disp
 /-- The indices zero-extended (only their low 32 bits are arguments). -/
 def zext : List Instr := [.mov32 .rdx (.reg .rdx), .mov32 .rcx (.reg .rcx), .mov32 .r8 (.reg .r8)]
 
-/-- The callee-saved registers into `xmm8`–`xmm13`, one to a register. -/
+/-- The callee-saved registers the code writes into `xmm8` and
+`xmm10`–`xmm13`, one to a register (no instruction writes `rbp`). -/
 def saves : List Instr :=
-  [.xop (.movq .xmm8 .rbx), .xop (.movq .xmm9 .rbp), .xop (.movq .xmm10 .r12),
+  [.xop (.movq .xmm8 .rbx), .xop (.movq .xmm10 .r12),
     .xop (.movq .xmm11 .r13), .xop (.movq .xmm12 .r14), .xop (.movq .xmm13 .r15)]
 
-/-- The callee-saved registers back from `xmm8`–`xmm13`. -/
+/-- Those registers back from `xmm8` and `xmm10`–`xmm13`. -/
 def unsaves : List Instr :=
-  [.movqR .rbx .xmm8, .movqR .rbp .xmm9, .movqR .r12 .xmm10, .movqR .r13 .xmm11,
+  [.movqR .rbx .xmm8, .movqR .r12 .xmm10, .movqR .r13 .xmm11,
     .movqR .r14 .xmm12, .movqR .r15 .xmm13]
 
 /-- `zext`, then `saves`. -/
