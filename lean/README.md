@@ -288,10 +288,6 @@ block codec this way:
    preconditions at every call, and so that `CompressBlock` writes a block that
    decodes to its input, and `UncompressBlock` writes what a block decodes to.
 
-lz4 uses `TCB/` unmodified, at a fixed commit. It adds rules for jumps between
-labels, as programs here are structured, and models of what the x86-64 model
-lacks: `PREFETCHW`, and Go's tests of two CPU feature flags.
-
 ## Building
 
 ```sh
