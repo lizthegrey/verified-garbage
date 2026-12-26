@@ -539,6 +539,7 @@ def Instr.rspFree : Instr → Bool
   | .kmovwK _ r => r != .rsp
   | .kmovwR d _ => d != .rsp
   | .decMem m => m.noRsp
+  | .vpblendmq .. => true
   | _ => false
 
 /-- `Instr.rspFree` unfolded on a constructor (see `unfoldStep?`). -/
@@ -887,6 +888,8 @@ theorem exec_setRsp {i : Instr} (hi : i.rspFree = true) :
     simp only [reduceRspFree] at hi
     cases k <;> simp only [reduceExec, Option.map_map, Option.map_none] <;> rw [ea_setRsp hi] <;>
       simp only [Function.comp_def, vy_setRsp, setVy_setRsp] <;> rfl
+  | vpblendmq d k a b =>
+    cases k <;> simp only [reduceExec, Option.map_some, Option.map_none, vz_setRsp, setVz_setRsp] <;> rfl
   | evLoad d m | evBroadcastLoad d m =>
     simp only [reduceRspFree] at hi
     simp only [reduceExec, Option.map_map]; rw [ea_setRsp hi]
