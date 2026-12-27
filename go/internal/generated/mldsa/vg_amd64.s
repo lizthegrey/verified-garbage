@@ -39772,7 +39772,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -39800,63 +39800,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $63688, R8
+	ADDQ $59592, R8
 	CALL vg_keccak_pad_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $64328, CX
+	ADDQ $60232, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_squeeze_scratch_avx512<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $64328, SI
+	ADDQ $60232, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -39894,7 +39894,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -39922,63 +39922,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $89288, R8
+	ADDQ $83144, R8
 	CALL vg_keccak_pad_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $89928, CX
+	ADDQ $83784, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_squeeze_scratch_avx512<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $89928, SI
+	ADDQ $83784, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -40016,7 +40016,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -40044,63 +40044,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $130248, R8
+	ADDQ $122056, R8
 	CALL vg_keccak_pad_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $130888, CX
+	ADDQ $122696, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_squeeze_scratch_avx512<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $130888, SI
+	ADDQ $122696, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -40138,7 +40138,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -40166,63 +40166,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $63688, R8
+	ADDQ $43208, R8
 	CALL vg_keccak_pad_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $64328, CX
+	ADDQ $43848, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_squeeze_scratch_avx512<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $64328, SI
+	ADDQ $43848, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -40266,7 +40266,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -40294,63 +40294,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $89288, R8
+	ADDQ $52424, R8
 	CALL vg_keccak_pad_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $89928, CX
+	ADDQ $53064, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_squeeze_scratch_avx512<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $89928, SI
+	ADDQ $53064, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -40394,7 +40394,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -40422,63 +40422,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $130248, R8
+	ADDQ $64712, R8
 	CALL vg_keccak_pad_scratch_avx512<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $130888, CX
+	ADDQ $65352, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_squeeze_scratch_avx512<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $130888, SI
+	ADDQ $65352, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -40522,7 +40522,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -40550,63 +40550,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $63688, R8
+	ADDQ $59592, R8
 	CALL vg_keccak_pad_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $64328, CX
+	ADDQ $60232, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_squeeze_scratch_bmi2<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $64328, SI
+	ADDQ $60232, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -40644,7 +40644,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -40672,63 +40672,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $89288, R8
+	ADDQ $83144, R8
 	CALL vg_keccak_pad_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $89928, CX
+	ADDQ $83784, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_squeeze_scratch_bmi2<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $89928, SI
+	ADDQ $83784, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -40766,7 +40766,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -40794,63 +40794,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $130248, R8
+	ADDQ $122056, R8
 	CALL vg_keccak_pad_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $130888, CX
+	ADDQ $122696, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_squeeze_scratch_bmi2<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $130888, SI
+	ADDQ $122696, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -40888,7 +40888,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -40916,63 +40916,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $63688, R8
+	ADDQ $43208, R8
 	CALL vg_keccak_pad_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $64328, CX
+	ADDQ $43848, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_squeeze_scratch_bmi2<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $64328, SI
+	ADDQ $43848, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -41016,7 +41016,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -41044,63 +41044,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $89288, R8
+	ADDQ $52424, R8
 	CALL vg_keccak_pad_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $89928, CX
+	ADDQ $53064, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_squeeze_scratch_bmi2<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $89928, SI
+	ADDQ $53064, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -41144,7 +41144,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -41172,63 +41172,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $130248, R8
+	ADDQ $64712, R8
 	CALL vg_keccak_pad_scratch_bmi2<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $130888, CX
+	ADDQ $65352, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_squeeze_scratch_bmi2<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $130888, SI
+	ADDQ $65352, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -41272,7 +41272,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -41300,63 +41300,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $63688, R8
+	ADDQ $59592, R8
 	CALL vg_keccak_pad_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $59392, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $64328, CX
+	ADDQ $60232, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $59592, R9
 	CALL vg_keccak_squeeze_scratch<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $64328, SI
+	ADDQ $60232, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -41394,7 +41394,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -41422,63 +41422,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $89288, R8
+	ADDQ $83144, R8
 	CALL vg_keccak_pad_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $82944, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $89928, CX
+	ADDQ $83784, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $83144, R9
 	CALL vg_keccak_squeeze_scratch<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $89928, SI
+	ADDQ $83784, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -41516,7 +41516,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -41544,63 +41544,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $130248, R8
+	ADDQ $122056, R8
 	CALL vg_keccak_pad_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $121856, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $130888, CX
+	ADDQ $122696, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $122056, R9
 	CALL vg_keccak_squeeze_scratch<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $130888, SI
+	ADDQ $122696, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -41638,7 +41638,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -41666,63 +41666,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $63688, R8
+	ADDQ $43208, R8
 	CALL vg_keccak_pad_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $63488, DI
+	ADDQ $43008, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $64328, CX
+	ADDQ $43848, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $63688, R9
+	ADDQ $43208, R9
 	CALL vg_keccak_squeeze_scratch<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $64328, SI
+	ADDQ $43848, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -41766,7 +41766,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -41794,63 +41794,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $89288, R8
+	ADDQ $52424, R8
 	CALL vg_keccak_pad_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $89088, DI
+	ADDQ $52224, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $89928, CX
+	ADDQ $53064, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $89288, R9
+	ADDQ $52424, R9
 	CALL vg_keccak_squeeze_scratch<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $89928, SI
+	ADDQ $53064, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -41894,7 +41894,7 @@ L20:
 	PUSHQ AX
 	MOVB R8B, 1(SP)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $0, AX
 	MOVQ AX, (DI)
 	MOVQ AX, 8(DI)
@@ -41922,63 +41922,63 @@ L20:
 	MOVQ AX, 184(DI)
 	MOVQ AX, 192(DI)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 64(SP), CX
 	ADDQ $64, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $64, DX
 	MOVQ SP, CX
 	MOVL $2, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $66, DX
 	MOVQ 40(SP), CX
 	MOVQ 32(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVQ 56(SP), CX
 	MOVQ 48(SP), R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_absorb_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVQ AX, DX
 	MOVL $31, CX
 	MOVQ 8(SP), R8
-	ADDQ $130248, R8
+	ADDQ $64712, R8
 	CALL vg_keccak_pad_scratch<>(SB)
 	MOVQ 8(SP), DI
-	ADDQ $130048, DI
+	ADDQ $64512, DI
 	MOVL $136, SI
 	MOVL $0, DX
 	MOVQ 8(SP), CX
-	ADDQ $130888, CX
+	ADDQ $65352, CX
 	MOVL $64, R8
 	MOVQ 8(SP), R9
-	ADDQ $130248, R9
+	ADDQ $64712, R9
 	CALL vg_keccak_squeeze_scratch<>(SB)
 	MOVQ 64(SP), DI
 	MOVQ 8(SP), SI
-	ADDQ $130888, SI
+	ADDQ $65352, SI
 	MOVQ 16(SP), DX
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
@@ -47291,7 +47291,7 @@ TEXT ·vgMLDSA87PrepareSigningKeyMatrix(SB), $0-24
 	CALL vg_mldsa87_prepare_signing_key_matrix<>(SB)
 	RET
 
-// func vgMLDSA44SignAVX512(sk *[2560]byte, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[7936]uint64) (ret uint32)
+// func vgMLDSA44SignAVX512(sk *[2560]byte, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[7424]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA44SignAVX512(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47303,7 +47303,7 @@ TEXT ·vgMLDSA44SignAVX512(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA65SignAVX512(sk *[4032]byte, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[11136]uint64) (ret uint32)
+// func vgMLDSA65SignAVX512(sk *[4032]byte, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[10368]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA65SignAVX512(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47315,7 +47315,7 @@ TEXT ·vgMLDSA65SignAVX512(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA87SignAVX512(sk *[4896]byte, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[16256]uint64) (ret uint32)
+// func vgMLDSA87SignAVX512(sk *[4896]byte, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[15232]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA87SignAVX512(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47327,7 +47327,7 @@ TEXT ·vgMLDSA87SignAVX512(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA44SignPreparedMatrixAVX512(sk *[2888]uint64, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[7936]uint64) (ret uint32)
+// func vgMLDSA44SignPreparedMatrixAVX512(sk *[2888]uint64, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[5376]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA44SignPreparedMatrixAVX512(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47339,7 +47339,7 @@ TEXT ·vgMLDSA44SignPreparedMatrixAVX512(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA65SignPreparedMatrixAVX512(sk *[5120]uint64, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[11136]uint64) (ret uint32)
+// func vgMLDSA65SignPreparedMatrixAVX512(sk *[5120]uint64, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[6528]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA65SignPreparedMatrixAVX512(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47351,7 +47351,7 @@ TEXT ·vgMLDSA65SignPreparedMatrixAVX512(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA87SignPreparedMatrixAVX512(sk *[8808]uint64, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[16256]uint64) (ret uint32)
+// func vgMLDSA87SignPreparedMatrixAVX512(sk *[8808]uint64, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[8064]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA87SignPreparedMatrixAVX512(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47363,7 +47363,7 @@ TEXT ·vgMLDSA87SignPreparedMatrixAVX512(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA44SignAVX2(sk *[2560]byte, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[7936]uint64) (ret uint32)
+// func vgMLDSA44SignAVX2(sk *[2560]byte, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[7424]uint64) (ret uint32)
 // Requires: AVX, AVX2, BMI2, BMI1
 TEXT ·vgMLDSA44SignAVX2(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47375,7 +47375,7 @@ TEXT ·vgMLDSA44SignAVX2(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA65SignAVX2(sk *[4032]byte, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[11136]uint64) (ret uint32)
+// func vgMLDSA65SignAVX2(sk *[4032]byte, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[10368]uint64) (ret uint32)
 // Requires: AVX, AVX2, BMI2, BMI1
 TEXT ·vgMLDSA65SignAVX2(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47387,7 +47387,7 @@ TEXT ·vgMLDSA65SignAVX2(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA87SignAVX2(sk *[4896]byte, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[16256]uint64) (ret uint32)
+// func vgMLDSA87SignAVX2(sk *[4896]byte, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[15232]uint64) (ret uint32)
 // Requires: AVX, AVX2, BMI2, BMI1
 TEXT ·vgMLDSA87SignAVX2(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47399,7 +47399,7 @@ TEXT ·vgMLDSA87SignAVX2(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA44SignPreparedMatrixAVX2(sk *[2888]uint64, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[7936]uint64) (ret uint32)
+// func vgMLDSA44SignPreparedMatrixAVX2(sk *[2888]uint64, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[5376]uint64) (ret uint32)
 // Requires: AVX, AVX2, BMI2, BMI1
 TEXT ·vgMLDSA44SignPreparedMatrixAVX2(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47411,7 +47411,7 @@ TEXT ·vgMLDSA44SignPreparedMatrixAVX2(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA65SignPreparedMatrixAVX2(sk *[5120]uint64, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[11136]uint64) (ret uint32)
+// func vgMLDSA65SignPreparedMatrixAVX2(sk *[5120]uint64, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[6528]uint64) (ret uint32)
 // Requires: AVX, AVX2, BMI2, BMI1
 TEXT ·vgMLDSA65SignPreparedMatrixAVX2(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47423,7 +47423,7 @@ TEXT ·vgMLDSA65SignPreparedMatrixAVX2(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA87SignPreparedMatrixAVX2(sk *[8808]uint64, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[16256]uint64) (ret uint32)
+// func vgMLDSA87SignPreparedMatrixAVX2(sk *[8808]uint64, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[8064]uint64) (ret uint32)
 // Requires: AVX, AVX2, BMI2, BMI1
 TEXT ·vgMLDSA87SignPreparedMatrixAVX2(SB), $0-44
 	MOVQ sk+0(FP), DI
@@ -47435,7 +47435,7 @@ TEXT ·vgMLDSA87SignPreparedMatrixAVX2(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA44Sign(sk *[2560]byte, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[7936]uint64) (ret uint32)
+// func vgMLDSA44Sign(sk *[2560]byte, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[7424]uint64) (ret uint32)
 TEXT ·vgMLDSA44Sign(SB), $0-44
 	MOVQ sk+0(FP), DI
 	MOVQ mu+8(FP), SI
@@ -47446,7 +47446,7 @@ TEXT ·vgMLDSA44Sign(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA65Sign(sk *[4032]byte, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[11136]uint64) (ret uint32)
+// func vgMLDSA65Sign(sk *[4032]byte, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[10368]uint64) (ret uint32)
 TEXT ·vgMLDSA65Sign(SB), $0-44
 	MOVQ sk+0(FP), DI
 	MOVQ mu+8(FP), SI
@@ -47457,7 +47457,7 @@ TEXT ·vgMLDSA65Sign(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA87Sign(sk *[4896]byte, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[16256]uint64) (ret uint32)
+// func vgMLDSA87Sign(sk *[4896]byte, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[15232]uint64) (ret uint32)
 TEXT ·vgMLDSA87Sign(SB), $0-44
 	MOVQ sk+0(FP), DI
 	MOVQ mu+8(FP), SI
@@ -47468,7 +47468,7 @@ TEXT ·vgMLDSA87Sign(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA44SignPreparedMatrix(sk *[2888]uint64, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[7936]uint64) (ret uint32)
+// func vgMLDSA44SignPreparedMatrix(sk *[2888]uint64, mu *[64]byte, rnd *[32]byte, sig *[2420]byte, scratch *[5376]uint64) (ret uint32)
 TEXT ·vgMLDSA44SignPreparedMatrix(SB), $0-44
 	MOVQ sk+0(FP), DI
 	MOVQ mu+8(FP), SI
@@ -47479,7 +47479,7 @@ TEXT ·vgMLDSA44SignPreparedMatrix(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA65SignPreparedMatrix(sk *[5120]uint64, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[11136]uint64) (ret uint32)
+// func vgMLDSA65SignPreparedMatrix(sk *[5120]uint64, mu *[64]byte, rnd *[32]byte, sig *[3309]byte, scratch *[6528]uint64) (ret uint32)
 TEXT ·vgMLDSA65SignPreparedMatrix(SB), $0-44
 	MOVQ sk+0(FP), DI
 	MOVQ mu+8(FP), SI
@@ -47490,7 +47490,7 @@ TEXT ·vgMLDSA65SignPreparedMatrix(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA87SignPreparedMatrix(sk *[8808]uint64, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[16256]uint64) (ret uint32)
+// func vgMLDSA87SignPreparedMatrix(sk *[8808]uint64, mu *[64]byte, rnd *[32]byte, sig *[4627]byte, scratch *[8064]uint64) (ret uint32)
 TEXT ·vgMLDSA87SignPreparedMatrix(SB), $0-44
 	MOVQ sk+0(FP), DI
 	MOVQ mu+8(FP), SI
@@ -47501,7 +47501,7 @@ TEXT ·vgMLDSA87SignPreparedMatrix(SB), $0-44
 	MOVL AX, ret+40(FP)
 	RET
 
-// func vgMLDSA44SignMessageAVX512(sk *[2560]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[8064]uint64) (ret uint32)
+// func vgMLDSA44SignMessageAVX512(sk *[2560]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[7552]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA44SignMessageAVX512(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47518,7 +47518,7 @@ TEXT ·vgMLDSA44SignMessageAVX512(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA65SignMessageAVX512(sk *[4032]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[11264]uint64) (ret uint32)
+// func vgMLDSA65SignMessageAVX512(sk *[4032]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[10496]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA65SignMessageAVX512(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47535,7 +47535,7 @@ TEXT ·vgMLDSA65SignMessageAVX512(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA87SignMessageAVX512(sk *[4896]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[16384]uint64) (ret uint32)
+// func vgMLDSA87SignMessageAVX512(sk *[4896]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[15360]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA87SignMessageAVX512(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47552,7 +47552,7 @@ TEXT ·vgMLDSA87SignMessageAVX512(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA44SignMessagePreparedMatrixAVX512(sk *[2888]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[8064]uint64) (ret uint32)
+// func vgMLDSA44SignMessagePreparedMatrixAVX512(sk *[2888]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[5504]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA44SignMessagePreparedMatrixAVX512(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47569,7 +47569,7 @@ TEXT ·vgMLDSA44SignMessagePreparedMatrixAVX512(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA65SignMessagePreparedMatrixAVX512(sk *[5120]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[11264]uint64) (ret uint32)
+// func vgMLDSA65SignMessagePreparedMatrixAVX512(sk *[5120]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[6656]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA65SignMessagePreparedMatrixAVX512(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47586,7 +47586,7 @@ TEXT ·vgMLDSA65SignMessagePreparedMatrixAVX512(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA87SignMessagePreparedMatrixAVX512(sk *[8808]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[16384]uint64) (ret uint32)
+// func vgMLDSA87SignMessagePreparedMatrixAVX512(sk *[8808]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[8192]uint64) (ret uint32)
 // Requires: AVX, AVX512F, AVX2, AVX512VL, AVX512BW
 TEXT ·vgMLDSA87SignMessagePreparedMatrixAVX512(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47603,7 +47603,7 @@ TEXT ·vgMLDSA87SignMessagePreparedMatrixAVX512(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA44SignMessageAVX2(sk *[2560]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[8064]uint64) (ret uint32)
+// func vgMLDSA44SignMessageAVX2(sk *[2560]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[7552]uint64) (ret uint32)
 // Requires: AVX, BMI2, BMI1, AVX2
 TEXT ·vgMLDSA44SignMessageAVX2(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47620,7 +47620,7 @@ TEXT ·vgMLDSA44SignMessageAVX2(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA65SignMessageAVX2(sk *[4032]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[11264]uint64) (ret uint32)
+// func vgMLDSA65SignMessageAVX2(sk *[4032]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[10496]uint64) (ret uint32)
 // Requires: AVX, BMI2, BMI1, AVX2
 TEXT ·vgMLDSA65SignMessageAVX2(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47637,7 +47637,7 @@ TEXT ·vgMLDSA65SignMessageAVX2(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA87SignMessageAVX2(sk *[4896]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[16384]uint64) (ret uint32)
+// func vgMLDSA87SignMessageAVX2(sk *[4896]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[15360]uint64) (ret uint32)
 // Requires: AVX, BMI2, BMI1, AVX2
 TEXT ·vgMLDSA87SignMessageAVX2(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47654,7 +47654,7 @@ TEXT ·vgMLDSA87SignMessageAVX2(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA44SignMessagePreparedMatrixAVX2(sk *[2888]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[8064]uint64) (ret uint32)
+// func vgMLDSA44SignMessagePreparedMatrixAVX2(sk *[2888]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[5504]uint64) (ret uint32)
 // Requires: AVX, BMI2, BMI1, AVX2
 TEXT ·vgMLDSA44SignMessagePreparedMatrixAVX2(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47671,7 +47671,7 @@ TEXT ·vgMLDSA44SignMessagePreparedMatrixAVX2(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA65SignMessagePreparedMatrixAVX2(sk *[5120]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[11264]uint64) (ret uint32)
+// func vgMLDSA65SignMessagePreparedMatrixAVX2(sk *[5120]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[6656]uint64) (ret uint32)
 // Requires: AVX, BMI2, BMI1, AVX2
 TEXT ·vgMLDSA65SignMessagePreparedMatrixAVX2(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47688,7 +47688,7 @@ TEXT ·vgMLDSA65SignMessagePreparedMatrixAVX2(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA87SignMessagePreparedMatrixAVX2(sk *[8808]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[16384]uint64) (ret uint32)
+// func vgMLDSA87SignMessagePreparedMatrixAVX2(sk *[8808]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[8192]uint64) (ret uint32)
 // Requires: AVX, BMI2, BMI1, AVX2
 TEXT ·vgMLDSA87SignMessagePreparedMatrixAVX2(SB), $16-84
 	MOVQ sig+64(FP), AX
@@ -47705,7 +47705,7 @@ TEXT ·vgMLDSA87SignMessagePreparedMatrixAVX2(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA44SignMessage(sk *[2560]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[8064]uint64) (ret uint32)
+// func vgMLDSA44SignMessage(sk *[2560]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[7552]uint64) (ret uint32)
 TEXT ·vgMLDSA44SignMessage(SB), $16-84
 	MOVQ sig+64(FP), AX
 	MOVQ AX, 0(SP)
@@ -47721,7 +47721,7 @@ TEXT ·vgMLDSA44SignMessage(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA65SignMessage(sk *[4032]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[11264]uint64) (ret uint32)
+// func vgMLDSA65SignMessage(sk *[4032]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[10496]uint64) (ret uint32)
 TEXT ·vgMLDSA65SignMessage(SB), $16-84
 	MOVQ sig+64(FP), AX
 	MOVQ AX, 0(SP)
@@ -47737,7 +47737,7 @@ TEXT ·vgMLDSA65SignMessage(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA87SignMessage(sk *[4896]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[16384]uint64) (ret uint32)
+// func vgMLDSA87SignMessage(sk *[4896]byte, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[15360]uint64) (ret uint32)
 TEXT ·vgMLDSA87SignMessage(SB), $16-84
 	MOVQ sig+64(FP), AX
 	MOVQ AX, 0(SP)
@@ -47753,7 +47753,7 @@ TEXT ·vgMLDSA87SignMessage(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA44SignMessagePreparedMatrix(sk *[2888]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[8064]uint64) (ret uint32)
+// func vgMLDSA44SignMessagePreparedMatrix(sk *[2888]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[2420]byte, scratch *[5504]uint64) (ret uint32)
 TEXT ·vgMLDSA44SignMessagePreparedMatrix(SB), $16-84
 	MOVQ sig+64(FP), AX
 	MOVQ AX, 0(SP)
@@ -47769,7 +47769,7 @@ TEXT ·vgMLDSA44SignMessagePreparedMatrix(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA65SignMessagePreparedMatrix(sk *[5120]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[11264]uint64) (ret uint32)
+// func vgMLDSA65SignMessagePreparedMatrix(sk *[5120]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[3309]byte, scratch *[6656]uint64) (ret uint32)
 TEXT ·vgMLDSA65SignMessagePreparedMatrix(SB), $16-84
 	MOVQ sig+64(FP), AX
 	MOVQ AX, 0(SP)
@@ -47785,7 +47785,7 @@ TEXT ·vgMLDSA65SignMessagePreparedMatrix(SB), $16-84
 	MOVL AX, ret+80(FP)
 	RET
 
-// func vgMLDSA87SignMessagePreparedMatrix(sk *[8808]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[16384]uint64) (ret uint32)
+// func vgMLDSA87SignMessagePreparedMatrix(sk *[8808]uint64, msg []byte, ctx []byte, rnd *[32]byte, sig *[4627]byte, scratch *[8192]uint64) (ret uint32)
 TEXT ·vgMLDSA87SignMessagePreparedMatrix(SB), $16-84
 	MOVQ sig+64(FP), AX
 	MOVQ AX, 0(SP)
