@@ -10,6 +10,7 @@ public import VerifiedGarbage.Proof.Framework.X86_64.CalleeSide
 public import VerifiedGarbage.Proof.Framework.X86_64.InstrBits
 public import VerifiedGarbage.Proof.Framework.X86_64.ScrubCall
 public import VerifiedGarbage.Proof.Framework.X86_64.ScrubFillG
+public import VerifiedGarbage.Proof.Framework.X86_64.SlotCalls
 public import VerifiedGarbage.Proof.MlKem.X86_64.Cbd
 public import VerifiedGarbage.Proof.MlKem.X86_64.Decode12
 public import VerifiedGarbage.Proof.MlKem.X86_64.SHRegs
@@ -1449,23 +1450,24 @@ noncomputable def kemSidesG (c : Impl.MlKem.X86_64.Callee4) (k : Nat) : Bool :=
   X86_64.Scrub.stubCalleeG (Impl.MlKem.X86_64.keyGen1024M c) k (fun _ => 8) 32
 
 /-- `KemSides` of the bodies over `c` with the permutation `K`, from
-`kemSidesG` of the bodies over the stub, at a level `ks ≤ k`, and the bodies
+`kemSidesG` of the bodies over the stub `H` (`Proof.Sha3.X86_64.hole`, its
+sponge's functions called as `K`'s are), at a level `ks ≤ k`, and the bodies
 over `K` filling the stub (`fill_code`, given that the call of `K` meets
 `calleeSide` at `k`). -/
-theorem kemSides_of_stub {c : Impl.MlKem.X86_64.Callee4} {K : Impl.Sha3.X86_64.Stream.Callee} {ks k : Nat}
-    (h : kemSidesG { c with keccak := Proof.Sha3.X86_64.hole } ks = true) (hk : ks ≤ k)
-    (f1 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.keyGen { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem.X86_64.keyGen { c with keccak := K }))
-    (f2 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.encapsH { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem.X86_64.encapsH { c with keccak := K }))
-    (f3 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.encaps { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem.X86_64.encaps { c with keccak := K }))
-    (f4 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.decaps { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem.X86_64.decaps { c with keccak := K }))
-    (f5 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem1024.X86_64.keyGen1024 { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem1024.X86_64.keyGen1024 { c with keccak := K }))
-    (f6 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem1024.X86_64.encapsH1024 { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem1024.X86_64.encapsH1024 { c with keccak := K }))
-    (f7 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem1024.X86_64.encaps1024 { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem1024.X86_64.encaps1024 { c with keccak := K }))
-    (f8 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem1024.X86_64.decaps1024 { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem1024.X86_64.decaps1024 { c with keccak := K }))
-    (f9 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.decapsM { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem.X86_64.decapsM { c with keccak := K }))
-    (f10 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.keyGenM { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem.X86_64.keyGenM { c with keccak := K }))
-    (f11 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.decaps1024M { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem.X86_64.decaps1024M { c with keccak := K }))
-    (f12 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.keyGen1024M { c with keccak := Proof.Sha3.X86_64.hole }) (Impl.MlKem.X86_64.keyGen1024M { c with keccak := K })) :
+theorem kemSides_of_stub {c : Impl.MlKem.X86_64.Callee4} {H K : Impl.Sha3.X86_64.Stream.Callee} {ks k : Nat}
+    (h : kemSidesG { c with keccak := H } ks = true) (hk : ks ≤ k)
+    (f1 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.keyGen { c with keccak := H }) (Impl.MlKem.X86_64.keyGen { c with keccak := K }))
+    (f2 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.encapsH { c with keccak := H }) (Impl.MlKem.X86_64.encapsH { c with keccak := K }))
+    (f3 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.encaps { c with keccak := H }) (Impl.MlKem.X86_64.encaps { c with keccak := K }))
+    (f4 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.decaps { c with keccak := H }) (Impl.MlKem.X86_64.decaps { c with keccak := K }))
+    (f5 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem1024.X86_64.keyGen1024 { c with keccak := H }) (Impl.MlKem1024.X86_64.keyGen1024 { c with keccak := K }))
+    (f6 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem1024.X86_64.encapsH1024 { c with keccak := H }) (Impl.MlKem1024.X86_64.encapsH1024 { c with keccak := K }))
+    (f7 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem1024.X86_64.encaps1024 { c with keccak := H }) (Impl.MlKem1024.X86_64.encaps1024 { c with keccak := K }))
+    (f8 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem1024.X86_64.decaps1024 { c with keccak := H }) (Impl.MlKem1024.X86_64.decaps1024 { c with keccak := K }))
+    (f9 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.decapsM { c with keccak := H }) (Impl.MlKem.X86_64.decapsM { c with keccak := K }))
+    (f10 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.keyGenM { c with keccak := H }) (Impl.MlKem.X86_64.keyGenM { c with keccak := K }))
+    (f11 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.decaps1024M { c with keccak := H }) (Impl.MlKem.X86_64.decaps1024M { c with keccak := K }))
+    (f12 : X86_64.Scrub.FillG k (fun _ => 8) (Impl.MlKem.X86_64.keyGen1024M { c with keccak := H }) (Impl.MlKem.X86_64.keyGen1024M { c with keccak := K })) :
     KemSides { c with keccak := K } k := by
   simp only [kemSidesG, Bool.and_eq_true] at h
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩, h10⟩, h11⟩, h12⟩ := h
@@ -1478,9 +1480,9 @@ theorem kemSides_of_stub {c : Impl.MlKem.X86_64.Callee4} {K : Impl.Sha3.X86_64.S
 
 /-- What a caller generic over the permutation needs of its bodies over `c`:
 `KemSides` with any permutation `K` whose calls meet `calleeSide` at a
-level `k` at least the sampler's. -/
+level `k` at least the sampler's, its sponge's functions called as proven. -/
 def KemSidesK (c : Impl.MlKem.X86_64.Callee4) (ks : Nat) : Prop :=
-  ∀ (K : Impl.Sha3.X86_64.Stream.Callee) (k : Nat), ks ≤ k →
+  ∀ (K : Impl.Sha3.X86_64.Stream.Callee) (k : Nat), K.via.proven = true → ks ≤ k →
     X86_64.Scrub.calleeSide (.call K.name K.code) k 8 = true →
       X86_64.Scrub.calleeSide (.call K.blocksName K.blocksCode) k 8 = true → KemSides { c with keccak := K } k
 
@@ -1488,6 +1490,50 @@ def KemSidesK (c : Impl.MlKem.X86_64.Callee4) (ks : Nat) : Prop :=
 theorem scalar_kside : X86_64.Scrub.calleeSide Impl.Sha3.X86_64.Stream.Callee.scalar.code
     Impl.Scrub.X86_64.VecLevel.sse.level 0 = true := by
   lit_decide
+
+/-! ### Code shared by permutations -/
+
+/-- The slots of the sponge functions of `c`'s permutation, above the return
+address of an entry's callee (`Impl.MlKem.X86_64.Fn.entry`). -/
+abbrev slotsOf (c : Impl.MlKem.X86_64.Callee4) : List (Nat × String) :=
+  X86_64.slotOffs 0 (Impl.Sha3.X86_64.Stream.spongeNames c.keccak)
+
+theorem absorb_slotted (c : Impl.MlKem.X86_64.Callee4) :
+    X86_64.Slotted (slotsOf c) 24 (Impl.Sha3.X86_64.Stream.absorbVia c.lea.keccak)
+      (Impl.Sha3.X86_64.Stream.absorbVia c.slots.keccak) :=
+  .slotR _ (.head _)
+
+theorem pad_slotted (c : Impl.MlKem.X86_64.Callee4) :
+    X86_64.Slotted (slotsOf c) 24 (Impl.Sha3.X86_64.Stream.padVia c.lea.keccak)
+      (Impl.Sha3.X86_64.Stream.padVia c.slots.keccak) :=
+  .slotR _ (.tail _ (.head _))
+
+theorem squeeze_slotted (c : Impl.MlKem.X86_64.Callee4) :
+    X86_64.Slotted (slotsOf c) 24 (Impl.Sha3.X86_64.Stream.squeezeVia c.lea.keccak)
+      (Impl.Sha3.X86_64.Stream.squeezeVia c.slots.keccak) :=
+  .slotR _ (.tail _ (.tail _ (.head _)))
+
+/-- Each function of ML-KEM over `c` with its working space, calling the
+sponge functions through an entry's slots (`Callee4.slots`), is its code
+calling them by name with their addresses in `r11` (`Callee4.lea`). -/
+def SlotsK (c : Impl.MlKem.X86_64.Callee4) : Prop :=
+  ∀ (sfx zname : String) (zcode : Prog isa),
+    X86_64.Slotted (slotsOf c) 0 (Impl.MlKem.X86_64.encapsW c.lea sfx zname zcode) (Impl.MlKem.X86_64.encapsW c.slots sfx zname zcode) ∧
+    X86_64.Slotted (slotsOf c) 0 (Impl.MlKem.X86_64.keyGenMW c.lea sfx zname zcode) (Impl.MlKem.X86_64.keyGenMW c.slots sfx zname zcode) ∧
+    X86_64.Slotted (slotsOf c) 0 (Impl.MlKem.X86_64.decapsMW c.lea sfx zname zcode) (Impl.MlKem.X86_64.decapsMW c.slots sfx zname zcode) ∧
+    X86_64.Slotted (slotsOf c) 0 (Impl.MlKem.X86_64.encapsH1024W c.lea sfx zname zcode) (Impl.MlKem.X86_64.encapsH1024W c.slots sfx zname zcode) ∧
+    X86_64.Slotted (slotsOf c) 0 (Impl.MlKem.X86_64.encaps1024W c.lea sfx zname zcode) (Impl.MlKem.X86_64.encaps1024W c.slots sfx zname zcode) ∧
+    X86_64.Slotted (slotsOf c) 0 (Impl.MlKem.X86_64.keyGen1024MW c.lea sfx zname zcode) (Impl.MlKem.X86_64.keyGen1024MW c.slots sfx zname zcode) ∧
+    X86_64.Slotted (slotsOf c) 0 (Impl.MlKem.X86_64.decaps1024MW c.lea sfx zname zcode) (Impl.MlKem.X86_64.decaps1024MW c.slots sfx zname zcode)
+
+/-- Proves `SlotsK c` for an implementation `c` whose fields but its
+permutation are known, by `fill_code` with the calls through the slots. -/
+macro "slots_k " c:term : tactic => `(tactic| (
+  intro sfx zname zcode
+  have := absorb_slotted $c
+  have := pad_slotted $c
+  have := squeeze_slotted $c
+  exact ⟨by fill_code, by fill_code, by fill_code, by fill_code, by fill_code, by fill_code, by fill_code⟩))
 
 /-- An implementation of `vg_mlkem_sample_ntt4` on x86-64. -/
 structure Sample4Impl where
@@ -1551,6 +1597,14 @@ structure Sample4Impl where
   kside : X86_64.Scrub.calleeSide keccak.callee.code keccak.callee.vec.level 0 = true := by exact scalar_kside
   kblocks : X86_64.Scrub.calleeSide keccak.callee.blocksCode keccak.callee.vec.level 0 = true := by exact scalar_kside
   klevel : keccak.callee.vec.level ≤ level.level := by decide
+  /-- How its callers reach the sponge functions of its permutation. -/
+  entry : Impl.MlKem.X86_64.Entry := .direct
+  /-- What the names of its callers' entry points end with after `suffix`:
+  where implementations that differ only in their permutation share their
+  code (and `suffix`), each one's own. -/
+  apiSuffix : String := ""
+  /-- Its callers' code shared by the permutations, with any permutation. -/
+  slotted : entry = .slots → ∀ K, SlotsK { callee with keccak := K } := by intro h; cases h
 
 namespace Sample4Impl
 
@@ -1584,11 +1638,24 @@ theorem scalar_stub : kemSidesG { Impl.MlKem.X86_64.Callee4.scalar with keccak :
     Impl.Scrub.X86_64.VecLevel.sse.level = true := by
   lit_decide
 
+/-- The same, the sponge's functions called with their addresses in `r11`
+(`Stream.SpongeVia.lea`). -/
+theorem scalar_stubLea : kemSidesG { Impl.MlKem.X86_64.Callee4.scalar with keccak := { Proof.Sha3.X86_64.hole with via := .lea } }
+    Impl.Scrub.X86_64.VecLevel.sse.level = true := by
+  lit_decide
+
 /-- What the cleanup of ML-KEM's functions over `scalar` needs of their code,
 with any permutation. -/
-theorem scalar_ksides : KemSidesK .scalar Impl.Scrub.X86_64.VecLevel.sse.level := fun _ _ hk _ _ =>
-  kemSides_of_stub scalar_stub hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
-    (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+theorem scalar_ksides : KemSidesK .scalar Impl.Scrub.X86_64.VecLevel.sse.level := fun K _ hv hk _ _ => by
+  obtain ⟨K₀, v, rfl⟩ : ∃ K₀ v, K = { K₀ with via := v } := ⟨K, K.via, rfl⟩
+  cases v with
+  | direct =>
+    exact kemSides_of_stub scalar_stub hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+      (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+  | lea =>
+    exact kemSides_of_stub scalar_stubLea hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+      (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+  | slots => exact absurd hv Bool.false_ne_true
 
 /-- The baseline implementation, `vg_mlkem_sample_ntt4`, which calls `vg_mlkem_sample_ntt`. -/
 def scalar : Sample4Impl where
@@ -1644,11 +1711,24 @@ theorem avx2_stub : kemSidesG { Impl.MlKem.X86_64.Callee4.avx2 with keccak := Pr
     Impl.Scrub.X86_64.VecLevel.avx.level = true := by
   lit_decide
 
+/-- The same, the sponge's functions called with their addresses in `r11`
+(`Stream.SpongeVia.lea`). -/
+theorem avx2_stubLea : kemSidesG { Impl.MlKem.X86_64.Callee4.avx2 with keccak := { Proof.Sha3.X86_64.hole with via := .lea } }
+    Impl.Scrub.X86_64.VecLevel.avx.level = true := by
+  lit_decide
+
 /-- What the cleanup of ML-KEM's functions over `avx2` needs of their code,
 with any permutation. -/
-theorem avx2_ksides : KemSidesK .avx2 Impl.Scrub.X86_64.VecLevel.avx.level := fun _ _ hk _ _ =>
-  kemSides_of_stub avx2_stub hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
-    (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+theorem avx2_ksides : KemSidesK .avx2 Impl.Scrub.X86_64.VecLevel.avx.level := fun K _ hv hk _ _ => by
+  obtain ⟨K₀, v, rfl⟩ : ∃ K₀ v, K = { K₀ with via := v } := ⟨K, K.via, rfl⟩
+  cases v with
+  | direct =>
+    exact kemSides_of_stub avx2_stub hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+      (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+  | lea =>
+    exact kemSides_of_stub avx2_stubLea hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+      (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+  | slots => exact absurd hv Bool.false_ne_true
 
 /-- The AVX2 implementation, `vg_mlkem16_sample_ntt4_avx2`: its callers run with 16-bit
 polynomials, and its functions of `u32`s, which they never run, are the baseline's. -/
@@ -1683,11 +1763,28 @@ theorem avx512_stub : kemSidesG { Impl.MlKem.X86_64.Callee4.avx512 with keccak :
     Impl.Scrub.X86_64.VecLevel.evex.level = true := by
   lit_decide
 
+/-- The same, the sponge's functions called with their addresses in `r11`
+(`Stream.SpongeVia.lea`). -/
+theorem avx512_stubLea : kemSidesG { Impl.MlKem.X86_64.Callee4.avx512 with keccak := { Proof.Sha3.X86_64.hole with via := .lea } }
+    Impl.Scrub.X86_64.VecLevel.evex.level = true := by
+  lit_decide
+
 /-- What the cleanup of ML-KEM's functions over `avx512` needs of their code,
 with any permutation. -/
-theorem avx512_ksides : KemSidesK .avx512 Impl.Scrub.X86_64.VecLevel.evex.level := fun _ _ hk _ _ =>
-  kemSides_of_stub avx512_stub hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
-    (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+theorem avx512_ksides : KemSidesK .avx512 Impl.Scrub.X86_64.VecLevel.evex.level := fun K _ hv hk _ _ => by
+  obtain ⟨K₀, v, rfl⟩ : ∃ K₀ v, K = { K₀ with via := v } := ⟨K, K.via, rfl⟩
+  cases v with
+  | direct =>
+    exact kemSides_of_stub avx512_stub hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+      (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+  | lea =>
+    exact kemSides_of_stub avx512_stubLea hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+      (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+  | slots => exact absurd hv Bool.false_ne_true
+
+/-- Its callers' code calls the sponge functions through slots, with any permutation. -/
+theorem avx512_slotted (K : Impl.Sha3.X86_64.Stream.Callee) : SlotsK { Impl.MlKem.X86_64.Callee4.avx512 with keccak := K } := by
+  slots_k { Impl.MlKem.X86_64.Callee4.avx512 with keccak := K }
 
 /-- The AVX-512 implementation, `vg_mlkem16_sample_ntt4_avx512`: as `avx2`, with
 AVX-512VL quadword rotates, and sixteen iterations of `SampleNTT`'s loop at a
@@ -1716,6 +1813,8 @@ def avx512 : Sample4Impl where
   features := ["avx", "avx2", "avx512f", "avx512vl", "avx512bw"]
   level := .evex
   ksides := avx512_ksides
+  entry := .slots
+  slotted := fun _ => avx512_slotted
 
 /-- What the cleanup of ML-KEM's functions over `vbmi2` needs of their code,
 with a stub in the place of the permutation. -/
@@ -1723,11 +1822,28 @@ theorem vbmi2_stub : kemSidesG { Impl.MlKem.X86_64.Callee4.vbmi2 with keccak := 
     Impl.Scrub.X86_64.VecLevel.evex.level = true := by
   lit_decide
 
+/-- The same, the sponge's functions called with their addresses in `r11`
+(`Stream.SpongeVia.lea`). -/
+theorem vbmi2_stubLea : kemSidesG { Impl.MlKem.X86_64.Callee4.vbmi2 with keccak := { Proof.Sha3.X86_64.hole with via := .lea } }
+    Impl.Scrub.X86_64.VecLevel.evex.level = true := by
+  lit_decide
+
 /-- What the cleanup of ML-KEM's functions over `vbmi2` needs of their code,
 with any permutation. -/
-theorem vbmi2_ksides : KemSidesK .vbmi2 Impl.Scrub.X86_64.VecLevel.evex.level := fun _ _ hk _ _ =>
-  kemSides_of_stub vbmi2_stub hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
-    (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+theorem vbmi2_ksides : KemSidesK .vbmi2 Impl.Scrub.X86_64.VecLevel.evex.level := fun K _ hv hk _ _ => by
+  obtain ⟨K₀, v, rfl⟩ : ∃ K₀ v, K = { K₀ with via := v } := ⟨K, K.via, rfl⟩
+  cases v with
+  | direct =>
+    exact kemSides_of_stub vbmi2_stub hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+      (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+  | lea =>
+    exact kemSides_of_stub vbmi2_stubLea hk (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+      (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code) (by fill_code)
+  | slots => exact absurd hv Bool.false_ne_true
+
+/-- Its callers' code calls the sponge functions through slots, with any permutation. -/
+theorem vbmi2_slotted (K : Impl.Sha3.X86_64.Stream.Callee) : SlotsK { Impl.MlKem.X86_64.Callee4.vbmi2 with keccak := K } := by
+  slots_k { Impl.MlKem.X86_64.Callee4.vbmi2 with keccak := K }
 
 /-- The implementation with AVX512_VBMI2, `vg_mlkem16_sample_ntt4_vbmi2`: as `avx512`, storing the
 candidates less than `q` of each vector at once (`Sample4.cbody`). -/
@@ -1755,10 +1871,12 @@ def vbmi2 : Sample4Impl where
   features := ["avx", "avx2", "avx512f", "avx512vl", "avx512bw", "avx512vbmi2", "popcnt"]
   level := .evex
   ksides := vbmi2_ksides
+  entry := .slots
+  slotted := fun _ => vbmi2_slotted
 
 /-- What the cleanup needs of the bodies over `v`, with its own permutation. -/
 theorem sides (v : Sample4Impl) : KemSides v.callee v.level.level :=
-  v.ksides v.callee.keccak v.level.level (Nat.le_refl _)
+  v.ksides v.callee.keccak v.level.level (by rw [← v.hkeccak]; exact v.keccak.viaOk) (Nat.le_refl _)
     (X86_64.Scrub.FillG.calleeSide_call _ (by
       rw [← v.hkeccak]; exact X86_64.Scrub.calleeSide_mono v.klevel (Nat.le_refl 0) v.kside))
     (X86_64.Scrub.FillG.calleeSide_call _ (by
@@ -1772,12 +1890,13 @@ def withKeccak (v : Sample4Impl) (P : Proof.Sha3.X86_64.Permutation)
   { v with
     callee := { v.callee with keccak := P.callee }
     level := v.level.join P.callee.vec
-    ksides := fun K k hk => v.ksides K k (Nat.le_trans (X86_64.Scrub.level_join_left _ _) hk)
+    ksides := fun K k hv hk => v.ksides K k hv (Nat.le_trans (X86_64.Scrub.level_join_left _ _) hk)
     keccak := P
     hkeccak := rfl
     kside := hs
     kblocks := hb
-    klevel := X86_64.Scrub.level_join_right _ _ }
+    klevel := X86_64.Scrub.level_join_right _ _
+    slotted := fun h K => v.slotted h K }
 
 end Sample4Impl
 
@@ -1807,26 +1926,40 @@ theorem padP_sp (P : Proof.Sha3.X86_64.Permutation) : (Impl.Sha3.X86_64.Stream.p
 theorem squeezeP_sp (P : Proof.Sha3.X86_64.Permutation) : (Impl.Sha3.X86_64.Stream.squeezeWith P.callee).all (fun i => !isa.writesSp i) = true :=
   Code.all_of_fillDeep (Proof.Sha3.X86_64.Stream.Squeeze.squeeze_fill _) P.spSafe (Code.all_of_spTest (by decide +kernel))
 
-theorem Sample4Impl.kabs_ctl (v : Sample4Impl) : ctlOk (Impl.Sha3.X86_64.Stream.absorbCall v.callee.keccak) = true := by
-  rw [← v.hkeccak]; exact absorbP_ctl v.keccak
+/-- A call by `v`, as proven, keeps MXCSR's control bits if its code does. -/
+theorem via_ctl {v : Impl.Sha3.X86_64.Stream.SpongeVia} (hv : v.proven = true) (i : Nat) (n : String) {b : Prog isa}
+    (h : ctlOk b = true) : ctlOk (v.call i n b) = true := by
+  rcases SpongeVia.call_proven hv i n b with e | e <;> rw [e]
+  · exact h
+  · simp [VG.Impl.ForwardCall.X86_64.leaCall, ctlOk, KList.all, loadsMxcsr, h]
 
-theorem Sample4Impl.kpad_ctl (v : Sample4Impl) : ctlOk (Impl.Sha3.X86_64.Stream.padCall v.callee.keccak) = true := by
-  rw [← v.hkeccak]; exact padP_ctl v.keccak
+/-- A call by `v`, as proven, never writes `rsp` but by the call if its code does not. -/
+theorem via_sp {v : Impl.Sha3.X86_64.Stream.SpongeVia} (hv : v.proven = true) (i : Nat) (n : String) {b : Prog isa}
+    (h : b.all (fun i => !isa.writesSp i) = true) : (v.call i n b).all (fun i => !isa.writesSp i) = true := by
+  rcases SpongeVia.call_proven hv i n b with e | e <;> rw [e]
+  · exact h
+  · exact Lea.all rfl h
 
-theorem Sample4Impl.ksqz_ctl (v : Sample4Impl) : ctlOk (Impl.Sha3.X86_64.Stream.squeezeCall v.callee.keccak) = true := by
-  rw [← v.hkeccak]; exact squeezeP_ctl v.keccak
+theorem Sample4Impl.kabs_ctl (v : Sample4Impl) : ctlOk (Impl.Sha3.X86_64.Stream.absorbVia v.callee.keccak) = true := by
+  rw [← v.hkeccak]; exact via_ctl v.keccak.viaOk 0 _ (absorbP_ctl v.keccak)
+
+theorem Sample4Impl.kpad_ctl (v : Sample4Impl) : ctlOk (Impl.Sha3.X86_64.Stream.padVia v.callee.keccak) = true := by
+  rw [← v.hkeccak]; exact via_ctl v.keccak.viaOk 1 _ (padP_ctl v.keccak)
+
+theorem Sample4Impl.ksqz_ctl (v : Sample4Impl) : ctlOk (Impl.Sha3.X86_64.Stream.squeezeVia v.callee.keccak) = true := by
+  rw [← v.hkeccak]; exact via_ctl v.keccak.viaOk 2 _ (squeezeP_ctl v.keccak)
 
 theorem Sample4Impl.kperm_ctl (v : Sample4Impl) (n : String) : ctlOk (.call n v.callee.keccak.code) = true := by
   rw [← v.hkeccak]; exact ctlOk_of_noLoad v.keccak.noMx
 
-theorem Sample4Impl.kabs_sp (v : Sample4Impl) : (Impl.Sha3.X86_64.Stream.absorbCall v.callee.keccak).all (fun i => !isa.writesSp i) = true := by
-  rw [← v.hkeccak]; exact absorbP_sp v.keccak
+theorem Sample4Impl.kabs_sp (v : Sample4Impl) : (Impl.Sha3.X86_64.Stream.absorbVia v.callee.keccak).all (fun i => !isa.writesSp i) = true := by
+  rw [← v.hkeccak]; exact via_sp v.keccak.viaOk 0 _ (absorbP_sp v.keccak)
 
-theorem Sample4Impl.kpad_sp (v : Sample4Impl) : (Impl.Sha3.X86_64.Stream.padCall v.callee.keccak).all (fun i => !isa.writesSp i) = true := by
-  rw [← v.hkeccak]; exact padP_sp v.keccak
+theorem Sample4Impl.kpad_sp (v : Sample4Impl) : (Impl.Sha3.X86_64.Stream.padVia v.callee.keccak).all (fun i => !isa.writesSp i) = true := by
+  rw [← v.hkeccak]; exact via_sp v.keccak.viaOk 1 _ (padP_sp v.keccak)
 
-theorem Sample4Impl.ksqz_sp (v : Sample4Impl) : (Impl.Sha3.X86_64.Stream.squeezeCall v.callee.keccak).all (fun i => !isa.writesSp i) = true := by
-  rw [← v.hkeccak]; exact squeezeP_sp v.keccak
+theorem Sample4Impl.ksqz_sp (v : Sample4Impl) : (Impl.Sha3.X86_64.Stream.squeezeVia v.callee.keccak).all (fun i => !isa.writesSp i) = true := by
+  rw [← v.hkeccak]; exact via_sp v.keccak.viaOk 2 _ (squeezeP_sp v.keccak)
 
 theorem Sample4Impl.kperm_sp (v : Sample4Impl) (n : String) :
     (Code.call n v.callee.keccak.code : Prog isa).all (fun i => !isa.writesSp i) = true := by

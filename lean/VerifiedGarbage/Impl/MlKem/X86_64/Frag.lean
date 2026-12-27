@@ -167,29 +167,29 @@ def hashAt (ps : List (Ptr × Nat)) (rate suffix : Nat) (out : Ptr) (len : Nat) 
 /-! ## The sponge, with any implementation of the permutation
 
 The same fragments, calling the sponge functions that call the permutation
-`c` (`Impl.Sha3.X86_64.Stream.absorbCall` and the others): `kabs` and the
+`c` by `c.via` (`Impl.Sha3.X86_64.Stream.absorbVia` and the others): `kabs` and the
 others are those of `vg_keccak_f1600`, `Stream.Callee.scalar`. -/
 
 section
-open Impl.Sha3.X86_64.Stream (Callee absorbCall padCall squeezeCall)
+open Impl.Sha3.X86_64.Stream (Callee absorbVia padVia squeezeVia)
 
 /-- `kabs`, calling the absorption of `c`. -/
 def kabsWith (c : Callee) (src : Ptr) (len rate pos : Nat) : Prog isa :=
   .seq (.block (lea .rdi (sc 0) ++ [.mov32 .rsi (.imm (BitVec.ofNat 32 rate)), loadImm .rdx (BitVec.ofNat 32 pos)] ++
       lea .rcx src ++ [.mov32 .r8 (.imm (BitVec.ofNat 32 len))] ++ lea .r9 (sc 200)))
-    (absorbCall c)
+    (absorbVia c)
 
 /-- `kpad`, calling the padding of `c`. -/
 def kpadWith (c : Callee) (rate pos suffix : Nat) : Prog isa :=
   .seq (.block (lea .rdi (sc 0) ++ [.mov32 .rsi (.imm (BitVec.ofNat 32 rate)), .mov32 .rdx (.imm (BitVec.ofNat 32 pos)),
       .mov32 .rcx (.imm (BitVec.ofNat 32 suffix))] ++ lea .r8 (sc 200)))
-    (padCall c)
+    (padVia c)
 
 /-- `ksqz`, calling the squeezing of `c`. -/
 def ksqzWith (c : Callee) (rate : Nat) (dst : Ptr) (len : Nat) : Prog isa :=
   .seq (.block (lea .rdi (sc 0) ++ [.mov32 .rsi (.imm (BitVec.ofNat 32 rate)), .alu32 .xor .rdx (.reg .rdx)] ++
       lea .rcx dst ++ [.mov32 .r8 (.imm (BitVec.ofNat 32 len))] ++ lea .r9 (sc 200)))
-    (squeezeCall c)
+    (squeezeVia c)
 
 /-- `absAll`, with `c`. -/
 def absAllWith (c : Callee) (rate : Nat) : List (Ptr × Nat) → Nat → Prog isa
@@ -605,6 +605,28 @@ structure Callee4 where
   /-- The permutation of the sponge functions the hashes of one input at a
   time call (`hashAtWith`): `G` and `H(ek)`. -/
   keccak : Impl.Sha3.X86_64.Stream.Callee
+
+/-- How the functions over an implementation reach its permutation's sponge
+functions (`Fn.entry`). -/
+inductive Entry
+  /-- By name: the functions' code is the implementation's own. -/
+  | direct
+  /-- Through slots that each function's entry fills: its code is shared with
+  every implementation that differs only in the permutation. -/
+  | slots
+  deriving DecidableEq
+
+/-- `c`, calling the sponge functions with their addresses in `r11`, as the
+calls through an entry's slots reach them: the code whose proof is that of the
+shared code. -/
+def Callee4.lea (c : Callee4) : Callee4 :=
+  { c with keccak := { c.keccak with via := .lea } }
+
+/-- `c`, calling the sponge functions through the slots of an entry
+(`Fn.entry`): they are 32 bytes above `rsp` in the bodies, which the functions
+with their working space call (`CallWipe.X86_64.callWipe`, 24 bytes). -/
+def Callee4.slots (c : Callee4) : Callee4 :=
+  { c with keccak := { c.keccak with via := .slots 32 } }
 
 /-- A distinct internal symbol for this implementation's matrix/hash fragment. -/
 def Callee4.hashName (c : Callee4) : String :=
