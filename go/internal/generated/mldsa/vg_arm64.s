@@ -2678,7 +2678,12 @@ TEXT vg_mldsa44_sign_prepared_matrix_x2_sha3<>(SB), NOSPLIT, $0-0
 	MOVD 2560(R0), R6
 	MUL R5, R6, R6
 	ADD $2624, R0, R5
+	CBNZ R6, L20
+	WORD $0xd2800000	// movz x0, #0, lsl #0
+	JMP L21
+L20:
 	BL vg_mldsa44_sign_with_cache_x2_sha3<>(SB)
+L21:
 	WORD $0xd2800001	// movz x1, #0, lsl #0
 	WORD $0xd2800002	// movz x2, #0, lsl #0
 	WORD $0xd2800003	// movz x3, #0, lsl #0
@@ -2795,7 +2800,12 @@ TEXT vg_mldsa65_sign_prepared_matrix_x2_sha3<>(SB), NOSPLIT, $0-0
 	MUL R5, R6, R6
 	MOVZ $(4096<<0), R5
 	ADD R5, R0, R5
+	CBNZ R6, L20
+	WORD $0xd2800000	// movz x0, #0, lsl #0
+	JMP L21
+L20:
 	BL vg_mldsa65_sign_with_cache_x2_sha3<>(SB)
+L21:
 	WORD $0xd2800001	// movz x1, #0, lsl #0
 	WORD $0xd2800002	// movz x2, #0, lsl #0
 	WORD $0xd2800003	// movz x3, #0, lsl #0
@@ -2913,7 +2923,12 @@ TEXT vg_mldsa87_sign_prepared_matrix_x2_sha3<>(SB), NOSPLIT, $0-0
 	MUL R5, R6, R6
 	MOVZ $(4928<<0), R5
 	ADD R5, R0, R5
+	CBNZ R6, L20
+	WORD $0xd2800000	// movz x0, #0, lsl #0
+	JMP L21
+L20:
 	BL vg_mldsa87_sign_with_cache_x2_sha3<>(SB)
+L21:
 	WORD $0xd2800001	// movz x1, #0, lsl #0
 	WORD $0xd2800002	// movz x2, #0, lsl #0
 	WORD $0xd2800003	// movz x3, #0, lsl #0
@@ -3029,7 +3044,12 @@ TEXT vg_mldsa44_sign_prepared_matrix<>(SB), NOSPLIT, $0-0
 	MOVD 2560(R0), R6
 	MUL R5, R6, R6
 	ADD $2624, R0, R5
+	CBNZ R6, L20
+	WORD $0xd2800000	// movz x0, #0, lsl #0
+	JMP L21
+L20:
 	BL vg_mldsa44_sign_with_cache<>(SB)
+L21:
 	WORD $0xd2800001	// movz x1, #0, lsl #0
 	WORD $0xd2800002	// movz x2, #0, lsl #0
 	WORD $0xd2800003	// movz x3, #0, lsl #0
@@ -3146,7 +3166,12 @@ TEXT vg_mldsa65_sign_prepared_matrix<>(SB), NOSPLIT, $0-0
 	MUL R5, R6, R6
 	MOVZ $(4096<<0), R5
 	ADD R5, R0, R5
+	CBNZ R6, L20
+	WORD $0xd2800000	// movz x0, #0, lsl #0
+	JMP L21
+L20:
 	BL vg_mldsa65_sign_with_cache<>(SB)
+L21:
 	WORD $0xd2800001	// movz x1, #0, lsl #0
 	WORD $0xd2800002	// movz x2, #0, lsl #0
 	WORD $0xd2800003	// movz x3, #0, lsl #0
@@ -3264,7 +3289,12 @@ TEXT vg_mldsa87_sign_prepared_matrix<>(SB), NOSPLIT, $0-0
 	MUL R5, R6, R6
 	MOVZ $(4928<<0), R5
 	ADD R5, R0, R5
+	CBNZ R6, L20
+	WORD $0xd2800000	// movz x0, #0, lsl #0
+	JMP L21
+L20:
 	BL vg_mldsa87_sign_with_cache<>(SB)
+L21:
 	WORD $0xd2800001	// movz x1, #0, lsl #0
 	WORD $0xd2800002	// movz x2, #0, lsl #0
 	WORD $0xd2800003	// movz x3, #0, lsl #0
@@ -22227,7 +22257,7 @@ TEXT vg_mldsa44_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(47104<<0), R1
+	MOVZ $(43008<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(34816<<0), R2
 	ADD R2, R26, R2
@@ -22239,7 +22269,7 @@ TEXT vg_mldsa44_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(50176<<0), R1
+	MOVZ $(46080<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(34816<<0), R2
 	ADD R2, R26, R2
@@ -22251,7 +22281,7 @@ TEXT vg_mldsa44_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(53248<<0), R1
+	MOVZ $(49152<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(34816<<0), R2
 	ADD R2, R26, R2
@@ -22263,7 +22293,7 @@ TEXT vg_mldsa44_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(56320<<0), R1
+	MOVZ $(52224<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(34816<<0), R2
 	ADD R2, R26, R2
@@ -22275,7 +22305,7 @@ TEXT vg_mldsa44_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(59392<<0), R1
+	MOVZ $(55296<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(34816<<0), R2
 	ADD R2, R26, R2
@@ -22286,7 +22316,7 @@ TEXT vg_mldsa44_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	MOVZ $(3<<0), R9
 	MOVB R9, 953(R26)
 	ADD $920, R26, R0
-	MOVZ $(62464<<0), R1
+	MOVZ $(58368<<0), R1
 	ADD R1, R26, R1
 	ADD $3072, R26, R2
 	BL vg_mldsa_rej_ntt_poly<>(SB)
@@ -22610,7 +22640,7 @@ L23:
 	CBNZ R22, L24
 	MOVZ $(22528<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(47104<<0), R1
+	MOVZ $(43008<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(18432<<0), R2
 	ADD R2, R26, R2
@@ -22629,7 +22659,7 @@ L25:
 	CBNZ R22, L26
 	MOVZ $(23552<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(51200<<0), R1
+	MOVZ $(47104<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(18432<<0), R2
 	ADD R2, R26, R2
@@ -22649,7 +22679,7 @@ L27:
 	CBNZ R22, L28
 	MOVZ $(24576<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(55296<<0), R1
+	MOVZ $(51200<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(18432<<0), R2
 	ADD R2, R26, R2
@@ -22669,7 +22699,7 @@ L29:
 	CBNZ R22, L210
 	MOVZ $(25600<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(59392<<0), R1
+	MOVZ $(55296<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(18432<<0), R2
 	ADD R2, R26, R2
@@ -25472,7 +25502,7 @@ TEXT vg_mldsa65_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(58368<<0), R1
+	MOVZ $(52224<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
 	ADD R2, R26, R2
@@ -25484,7 +25514,7 @@ TEXT vg_mldsa65_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(61440<<0), R1
+	MOVZ $(55296<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
 	ADD R2, R26, R2
@@ -25496,7 +25526,7 @@ TEXT vg_mldsa65_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(64512<<0), R1
+	MOVZ $(58368<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
 	ADD R2, R26, R2
@@ -25508,8 +25538,7 @@ TEXT vg_mldsa65_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(2048<<0), R1
-	MOVKW $(1<<16), R1
+	MOVZ $(61440<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
 	ADD R2, R26, R2
@@ -25521,8 +25550,7 @@ TEXT vg_mldsa65_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(5120<<0), R1
-	MOVKW $(1<<16), R1
+	MOVZ $(64512<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
 	ADD R2, R26, R2
@@ -25534,7 +25562,7 @@ TEXT vg_mldsa65_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(8192<<0), R1
+	MOVZW $(2048<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
@@ -25547,7 +25575,7 @@ TEXT vg_mldsa65_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(11264<<0), R1
+	MOVZW $(5120<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
@@ -25560,7 +25588,7 @@ TEXT vg_mldsa65_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(14336<<0), R1
+	MOVZW $(8192<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
@@ -25573,7 +25601,7 @@ TEXT vg_mldsa65_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(17408<<0), R1
+	MOVZW $(11264<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
@@ -25586,7 +25614,7 @@ TEXT vg_mldsa65_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(20480<<0), R1
+	MOVZW $(14336<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
@@ -25937,7 +25965,7 @@ L23:
 	CBNZ R22, L24
 	MOVZ $(26624<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(58368<<0), R1
+	MOVZ $(52224<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
 	ADD R2, R26, R2
@@ -25956,7 +25984,7 @@ L25:
 	CBNZ R22, L26
 	MOVZ $(27648<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(63488<<0), R1
+	MOVZ $(57344<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
 	ADD R2, R26, R2
@@ -25976,8 +26004,7 @@ L27:
 	CBNZ R22, L28
 	MOVZ $(28672<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(3072<<0), R1
-	MOVKW $(1<<16), R1
+	MOVZ $(62464<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
 	ADD R2, R26, R2
@@ -25997,7 +26024,7 @@ L29:
 	CBNZ R22, L210
 	MOVZ $(29696<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(8192<<0), R1
+	MOVZW $(2048<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
@@ -26018,7 +26045,7 @@ L211:
 	CBNZ R22, L212
 	MOVZ $(30720<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(13312<<0), R1
+	MOVZW $(7168<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
@@ -26039,7 +26066,7 @@ L213:
 	CBNZ R22, L214
 	MOVZ $(31744<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(18432<<0), R1
+	MOVZW $(12288<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
@@ -26981,8 +27008,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(7168<<0), R1
-	MOVKW $(1<<16), R1
+	MOVZ $(64512<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
 	ADD R2, R26, R2
@@ -26994,7 +27020,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(10240<<0), R1
+	MOVZW $(2048<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27007,7 +27033,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(13312<<0), R1
+	MOVZW $(5120<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27020,7 +27046,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(16384<<0), R1
+	MOVZW $(8192<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27033,7 +27059,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(19456<<0), R1
+	MOVZW $(11264<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27046,7 +27072,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(22528<<0), R1
+	MOVZW $(14336<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27059,7 +27085,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(25600<<0), R1
+	MOVZW $(17408<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27072,7 +27098,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(28672<<0), R1
+	MOVZW $(20480<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27085,7 +27111,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(31744<<0), R1
+	MOVZW $(23552<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27098,7 +27124,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(34816<<0), R1
+	MOVZW $(26624<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27111,7 +27137,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(37888<<0), R1
+	MOVZW $(29696<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27124,7 +27150,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(40960<<0), R1
+	MOVZW $(32768<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27137,7 +27163,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(44032<<0), R1
+	MOVZW $(35840<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27150,7 +27176,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(47104<<0), R1
+	MOVZW $(38912<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27163,7 +27189,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(50176<<0), R1
+	MOVZW $(41984<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27176,7 +27202,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(53248<<0), R1
+	MOVZW $(45056<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27189,7 +27215,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(56320<<0), R1
+	MOVZW $(48128<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27202,7 +27228,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(59392<<0), R1
+	MOVZW $(51200<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27215,7 +27241,7 @@ TEXT vg_mldsa87_sign_with_cache_x2_sha3<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(61440<<0), R1
+	MOVZW $(53248<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -27731,8 +27757,7 @@ L23:
 	CBNZ R22, L24
 	MOVZ $(32768<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(7168<<0), R1
-	MOVKW $(1<<16), R1
+	MOVZ $(64512<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
 	ADD R2, R26, R2
@@ -27751,7 +27776,7 @@ L25:
 	CBNZ R22, L26
 	MOVZ $(33792<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(14336<<0), R1
+	MOVZW $(6144<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -27772,7 +27797,7 @@ L27:
 	CBNZ R22, L28
 	MOVZ $(34816<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(21504<<0), R1
+	MOVZW $(13312<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -27793,7 +27818,7 @@ L29:
 	CBNZ R22, L210
 	MOVZ $(35840<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(28672<<0), R1
+	MOVZW $(20480<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -27814,7 +27839,7 @@ L211:
 	CBNZ R22, L212
 	MOVZ $(36864<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(35840<<0), R1
+	MOVZW $(27648<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -27835,7 +27860,7 @@ L213:
 	CBNZ R22, L214
 	MOVZ $(37888<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(43008<<0), R1
+	MOVZW $(34816<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -27856,7 +27881,7 @@ L215:
 	CBNZ R22, L216
 	MOVZ $(38912<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(50176<<0), R1
+	MOVZW $(41984<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -27877,7 +27902,7 @@ L217:
 	CBNZ R22, L218
 	MOVZ $(39936<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(57344<<0), R1
+	MOVZW $(49152<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -28679,7 +28704,7 @@ TEXT vg_mldsa44_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(47104<<0), R1
+	MOVZ $(43008<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(34816<<0), R2
 	ADD R2, R26, R2
@@ -28691,7 +28716,7 @@ TEXT vg_mldsa44_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(50176<<0), R1
+	MOVZ $(46080<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(34816<<0), R2
 	ADD R2, R26, R2
@@ -28703,7 +28728,7 @@ TEXT vg_mldsa44_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(53248<<0), R1
+	MOVZ $(49152<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(34816<<0), R2
 	ADD R2, R26, R2
@@ -28715,7 +28740,7 @@ TEXT vg_mldsa44_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(56320<<0), R1
+	MOVZ $(52224<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(34816<<0), R2
 	ADD R2, R26, R2
@@ -28727,7 +28752,7 @@ TEXT vg_mldsa44_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(59392<<0), R1
+	MOVZ $(55296<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(34816<<0), R2
 	ADD R2, R26, R2
@@ -28738,7 +28763,7 @@ TEXT vg_mldsa44_sign_with_cache<>(SB), NOSPLIT, $48-0
 	MOVZ $(3<<0), R9
 	MOVB R9, 953(R26)
 	ADD $920, R26, R0
-	MOVZ $(62464<<0), R1
+	MOVZ $(58368<<0), R1
 	ADD R1, R26, R1
 	ADD $3072, R26, R2
 	BL vg_mldsa_rej_ntt_poly<>(SB)
@@ -28892,7 +28917,7 @@ L23:
 	CBNZ R22, L24
 	MOVZ $(22528<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(47104<<0), R1
+	MOVZ $(43008<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(18432<<0), R2
 	ADD R2, R26, R2
@@ -28911,7 +28936,7 @@ L25:
 	CBNZ R22, L26
 	MOVZ $(23552<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(51200<<0), R1
+	MOVZ $(47104<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(18432<<0), R2
 	ADD R2, R26, R2
@@ -28931,7 +28956,7 @@ L27:
 	CBNZ R22, L28
 	MOVZ $(24576<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(55296<<0), R1
+	MOVZ $(51200<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(18432<<0), R2
 	ADD R2, R26, R2
@@ -28951,7 +28976,7 @@ L29:
 	CBNZ R22, L210
 	MOVZ $(25600<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(59392<<0), R1
+	MOVZ $(55296<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(18432<<0), R2
 	ADD R2, R26, R2
@@ -29577,7 +29602,7 @@ TEXT vg_mldsa65_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(58368<<0), R1
+	MOVZ $(52224<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
 	ADD R2, R26, R2
@@ -29589,7 +29614,7 @@ TEXT vg_mldsa65_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(61440<<0), R1
+	MOVZ $(55296<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
 	ADD R2, R26, R2
@@ -29601,7 +29626,7 @@ TEXT vg_mldsa65_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZ $(64512<<0), R1
+	MOVZ $(58368<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
 	ADD R2, R26, R2
@@ -29613,8 +29638,7 @@ TEXT vg_mldsa65_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(2048<<0), R1
-	MOVKW $(1<<16), R1
+	MOVZ $(61440<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
 	ADD R2, R26, R2
@@ -29626,8 +29650,7 @@ TEXT vg_mldsa65_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(5120<<0), R1
-	MOVKW $(1<<16), R1
+	MOVZ $(64512<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
 	ADD R2, R26, R2
@@ -29639,7 +29662,7 @@ TEXT vg_mldsa65_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(8192<<0), R1
+	MOVZW $(2048<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
@@ -29652,7 +29675,7 @@ TEXT vg_mldsa65_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(11264<<0), R1
+	MOVZW $(5120<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
@@ -29665,7 +29688,7 @@ TEXT vg_mldsa65_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(14336<<0), R1
+	MOVZW $(8192<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
@@ -29678,7 +29701,7 @@ TEXT vg_mldsa65_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(17408<<0), R1
+	MOVZW $(11264<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
@@ -29691,7 +29714,7 @@ TEXT vg_mldsa65_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(20480<<0), R1
+	MOVZW $(14336<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(44032<<0), R2
@@ -29874,7 +29897,7 @@ L23:
 	CBNZ R22, L24
 	MOVZ $(26624<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(58368<<0), R1
+	MOVZ $(52224<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
 	ADD R2, R26, R2
@@ -29893,7 +29916,7 @@ L25:
 	CBNZ R22, L26
 	MOVZ $(27648<<0), R0
 	ADD R0, R26, R0
-	MOVZ $(63488<<0), R1
+	MOVZ $(57344<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
 	ADD R2, R26, R2
@@ -29913,8 +29936,7 @@ L27:
 	CBNZ R22, L28
 	MOVZ $(28672<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(3072<<0), R1
-	MOVKW $(1<<16), R1
+	MOVZ $(62464<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
 	ADD R2, R26, R2
@@ -29934,7 +29956,7 @@ L29:
 	CBNZ R22, L210
 	MOVZ $(29696<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(8192<<0), R1
+	MOVZW $(2048<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
@@ -29955,7 +29977,7 @@ L211:
 	CBNZ R22, L212
 	MOVZ $(30720<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(13312<<0), R1
+	MOVZW $(7168<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
@@ -29976,7 +29998,7 @@ L213:
 	CBNZ R22, L214
 	MOVZ $(31744<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(18432<<0), R1
+	MOVZW $(12288<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(21504<<0), R2
@@ -30587,8 +30609,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(7168<<0), R1
-	MOVKW $(1<<16), R1
+	MOVZ $(64512<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
 	ADD R2, R26, R2
@@ -30600,7 +30621,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(10240<<0), R1
+	MOVZW $(2048<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30613,7 +30634,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(13312<<0), R1
+	MOVZW $(5120<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30626,7 +30647,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(16384<<0), R1
+	MOVZW $(8192<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30639,7 +30660,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(19456<<0), R1
+	MOVZW $(11264<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30652,7 +30673,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(22528<<0), R1
+	MOVZW $(14336<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30665,7 +30686,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(25600<<0), R1
+	MOVZW $(17408<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30678,7 +30699,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(28672<<0), R1
+	MOVZW $(20480<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30691,7 +30712,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(31744<<0), R1
+	MOVZW $(23552<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30704,7 +30725,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(34816<<0), R1
+	MOVZW $(26624<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30717,7 +30738,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(37888<<0), R1
+	MOVZW $(29696<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30730,7 +30751,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(40960<<0), R1
+	MOVZW $(32768<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30743,7 +30764,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(44032<<0), R1
+	MOVZW $(35840<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30756,7 +30777,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(47104<<0), R1
+	MOVZW $(38912<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30769,7 +30790,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(50176<<0), R1
+	MOVZW $(41984<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30782,7 +30803,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(53248<<0), R1
+	MOVZW $(45056<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30795,7 +30816,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(56320<<0), R1
+	MOVZW $(48128<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30808,7 +30829,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(59392<<0), R1
+	MOVZW $(51200<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -30821,7 +30842,7 @@ TEXT vg_mldsa87_sign_with_cache<>(SB), NOSPLIT, $48-0
 	WORD $0xf2e00009	// movk x9, #0, lsl #48
 	BL vg_mldsa_seed_indices<>(SB)
 	ADD $1408, R26, R0
-	MOVZW $(61440<<0), R1
+	MOVZW $(53248<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(56320<<0), R2
@@ -31048,8 +31069,7 @@ L23:
 	CBNZ R22, L24
 	MOVZ $(32768<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(7168<<0), R1
-	MOVKW $(1<<16), R1
+	MOVZ $(64512<<0), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
 	ADD R2, R26, R2
@@ -31068,7 +31088,7 @@ L25:
 	CBNZ R22, L26
 	MOVZ $(33792<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(14336<<0), R1
+	MOVZW $(6144<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -31089,7 +31109,7 @@ L27:
 	CBNZ R22, L28
 	MOVZ $(34816<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(21504<<0), R1
+	MOVZW $(13312<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -31110,7 +31130,7 @@ L29:
 	CBNZ R22, L210
 	MOVZ $(35840<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(28672<<0), R1
+	MOVZW $(20480<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -31131,7 +31151,7 @@ L211:
 	CBNZ R22, L212
 	MOVZ $(36864<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(35840<<0), R1
+	MOVZW $(27648<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -31152,7 +31172,7 @@ L213:
 	CBNZ R22, L214
 	MOVZ $(37888<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(43008<<0), R1
+	MOVZW $(34816<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -31173,7 +31193,7 @@ L215:
 	CBNZ R22, L216
 	MOVZ $(38912<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(50176<<0), R1
+	MOVZW $(41984<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -31194,7 +31214,7 @@ L217:
 	CBNZ R22, L218
 	MOVZ $(39936<<0), R0
 	ADD R0, R26, R0
-	MOVZW $(57344<<0), R1
+	MOVZW $(49152<<0), R1
 	MOVKW $(1<<16), R1
 	ADD R1, R26, R1
 	MOVZ $(25600<<0), R2
@@ -31884,7 +31904,7 @@ L22:
 TEXT vg_mldsa44_sign_message_core<>(SB), NOSPLIT, $0-0
 	LSR $8, R4, R9
 	CBNZ R9, L20
-	MOVZ $(63488<<0), R9
+	WORD $0xd2800009	// movz x9, #0, lsl #0
 	ADD R9, R7, R9
 	MOVD R26, 904(R9)
 	MOVD R30, 912(R9)
@@ -31967,7 +31987,7 @@ TEXT vg_mldsa44_sign_message_core<>(SB), NOSPLIT, $0-0
 	ADD $840, R26, R1
 	MOVD 960(R26), R2
 	MOVD 968(R26), R3
-	MOVD 976(R26), R4
+	ADD $1024, R26, R4
 	MOVD 56(RSP), R16
 	CALL (R16)
 	MOVD 912(R26), R30
@@ -31981,8 +32001,7 @@ L21:
 TEXT vg_mldsa65_sign_message_core<>(SB), NOSPLIT, $0-0
 	LSR $8, R4, R9
 	CBNZ R9, L20
-	MOVZ $(23552<<0), R9
-	MOVK $(1<<16), R9
+	WORD $0xd2800009	// movz x9, #0, lsl #0
 	ADD R9, R7, R9
 	MOVD R26, 904(R9)
 	MOVD R30, 912(R9)
@@ -32065,7 +32084,7 @@ TEXT vg_mldsa65_sign_message_core<>(SB), NOSPLIT, $0-0
 	ADD $840, R26, R1
 	MOVD 960(R26), R2
 	MOVD 968(R26), R3
-	MOVD 976(R26), R4
+	ADD $1024, R26, R4
 	MOVD 56(RSP), R16
 	CALL (R16)
 	MOVD 912(R26), R30
@@ -32079,8 +32098,7 @@ L21:
 TEXT vg_mldsa87_sign_message_core<>(SB), NOSPLIT, $0-0
 	LSR $8, R4, R9
 	CBNZ R9, L20
-	MOVZ $(64512<<0), R9
-	MOVK $(1<<16), R9
+	WORD $0xd2800009	// movz x9, #0, lsl #0
 	ADD R9, R7, R9
 	MOVD R26, 904(R9)
 	MOVD R30, 912(R9)
@@ -32163,7 +32181,7 @@ TEXT vg_mldsa87_sign_message_core<>(SB), NOSPLIT, $0-0
 	ADD $840, R26, R1
 	MOVD 960(R26), R2
 	MOVD 968(R26), R3
-	MOVD 976(R26), R4
+	ADD $1024, R26, R4
 	MOVD 56(RSP), R16
 	CALL (R16)
 	MOVD 912(R26), R30

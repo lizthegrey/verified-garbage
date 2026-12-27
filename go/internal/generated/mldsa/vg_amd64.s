@@ -5469,7 +5469,13 @@ TEXT vg_mldsa87_sign_avx512<>(SB), NOSPLIT, $8-0
 
 TEXT vg_mldsa44_sign_prepared_matrix_avx512<>(SB), NOSPLIT, $8-0
 	MOVQ 2560(DI), R9
+	TESTQ R9, R9
+	JNE L20
+	MOVL $0, AX
+	JMP L21
+L20:
 	CALL vg_mldsa44_sign_with_cache_avx512<>(SB)
+L21:
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -5527,7 +5533,13 @@ TEXT vg_mldsa44_sign_prepared_matrix_avx512<>(SB), NOSPLIT, $8-0
 
 TEXT vg_mldsa65_sign_prepared_matrix_avx512<>(SB), NOSPLIT, $8-0
 	MOVQ 4032(DI), R9
+	TESTQ R9, R9
+	JNE L20
+	MOVL $0, AX
+	JMP L21
+L20:
 	CALL vg_mldsa65_sign_with_cache_avx512<>(SB)
+L21:
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -5585,7 +5597,13 @@ TEXT vg_mldsa65_sign_prepared_matrix_avx512<>(SB), NOSPLIT, $8-0
 
 TEXT vg_mldsa87_sign_prepared_matrix_avx512<>(SB), NOSPLIT, $8-0
 	MOVQ 4896(DI), R9
+	TESTQ R9, R9
+	JNE L20
+	MOVL $0, AX
+	JMP L21
+L20:
 	CALL vg_mldsa87_sign_with_cache_avx512<>(SB)
+L21:
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -5766,7 +5784,13 @@ TEXT vg_mldsa87_sign_avx2<>(SB), NOSPLIT, $8-0
 
 TEXT vg_mldsa44_sign_prepared_matrix_avx2<>(SB), NOSPLIT, $8-0
 	MOVQ 2560(DI), R9
+	TESTQ R9, R9
+	JNE L20
+	MOVL $0, AX
+	JMP L21
+L20:
 	CALL vg_mldsa44_sign_with_cache_avx2<>(SB)
+L21:
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -5807,7 +5831,13 @@ TEXT vg_mldsa44_sign_prepared_matrix_avx2<>(SB), NOSPLIT, $8-0
 
 TEXT vg_mldsa65_sign_prepared_matrix_avx2<>(SB), NOSPLIT, $8-0
 	MOVQ 4032(DI), R9
+	TESTQ R9, R9
+	JNE L20
+	MOVL $0, AX
+	JMP L21
+L20:
 	CALL vg_mldsa65_sign_with_cache_avx2<>(SB)
+L21:
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -5848,7 +5878,13 @@ TEXT vg_mldsa65_sign_prepared_matrix_avx2<>(SB), NOSPLIT, $8-0
 
 TEXT vg_mldsa87_sign_prepared_matrix_avx2<>(SB), NOSPLIT, $8-0
 	MOVQ 4896(DI), R9
+	TESTQ R9, R9
+	JNE L20
+	MOVL $0, AX
+	JMP L21
+L20:
 	CALL vg_mldsa87_sign_with_cache_avx2<>(SB)
+L21:
 	VPXOR X0, X0, X0
 	VPXOR X1, X1, X1
 	VPXOR X2, X2, X2
@@ -6030,7 +6066,13 @@ TEXT vg_mldsa87_sign<>(SB), NOSPLIT, $8-0
 
 TEXT vg_mldsa44_sign_prepared_matrix<>(SB), NOSPLIT, $8-0
 	MOVQ 2560(DI), R9
+	TESTQ R9, R9
+	JNE L20
+	MOVL $0, AX
+	JMP L21
+L20:
 	CALL vg_mldsa44_sign_with_cache<>(SB)
+L21:
 	PXOR X0, X0
 	PXOR X1, X1
 	PXOR X2, X2
@@ -6077,7 +6119,13 @@ TEXT vg_mldsa44_sign_prepared_matrix<>(SB), NOSPLIT, $8-0
 
 TEXT vg_mldsa65_sign_prepared_matrix<>(SB), NOSPLIT, $8-0
 	MOVQ 4032(DI), R9
+	TESTQ R9, R9
+	JNE L20
+	MOVL $0, AX
+	JMP L21
+L20:
 	CALL vg_mldsa65_sign_with_cache<>(SB)
+L21:
 	PXOR X0, X0
 	PXOR X1, X1
 	PXOR X2, X2
@@ -6124,7 +6172,13 @@ TEXT vg_mldsa65_sign_prepared_matrix<>(SB), NOSPLIT, $8-0
 
 TEXT vg_mldsa87_sign_prepared_matrix<>(SB), NOSPLIT, $8-0
 	MOVQ 4896(DI), R9
+	TESTQ R9, R9
+	JNE L20
+	MOVL $0, AX
+	JMP L21
+L20:
 	CALL vg_mldsa87_sign_with_cache<>(SB)
+L21:
 	PXOR X0, X0
 	PXOR X1, X1
 	PXOR X2, X2
@@ -40173,7 +40227,13 @@ L20:
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
 	MOVQ 2560(DI), R9
+	TESTQ R9, R9
+	JNE L22
+	MOVL $0, AX
+	JMP L23
+L22:
 	CALL vg_mldsa44_sign_with_cache_avx512<>(SB)
+L23:
 	POPQ R11
 	POPQ R11
 	POPQ R11
@@ -40295,7 +40355,13 @@ L20:
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
 	MOVQ 4032(DI), R9
+	TESTQ R9, R9
+	JNE L22
+	MOVL $0, AX
+	JMP L23
+L22:
 	CALL vg_mldsa65_sign_with_cache_avx512<>(SB)
+L23:
 	POPQ R11
 	POPQ R11
 	POPQ R11
@@ -40417,7 +40483,13 @@ L20:
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
 	MOVQ 4896(DI), R9
+	TESTQ R9, R9
+	JNE L22
+	MOVL $0, AX
+	JMP L23
+L22:
 	CALL vg_mldsa87_sign_with_cache_avx512<>(SB)
+L23:
 	POPQ R11
 	POPQ R11
 	POPQ R11
@@ -40905,7 +40977,13 @@ L20:
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
 	MOVQ 2560(DI), R9
+	TESTQ R9, R9
+	JNE L22
+	MOVL $0, AX
+	JMP L23
+L22:
 	CALL vg_mldsa44_sign_with_cache_avx2<>(SB)
+L23:
 	POPQ R11
 	POPQ R11
 	POPQ R11
@@ -41027,7 +41105,13 @@ L20:
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
 	MOVQ 4032(DI), R9
+	TESTQ R9, R9
+	JNE L22
+	MOVL $0, AX
+	JMP L23
+L22:
 	CALL vg_mldsa65_sign_with_cache_avx2<>(SB)
+L23:
 	POPQ R11
 	POPQ R11
 	POPQ R11
@@ -41149,7 +41233,13 @@ L20:
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
 	MOVQ 4896(DI), R9
+	TESTQ R9, R9
+	JNE L22
+	MOVL $0, AX
+	JMP L23
+L22:
 	CALL vg_mldsa87_sign_with_cache_avx2<>(SB)
+L23:
 	POPQ R11
 	POPQ R11
 	POPQ R11
@@ -41637,7 +41727,13 @@ L20:
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
 	MOVQ 2560(DI), R9
+	TESTQ R9, R9
+	JNE L22
+	MOVL $0, AX
+	JMP L23
+L22:
 	CALL vg_mldsa44_sign_with_cache<>(SB)
+L23:
 	POPQ R11
 	POPQ R11
 	POPQ R11
@@ -41759,7 +41855,13 @@ L20:
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
 	MOVQ 4032(DI), R9
+	TESTQ R9, R9
+	JNE L22
+	MOVL $0, AX
+	JMP L23
+L22:
 	CALL vg_mldsa65_sign_with_cache<>(SB)
+L23:
 	POPQ R11
 	POPQ R11
 	POPQ R11
@@ -41881,7 +41983,13 @@ L20:
 	MOVQ 24(SP), CX
 	MOVQ 8(SP), R8
 	MOVQ 4896(DI), R9
+	TESTQ R9, R9
+	JNE L22
+	MOVL $0, AX
+	JMP L23
+L22:
 	CALL vg_mldsa87_sign_with_cache<>(SB)
+L23:
 	POPQ R11
 	POPQ R11
 	POPQ R11
