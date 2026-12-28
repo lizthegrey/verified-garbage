@@ -266,8 +266,8 @@ def downBitsH (j : Nat) : Prog isa :=
 
 /-- A bit stage of `twos`, its size from `sB`. -/
 def stageBH (joint : Bool) : Prog isa := seqs ([
-  .block (arrPtr nar .esi aU .edx ++ arrPtr nar .ebp (if joint then aX2 else aU) .edx ++
-    [.mov .eax (.mem (at_ .esi 0)), .alu .or .eax (.mem (at_ .ebp 0))]),
+  .block (arrPtr nar .esi aU .edx ++ arrPtr nar .ecx (if joint then aX2 else aU) .edx ++
+    [.mov .eax (.mem (at_ .esi 0)), .alu .or .eax (.mem (at_ .ecx 0))]),
   lowTest, .block flagZero,
   downBitsH aU, sel nar aU aU aTmp sStg] ++
   (if joint then [downBitsH aX2, sel nar aX2 aX2 aTmp sStg,
@@ -294,18 +294,18 @@ def wordStagesL (cmax : Nat) (limit : List Instr) (body : Prog isa) : Prog isa :
 
 /-- `ecx` the OR of the low `c` words of `[a]` and `[b]` (`4 c` in `sC4`). -/
 def orLowH (a b : Nat) : Prog isa :=
-  .seq (.block (arrPtr nar .esi a .edx ++ arrPtr nar .ebp b .edx ++ [.mov .ecx (.imm 0), .mov .edx (.mem (sc sC4))]))
-    (.loop (.block [.alu .or .ecx (.mem (at_ .esi 0)), .alu .or .ecx (.mem (at_ .ebp 0)), .alu .add .esi (.imm 4),
-      .alu .add .ebp (.imm 4), .alu .sub .edx (.imm 4)]) .ne)
+  .seq (.block (arrPtr nar .esi a .edx ++ arrPtr nar .eax b .edx ++ [.mov .ecx (.imm 0), .mov .edx (.mem (sc sC4))]))
+    (.loop (.block [.alu .or .ecx (.mem (at_ .esi 0)), .alu .or .ecx (.mem (at_ .eax 0)), .alu .add .esi (.imm 4),
+      .alu .add .eax (.imm 4), .alu .sub .edx (.imm 4)]) .ne)
 
 /-- The words of `[src]` (layout `L`) from word `c` on to `[dst]` from word `d` on, `cnt` bytes
 (`[dst]` cleared first); `c`, `d`: zero or the stage's `4 c` (`sC4`). -/
 def moveH (L : VG.Impl.Rsa.X86.KeyRt.Lay) (src dst : Nat) (srcOff dstOff : Bool) : Prog isa := seqs [zeroWide L dst,
   .block (arrPtr L .esi src .edx ++ (if srcOff then [.mov .edx (.mem (sc sC4)), .alu .add .esi (.reg .edx)] else []) ++
-    arrPtr L .ebp dst .edx ++ (if dstOff then [.mov .edx (.mem (sc sC4)), .alu .add .ebp (.reg .edx)] else []) ++
+    arrPtr L .ecx dst .edx ++ (if dstOff then [.mov .edx (.mem (sc sC4)), .alu .add .ecx (.reg .edx)] else []) ++
     bytesB L .edx ++ [.mov .eax (.mem (sc sC4)), .alu .sub .edx (.reg .eax)]),
-  .loop (.block [.mov .eax (.mem (at_ .esi 0)), .store (at_ .ebp 0) .eax, .alu .add .esi (.imm 4),
-    .alu .add .ebp (.imm 4), .alu .sub .edx (.imm 4)]) .ne]
+  .loop (.block [.mov .eax (.mem (at_ .esi 0)), .store (at_ .ecx 0) .eax, .alu .add .esi (.imm 4),
+    .alu .add .ecx (.imm 4), .alu .sub .edx (.imm 4)]) .ne]
 
 /-- A word stage of `twos`, its size from `sC4`. -/
 def stageWH (joint : Bool) : Prog isa :=
@@ -438,7 +438,7 @@ header word `sQd`. -/
 def stepQ (ml r m t : Nat) : Prog isa :=
   seqs [.block (topPtr wid ml .ebx r 3 .ecx ++ topWords ++ R2Words.quotE h0 ++ R2Words.refine3E h0),
     mulSub wid ml r m t,
-    .block (arrPtr wid .ebp t .edx ++ width4 ml .eax ++ [.alu .add .ebp (.reg .eax), .mov .eax (.mem (at_ .ebp 0)),
+    .block (arrPtr wid .ebx t .edx ++ width4 ml .eax ++ [.alu .add .ebx (.reg .eax), .mov .eax (.mem (at_ .ebx 0)),
       .alu .add .eax (.reg .eax), .alu .sbb .eax (.reg .eax), .alu .add .eax (.mem (sc oQ)), .store (sc sQd) .eax]),
     addBack wid ml m t, copyBack wid ml r t]
 
@@ -544,6 +544,9 @@ def sCt : Nat := 96
 def sKw : Nat := 104
 def sZb : Nat := 108
 def sZf : Nat := 124
+/-- The first digit's header words: the top two words `T` (high `hTh`, low `hTl`), two temporaries
+and the count. -/
+def hTh : Nat := 136
 def hTl : Nat := 36
 def hTa : Nat := 40
 def hTb : Nat := 44
@@ -591,16 +594,17 @@ def normX : Prog isa := seqs ([clearAboveH, zeroX] ++
       .alu .add .edx (.mem (sc sZb)), .store (sc sZb) .edx]),
     upBitsSelH sqZ])])
 
-/-- A bit pair of the first digit: `rem := 4 rem + ` the top two bits of `T` (`ebp`, `hTl`),
+/-- A bit pair of the first digit: `rem := 4 rem + ` the top two bits of `T` (`hTh`, `hTl`),
 `T := 4 T`, and the root `ebx := 2 ebx + 1` with `rem := rem - (4 ebx + 1)` if that does not borrow
 (`rem` in `esi:ecx`). -/
 def isqBody : List Instr := [
   .mov .eax (.reg .ecx), .shift .shr .eax 30, .alu .add .esi (.reg .esi), .alu .add .esi (.reg .esi),
   .alu .add .esi (.reg .eax),
-  .mov .eax (.reg .ebp), .shift .shr .eax 30, .alu .add .ecx (.reg .ecx), .alu .add .ecx (.reg .ecx),
-  .alu .add .ecx (.reg .eax),
-  .mov .edx (.mem (sc hTl)), .mov .eax (.reg .edx), .shift .shr .eax 30, .alu .add .ebp (.reg .ebp),
-  .alu .add .ebp (.reg .ebp), .alu .add .ebp (.reg .eax), .alu .add .edx (.reg .edx), .alu .add .edx (.reg .edx),
+  .mov .edx (.mem (sc hTh)), .mov .eax (.reg .edx), .shift .shr .eax 30, .alu .add .ecx (.reg .ecx),
+  .alu .add .ecx (.reg .ecx), .alu .add .ecx (.reg .eax),
+  .mov .eax (.mem (sc hTl)), .shift .shr .eax 30, .alu .add .edx (.reg .edx), .alu .add .edx (.reg .edx),
+  .alu .add .edx (.reg .eax), .store (sc hTh) .edx,
+  .mov .edx (.mem (sc hTl)), .alu .add .edx (.reg .edx), .alu .add .edx (.reg .edx),
   .store (sc hTl) .edx,
   .mov .eax (.reg .ebx), .alu .add .eax (.reg .eax), .alu .add .eax (.reg .eax), .alu .or .eax (.imm 1),
   .store (sc hTa) .eax, .mov .edx (.reg .ebx), .shift .shr .edx 30, .store (sc hTb) .edx,
@@ -616,8 +620,8 @@ open VG.Impl.Rsa.X86.WordModRt (topPtr oD recip) in
 /-- `s₀`, the root of `X'`'s top two words, its remainder in their place; `D`'s words `W' - 1` and `W'`
 from `2 s₀`; `d = s₀` and its reciprocal. -/
 def firstX : Prog isa := seqs [zeroWide wid sqD,
-  .block (topH .eax sqZ 1 .edx ++ [.mov .ebp (.mem (at_ .eax 0)), .alu .sub .eax (.imm 4), .mov .edx (.mem (at_ .eax 0)),
-    .store (sc hTl) .edx, .mov .ebx (.imm 0), .mov .ecx (.imm 0), .mov .esi (.imm 0), .mov .eax (.imm 32),
+  .block (topH .eax sqZ 1 .edx ++ [.mov .edx (.mem (at_ .eax 0)), .store (sc hTh) .edx, .alu .sub .eax (.imm 4),
+    .mov .edx (.mem (at_ .eax 0)), .store (sc hTl) .edx, .mov .ebx (.imm 0), .mov .ecx (.imm 0), .mov .esi (.imm 0), .mov .eax (.imm 32),
     .store (sc hCnt) .eax]),
   .loop (.block isqBody) .ne,
   .block (topH .eax sqZ 1 .edx ++ [.store (at_ .eax 0) .esi, .alu .sub .eax (.imm 4), .store (at_ .eax 0) .ecx,
@@ -677,8 +681,8 @@ def updX : List Instr := winPtrs ++ [.mov .eax (.mem (at_ .ebx 0)), .mov .edx (.
 
 /-- `T`'s `L + 1` words back into the window. -/
 def copyBackX : Prog isa := seqs [
-  .block (winPtrs ++ arrPtr wid .ebp sqT .eax ++ [.alu .add .edx (.imm 4)]),
-  .loop (.block [.mov .eax (.mem (at_ .ebp 0)), .store (at_ .esi 0) .eax, .alu .add .ebp (.imm 4),
+  .block (winPtrs ++ arrPtr wid .ebx sqT .eax ++ [.alu .add .edx (.imm 4)]),
+  .loop (.block [.mov .eax (.mem (at_ .ebx 0)), .store (at_ .esi 0) .eax, .alu .add .ebx (.imm 4),
     .alu .add .esi (.imm 4), .alu .sub .edx (.imm 4)]) .ne]
 
 def stepX : Prog isa := seqs [.block estX, mulSubX, .block toE, fixX, fixX, fixX, .block updX, copyBackX,
