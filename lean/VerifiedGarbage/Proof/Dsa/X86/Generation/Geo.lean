@@ -423,6 +423,12 @@ theorem scr_ok {d : Reg} {o : Nat} {is : List Instr} {s : State} {Q : State → 
     (fun r hr => by rw [u₂.other r hr, u₁.other r hr]) (by rw [u₂.mem, u₁.mem]) (by rw [u₂.rd, u₁.rd])
     (by rw [u₂.wr, u₁.wr]) (by rw [u₂.syms, u₁.syms])
 
+/-- `mov d, v`, which keeps the zero flag. -/
+theorem wp_moviZ {d : Reg} {v : BitVec 32} {is : List Instr} {s : State} {Q : State → Prop}
+    (k : ∀ s', Upd s s' d v → s'.zf = s.zf → WP isa (.block is) s' Q) :
+    WP isa (.block (.mov d (.imm v) :: is)) s Q :=
+  cons rfl (k _ (Upd.setReg _ _ _) rfl)
+
 /-- `edi + d`, widened: the address `d` bytes into the working space. -/
 theorem Scr.wide {s : State} {base : Addr} {size : Nat} (hs : Scr s base size) {d : Nat} (hd : d < size) :
     (s.gpr .edi + BitVec.ofNat 32 d).setWidth 64 = off base d :=
@@ -699,18 +705,18 @@ theorem HashOk.N4 : H.N % 4 = 0 := by
   have := F.ok.sizes.N; omega_arith
 
 /-- The block before the compression: the initial value, the padding after
-the message, the block's address in `eax` and the scratch space's in `ebp`. -/
+the message, the block's address in `eax` and the scratch space's in `edx`. -/
 theorem prep_ok {s : State} {base : Addr} {size : Nat} (hs : Scr s base size)
     (hsz : sHScr ≤ size) {Q : State → Prop}
     (k : ∀ t, t.gpr .ebx = s.gpr .edi + BitVec.ofNat 32 sState →
       t.gpr .eax = s.gpr .edi + BitVec.ofNat 32 sState + BitVec.ofNat 32 H.N →
-      t.gpr .ebp = s.gpr .edi + BitVec.ofNat 32 sHScr →
-      (∀ r, r ≠ .eax → r ≠ .ebx → r ≠ .ecx → r ≠ .ebp → t.gpr r = s.gpr r) → t.rd = s.rd → t.wr = s.wr →
+      t.gpr .edx = s.gpr .edi + BitVec.ofNat 32 sHScr →
+      (∀ r, r ≠ .eax → r ≠ .ebx → r ≠ .ecx → r ≠ .edx → t.gpr r = s.gpr r) → t.rd = s.rd → t.wr = s.wr →
       t.mem = writeBytes (writeBytes s.mem (off base sState) (ivBytes iv))
         (off base sState + BitVec.ofNat 64 (H.N + H.N)) (padBytes H.N) → Q t) :
     WP isa (.block (scr .ebx sState ++ ivStore iv ++
       Impl.Pbkdf2.Md.X86.storeW .ebx (H.N + H.N) (padBytes H.N) ((64 - H.N) / 4) ++
-      ([.mov .eax (.reg .ebx), .alu .add .eax (.imm (BitVec.ofNat 32 H.N))] : List Instr) ++ scr .ebp sHScr)) s Q := by
+      ([.mov .eax (.reg .ebx), .alu .add .eax (.imm (BitVec.ofNat 32 H.N))] : List Instr) ++ scr .edx sHScr)) s Q := by
   obtain nl := F.N_le; have n4 := F.N4; have ivl := F.ivLen
   have nw := hs.nowrap
   obtain hsn : sState + H.N + 64 ≤ sHScr := by simp only [sState, sHScr]; omega_arith
@@ -796,8 +802,8 @@ theorem hashPre_ok {s : State} {base : Addr} {size : Nat} (hs : Scr s base size)
     (hstk : (stk s).Disjoint ⟨base, size⟩) :
     WP isa (.seq (.block (scr .ebx sState ++ ivStore iv ++
       Impl.Pbkdf2.Md.X86.storeW .ebx (H.N + H.N) (padBytes H.N) ((64 - H.N) / 4) ++
-      ([.mov .eax (.reg .ebx), .alu .add .eax (.imm (BitVec.ofNat 32 H.N))] : List Instr) ++ scr .ebp sHScr))
-      (Impl.MdStream.X86.compressAt H.compN H.compC .ebx .ebp)) s fun u =>
+      ([.mov .eax (.reg .ebx), .alu .add .eax (.imm (BitVec.ofNat 32 H.N))] : List Instr) ++ scr .edx sHScr))
+      (Impl.MdStream.X86.compressAt H.compN H.compC .ebx .edx)) s fun u =>
       (∀ r, r ≠ .eax → r ≠ .ebx → r ≠ .ecx → r ≠ .edx → r ≠ .ebp → u.gpr r = s.gpr r) ∧
       Frame [⟨off base sState, H.N + 64⟩, ⟨off base sHScr, H.so⟩, stk s] s.mem u.mem ∧ u.rd = s.rd ∧ u.wr = s.wr := by
   obtain nl := F.N_le; have n4 := F.N4; have ivl := F.ivLen
@@ -813,7 +819,7 @@ theorem hashPre_ok {s : State} {base : Addr} {size : Nat} (hs : Scr s base size)
   refine WP.seq (prep_ok F hs (by omega_arith) fun t eb ea ep g rd wr m => ?_)
   obtain tsp : t.gpr .esp = s.gpr .esp := g _ (by decide) (by decide) (by decide) (by decide)
   obtain tdi : t.gpr .edi = s.gpr .edi := g _ (by decide) (by decide) (by decide) (by decide)
-  obtain cargs : CmpArgs H.N H.B H.so t (s.gpr .edi + BitVec.ofNat 32 sState) (s.gpr .edi + BitVec.ofNat 32 sHScr) :=
+  obtain cargs : CmpArgs H.N H.B H.so t (s.gpr .edi + BitVec.ofNat 32 sState) (s.gpr .edi + BitVec.ofNat 32 sHScr) .edx :=
     { ebx := eb, eax := ea, ebp := ep, sp48 := by rw [tsp]; exact h48
       cst := by rw [yW, wr]; exact Scr.covers hs (by rw [hB]; omega_arith)
       csc := by rw [cW, wr]; exact Scr.covers hs (by omega_arith)
@@ -835,7 +841,7 @@ theorem hashPre_ok {s : State} {base : Addr} {size : Nat} (hs : Scr s base size)
   have f₂ := au.frame
   rw [yW, cW, stk, tsp] at f₂
   obtain s₂ : Region.Sub ⟨off base sState, H.N⟩ ⟨off base sState, H.N + 64⟩ := Region.sub_prefix (by omega_arith)
-  refine ⟨fun r a b c d e => by rw [au.cs r (calleeSaved_of_ne r a b c d e), g r a b c e],
+  refine ⟨fun r a b c d e => by rw [au.cs r (calleeSaved_of_ne r a b c d e), g r a b c d],
     (f₁.mono fun r hr => by simp only [List.mem_singleton] at hr; subst hr; exact .head _).trans
       (f₂.sub fun r hr => by
         simp only [List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil, or_false] at hr
@@ -879,7 +885,7 @@ theorem hashTo_ok {s : State} {base : Addr} {size : Nat} (hs : Scr s base size)
   refine WP.seq (prep_ok F hs (by omega_arith) fun t eb ea ep g rd wr m => ?_)
   obtain tsp : t.gpr .esp = s.gpr .esp := g _ (by decide) (by decide) (by decide) (by decide)
   obtain tdi : t.gpr .edi = s.gpr .edi := g _ (by decide) (by decide) (by decide) (by decide)
-  obtain cargs : CmpArgs H.N H.B H.so t (s.gpr .edi + BitVec.ofNat 32 sState) (s.gpr .edi + BitVec.ofNat 32 sHScr) :=
+  obtain cargs : CmpArgs H.N H.B H.so t (s.gpr .edi + BitVec.ofNat 32 sState) (s.gpr .edi + BitVec.ofNat 32 sHScr) .edx :=
     { ebx := eb, eax := ea, ebp := ep, sp48 := by rw [tsp]; exact h48
       cst := by rw [yW, wr]; exact Scr.covers hs (by rw [hB]; omega_arith)
       csc := by rw [cW, wr]; exact Scr.covers hs (by omega_arith)
@@ -914,7 +920,7 @@ theorem hashTo_ok {s : State} {base : Addr} {size : Nat} (hs : Scr s base size)
         · exact ⟨_, .tail _ (.tail _ (.head _)), fun _ h => h⟩)
   simp only [List.append_assoc]
   refine scr_ok fun v ev gv mv rdv wrv _ => hDst v (fun r a b c d e => by
-      rw [gv r b, au.cs r (calleeSaved_of_ne r a b c d e), g r a b c e]) (by rw [mv]; exact fu)
+      rw [gv r b, au.cs r (calleeSaved_of_ne r a b c d e), g r a b c d]) (by rw [mv]; exact fu)
     (by rw [rdv, au.rd, rd]) (by rw [wrv, au.wr, wr]) _ _ fun w wax gw mw rdw wrw => ?_
   have npos := F.ok.sizes.N.1
   obtain hdN : dst < size := by omega_arith
@@ -965,7 +971,7 @@ theorem hashTo_ok {s : State} {base : Addr} {size : Nat} (hs : Scr s base size)
     exact frame_join f₁ f₂ f₃ s₂
 
   · intro r a b c d e
-    rw [gx r c d, gw r a, gv r b, au.cs r ?_, g r a b c e]
+    rw [gx r c d, gw r a, gv r b, au.cs r ?_, g r a b c d]
     exact calleeSaved_of_ne r a b c d e
   · rw [rdx, rdw, rdv, au.rd, rd]
   · rw [wrx, wrw, wrv, au.wr, wr]
@@ -1020,7 +1026,7 @@ structure TestArgs (base : Addr) (W : BitVec 32) (witLen used : Nat) (s t : Stat
   ecx : t.gpr .ecx = BitVec.ofNat 32 ppWords
   edx : t.gpr .edx = randPtr W witLen used
   ebx : t.gpr .ebx = BitVec.ofNat 32 (witLen - used)
-  ebp : t.gpr .ebp = s.gpr .edi + BitVec.ofNat 32 fUsedOut
+  esi : t.gpr .esi = s.gpr .edi + BitVec.ofNat 32 fUsedOut
   other : ∀ r, r ≠ .eax → r ≠ .ebx → r ≠ .ecx → r ≠ .edx → r ≠ .ebp → r ≠ .esi → t.gpr r = s.gpr r
   mem : t.mem = s.mem
   rd : t.rd = s.rd
@@ -1076,7 +1082,7 @@ theorem testMid_ok {s : State} {base : Addr} {size : Nat} (hs : Scr s base size)
     {W : BitVec 32} {witLen used : Nat} (hW : s.mem.readW (off base fWit) 32 = W) {t : State}
     (H : TestHead base W witLen used s t) :
     WP isa (.seq (.ite .e (.block [.mov .edx (.mem (sc fWit))]) (.block []))
-      (.block (scr .eax sPP ++ ([.mov .ecx (.imm (BitVec.ofNat 32 ppWords))] : List Instr) ++ scr .ebp fUsedOut))) t
+      (.block (scr .eax sPP ++ ([.mov .ecx (.imm (BitVec.ofNat 32 ppWords))] : List Instr) ++ scr .esi fUsedOut))) t
       (TestArgs base W witLen used s) := by
   obtain szs : fWit + 4 ≤ size := by simp only [fWit, hdr, sPP] at hsz ⊢; omega_using [hsz]
   obtain edi₅ : t.gpr .edi = s.gpr .edi := H.other _ (by decide) (by decide) (by decide) (by decide) (by decide)
@@ -1086,7 +1092,7 @@ theorem testMid_ok {s : State} {base : Addr} {size : Nat} (hs : Scr s base size)
       x.gpr .ebx = BitVec.ofNat 32 (witLen - used) →
       (∀ r, r ≠ .eax → r ≠ .ebx → r ≠ .ecx → r ≠ .edx → r ≠ .ebp → x.gpr r = s.gpr r) →
       x.mem = s.mem → x.rd = s.rd → x.wr = s.wr → x.syms = s.syms →
-      WP isa (.block (scr .eax sPP ++ ([.mov .ecx (.imm (BitVec.ofNat 32 ppWords))] : List Instr) ++ scr .ebp fUsedOut)) x
+      WP isa (.block (scr .eax sPP ++ ([.mov .ecx (.imm (BitVec.ofNat 32 ppWords))] : List Instr) ++ scr .esi fUsedOut)) x
         (TestArgs base W witLen used s) := by
     intro x xd xdx xbx xo xm xrd xwr xsy
     simp only [List.append_assoc]
@@ -1097,8 +1103,8 @@ theorem testMid_ok {s : State} {base : Addr} {size : Nat} (hs : Scr s base size)
     · rw [g₈ _ (by decide), u₇.other _ (by decide), g₆ _ (by decide), xdx]
     · rw [g₈ _ (by decide), u₇.other _ (by decide), g₆ _ (by decide), xbx]
     · rw [e₈, u₇.other _ (by decide), g₆ _ (by decide), xd]
-    · intro r a b c d e _
-      rw [g₈ r e, u₇.other r c, g₆ r a, xo r a b c d e]
+    · intro r a b c d e f
+      rw [g₈ r f, u₇.other r c, g₆ r a, xo r a b c d e]
     · rw [m₈, u₇.mem, m₆, xm]
     · rw [rd₈, u₇.rd, rd₆, xrd]
     · rw [wr₈, u₇.wr, wr₆, xwr]
@@ -1127,7 +1133,7 @@ theorem testArgs_ok {s : State} {base : Addr} {size : Nat} (hs : Scr s base size
     WP isa (.seq (.block [.mov .ecx (.mem (sc fUsed)), .mov .edx (.mem (sc fWit)), .alu .add .edx (.reg .ecx),
         .mov .ebx (.mem (sc fWitLen)), .alu .sub .ebx (.reg .ecx)])
       (.seq (.ite .e (.block [.mov .edx (.mem (sc fWit))]) (.block []))
-        (.seq (.block (scr .eax sPP ++ ([.mov .ecx (.imm (BitVec.ofNat 32 ppWords))] : List Instr) ++ scr .ebp fUsedOut)) rest))) s
+        (.seq (.block (scr .eax sPP ++ ([.mov .ecx (.imm (BitVec.ofNat 32 ppWords))] : List Instr) ++ scr .esi fUsedOut)) rest))) s
       Q :=
   WP.seq (WP.mono (testHead_ok hs hsz hW hWL hU hu hwl) fun _ H =>
     WP.assoc (WP.seq (WP.mono (testMid_ok hs hsz hW H) k)))
@@ -1143,7 +1149,7 @@ open VG VG.X86 VG.Proof.Mont VG.Proof.Mont.X86
 open VG.Impl.Dsa.X86.Generation
 
 /-- The registers a test's call pushes, last argument first. -/
-abbrev testRegs : List Reg := [.ebp, .ebx, .edx, .ecx, .eax]
+abbrev testRegs : List Reg := [.esi, .ebx, .edx, .ecx, .eax]
 
 /-- The test's contract, as `Generic/MillerRabin/X86/DsaProbablePrime.lean`
 registers it. -/
@@ -1229,7 +1235,7 @@ theorem rand_bytes {E : Env} {used : Nat} {m : Mem}
 theorem testEntry_arg {E : Env} {used : Nat} {s : State} (fit : 24 ≤ (s.gpr .esp).toNat) :
     arg (testEntry E used s) 0 = s.gpr .eax ∧ arg (testEntry E used s) 1 = s.gpr .ecx ∧
       arg (testEntry E used s) 2 = s.gpr .edx ∧ arg (testEntry E used s) 3 = s.gpr .ebx ∧
-      arg (testEntry E used s) 4 = s.gpr .ebp := by
+      arg (testEntry E used s) 4 = s.gpr .esi := by
   obtain fit' : 4 * testRegs.length + 4 ≤ (s.gpr .esp).toNat := by simpa using fit
   obtain hrs : Reg.esp ∉ testRegs := by decide
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
@@ -1303,7 +1309,7 @@ theorem test_pre {bits : Nat} {E : Env} (v : E.Valid) {s₀ s : State} (B : Base
   obtain a3 : arg (testEntry E used s) 3 = BitVec.ofNat 32 (E.witLen - used) := by
     rw [ua 3 (by decide), callEntry_arg fit hrs (by decide)]; exact A.ebx
   obtain a4 : arg (testEntry E used s) 4 = s₀.gpr .edi + BitVec.ofNat 32 fUsedOut := by
-    rw [ua 4 (by decide), callEntry_arg fit hrs (by decide)]; exact A.ebp
+    rw [ua 4 (by decide), callEntry_arg fit hrs (by decide)]; exact A.esi
   have urd : (testEntry E used s).rd = testRd E used := rfl
   have uwr : (testEntry E used s).wr = testWr E s := rfl
   have usy : (testEntry E used s).syms = s.syms := rfl
@@ -1442,7 +1448,7 @@ structure GeoOk (g : Geo) where
   prepCt : RelCT isa (VG.X86.Taint.Agree (τr [.esp, .edi]))
     (.block (scr .ebx sState ++ ivStore g.iv ++
       Impl.Pbkdf2.Md.X86.storeW .ebx (g.H.N + g.qLen) (padBytes g.qLen) ((64 - g.qLen) / 4) ++
-      [.mov .eax (.reg .ebx), .alu .add .eax (.imm (BitVec.ofNat 32 g.H.N))] ++ scr .ebp sHScr)) fun _ _ => True
+      [.mov .eax (.reg .ebx), .alu .add .eax (.imm (BitVec.ofNat 32 g.H.N))] ++ scr .edx sHScr)) fun _ _ => True
   outCt : ∀ dst, RelCT isa (VG.X86.Taint.Agree (τr [.esp, .edi]))
     (.block (scr .ebx sState ++ scr .eax dst ++ g.H.out)) fun _ _ => True
   /-- The same, with the digest's place in `esi`, which the compression keeps. -/
